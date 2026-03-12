@@ -1,0 +1,28 @@
+{
+  "name": "defi-yield-indexer",
+  "version": "1.0.0",
+  "description": "Envio indexer for DeFi yield data on Base chain (Aave V3, Morpho Blue, Compound III)",
+  "private": true,
+  "scripts": {
+    "codegen": "envio codegen",
+    "dev": "envio dev",
+    "start": "envio start",
+    "stop": "envio stop",
+    "export-csv": "npx tsx src/export-csv.ts",
+    "export": "npx tsx src/export-csv-fixed.ts",
+    "export-markets": "npx tsx src/export-per-market.ts"
+  },
+  "dependencies": {
+    "envio": "latest"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "rescript"
+    ]
+  }
+}

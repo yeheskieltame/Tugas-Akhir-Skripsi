@@ -1,0 +1,131 @@
+# ============================================================
+# AAVE V3 ENTITIES
+# ============================================================
+
+type AaveReserveUpdate {
+  id: ID!
+  reserve: String! @index
+  liquidityRate: BigInt!          # RAY format (27 decimals) - supply APY
+  stableBorrowRate: BigInt!
+  variableBorrowRate: BigInt!     # RAY format - borrow APY
+  liquidityIndex: BigInt!
+  variableBorrowIndex: BigInt!
+  supplyAPY: BigDecimal!          # Computed APY as decimal (e.g., 0.05 = 5%)
+  borrowAPY: BigDecimal!          # Computed borrow APY
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+type AaveSupplyWithdraw {
+  id: ID!
+  eventType: String!              # "supply" or "withdraw"
+  reserve: String! @index
+  user: String!
+  amount: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+# ============================================================
+# MORPHO BLUE ENTITIES
+# ============================================================
+
+type MorphoInterestAccrual {
+  id: ID!
+  marketId: String! @index
+  prevBorrowRate: BigInt!         # WAD format (18 decimals) - per second rate
+  interest: BigInt!               # Interest accrued
+  feeShares: BigInt!
+  borrowAPY: BigDecimal!          # Computed annualized borrow APY
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+type MorphoSupplyWithdraw {
+  id: ID!
+  eventType: String!              # "supply" or "withdraw"
+  marketId: String! @index
+  caller: String!
+  onBehalfOf: String!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+# ============================================================
+# METAMORPHO VAULT ENTITIES
+# ============================================================
+
+type VaultDepositWithdraw {
+  id: ID!
+  eventType: String!              # "deposit" or "withdraw"
+  vaultAddress: String! @index
+  sender: String!
+  owner: String!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+type VaultTotalAssetsUpdate {
+  id: ID!
+  vaultAddress: String! @index
+  updatedTotalAssets: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+# ============================================================
+# COMPOUND III ENTITIES
+# ============================================================
+
+type CompoundSupplyWithdraw {
+  id: ID!
+  eventType: String!              # "supply" or "withdraw"
+  from: String!
+  to: String!
+  amount: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+type CompoundAbsorb {
+  id: ID!
+  absorber: String!
+  borrower: String!
+  asset: String!
+  collateralAbsorbed: BigInt!
+  usdValue: BigInt!
+  blockNumber: Int!
+  timestamp: Int! @index
+  transactionHash: String!
+}
+
+# ============================================================
+# AGGREGATED HOURLY SNAPSHOTS (for LSTM training)
+# ============================================================
+
+type HourlyYieldSnapshot {
+  id: ID!                         # format: "{protocol}-{hourTimestamp}"
+  protocol: String! @index        # "aave_v3", "morpho_blue", "compound_iii"
+  hourTimestamp: Int! @index       # Unix timestamp rounded to hour
+  supplyAPY: BigDecimal!           # Average supply APY for the hour
+  borrowAPY: BigDecimal!           # Average borrow APY for the hour
+  totalSupplyUSD: BigDecimal!      # Total supply in USD (approx)
+  totalBorrowUSD: BigDecimal!      # Total borrow in USD (approx)
+  utilizationRate: BigDecimal!     # borrows / supply
+  netFlowUSD: BigDecimal!          # Net supply - withdraw for the hour
+  supplyCount: Int!                # Number of supply events
+  withdrawCount: Int!              # Number of withdraw events
+  updateCount: Int!                # Number of rate updates in hour
+  blockNumber: Int!                # Last block in this hour
+}
