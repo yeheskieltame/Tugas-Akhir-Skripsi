@@ -1,0 +1,272 @@
+{
+ "fetched_at": "2026-07-04T05:04:25.684165+00:00",
+ "min_tvl_usd": 1000000,
+ "source": "DefiLlama free API (yields/coins/api/stablecoins .llama.fi)",
+ "files": {
+  "csv/aave-v3__EURC__6652ed18.csv": {
+   "rows": 480,
+   "start": "2025-03-11",
+   "end": "2026-07-03"
+  },
+  "csv/aave-v3__SYRUPUSDC__974b8732.csv": {
+   "rows": 160,
+   "start": "2026-01-25",
+   "end": "2026-07-03"
+  },
+  "csv/aave-v3__USDC__7e0661bf.csv": {
+   "rows": 846,
+   "start": "2024-03-10",
+   "end": "2026-07-03"
+  },
+  "csv/ample__USDC__bef1c05d.csv": {
+   "rows": 57,
+   "start": "2026-05-08",
+   "end": "2026-07-03"
+  },
+  "csv/autofinance__USDC__f03ea9e8.csv": {
+   "rows": 409,
+   "start": "2025-05-21",
+   "end": "2026-07-03"
+  },
+  "csv/avantis__USDC__ae3397ed.csv": {
+   "rows": 849,
+   "start": "2024-03-05",
+   "end": "2026-07-03"
+  },
+  "csv/beefy__USDC__2f6ff86c.csv": {
+   "rows": 124,
+   "start": "2026-01-29",
+   "end": "2026-07-03"
+  },
+  "csv/centrifuge-protocol__USDC__61813eeb.csv": {
+   "rows": 44,
+   "start": "2026-05-21",
+   "end": "2026-07-03"
+  },
+  "csv/centrifuge-protocol__USDC__82469f6f.csv": {
+   "rows": 44,
+   "start": "2026-05-21",
+   "end": "2026-07-03"
+  },
+  "csv/compound-v3__USDC__0c8567f8.csv": {
+   "rows": 828,
+   "start": "2024-03-27",
+   "end": "2026-07-04"
+  },
+  "csv/extra-finance-leverage-farming__USDC__1382b89f.csv": {
+   "rows": 847,
+   "start": "2023-12-27",
+   "end": "2026-07-03"
+  },
+  "csv/fluid-lending__EURC__18e2bbf0.csv": {
+   "rows": 627,
+   "start": "2024-10-15",
+   "end": "2026-07-03"
+  },
+  "csv/fluid-lending__SUSDAI__7536ed73.csv": {
+   "rows": 94,
+   "start": "2026-03-29",
+   "end": "2026-07-03"
+  },
+  "csv/fluid-lending__USDC__7372edda.csv": {
+   "rows": 627,
+   "start": "2024-10-15",
+   "end": "2026-07-03"
+  },
+  "csv/gains-network__USDC__d511efb8.csv": {
+   "rows": 609,
+   "start": "2024-10-24",
+   "end": "2026-07-03"
+  },
+  "csv/gami-labs__USDC__a71321b4.csv": {
+   "rows": 31,
+   "start": "2026-06-03",
+   "end": "2026-07-03"
+  },
+  "csv/gauntlet__GTUSDA__c043062f.csv": {
+   "rows": 151,
+   "start": "2026-02-03",
+   "end": "2026-07-03"
+  },
+  "csv/harvest-finance__USDC__062ba2ef.csv": {
+   "rows": 413,
+   "start": "2025-05-17",
+   "end": "2026-07-03"
+  },
+  "csv/moonwell-lending__USDC__69cf831d.csv": {
+   "rows": 971,
+   "start": "2023-09-15",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__BBQUSDC__832c94db.csv": {
+   "rows": 214,
+   "start": "2025-12-02",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__BBQUSDC__bf346d43.csv": {
+   "rows": 333,
+   "start": "2025-08-05",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__CSUSDC__34b65551.csv": {
+   "rows": 472,
+   "start": "2025-03-18",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__ETHENAUSDC__14170877.csv": {
+   "rows": 18,
+   "start": "2026-06-16",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__GTUSDCC__65653183.csv": {
+   "rows": 743,
+   "start": "2024-06-18",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__GTUSDCF__92a97f48.csv": {
+   "rows": 214,
+   "start": "2025-12-02",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__GTUSDCP__df7ccfd1.csv": {
+   "rows": 214,
+   "start": "2025-12-02",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__GTUSDCP__e0672197.csv": {
+   "rows": 743,
+   "start": "2024-06-18",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__MWEURC__c1aee434.csv": {
+   "rows": 652,
+   "start": "2024-09-19",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__MWUSDC__b39b492a.csv": {
+   "rows": 743,
+   "start": "2024-06-18",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__PUSDC__c1949c46.csv": {
+   "rows": 232,
+   "start": "2025-11-14",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__SIRLOINUSDC__8276be38.csv": {
+   "rows": 32,
+   "start": "2026-06-01",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__SPARKUSDC__a5fab52f.csv": {
+   "rows": 534,
+   "start": "2025-01-15",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__STEAKEURC__e76a40b2.csv": {
+   "rows": 164,
+   "start": "2026-01-21",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__STEAKUSDC__7820bd3c.csv": {
+   "rows": 331,
+   "start": "2025-08-07",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__STEAKUSDC__81ae8812.csv": {
+   "rows": 743,
+   "start": "2024-06-18",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__STEAKUSDC__ba68527f.csv": {
+   "rows": 214,
+   "start": "2025-12-02",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__STEAKXSGD__0dfc66d9.csv": {
+   "rows": 212,
+   "start": "2025-12-05",
+   "end": "2026-07-04"
+  },
+  "csv/morpho-blue__USDE__2d3b68a8.csv": {
+   "rows": 23,
+   "start": "2026-06-11",
+   "end": "2026-07-03"
+  },
+  "csv/morpho-blue__YOUSD__735fb238.csv": {
+   "rows": 316,
+   "start": "2025-08-22",
+   "end": "2026-07-03"
+  },
+  "csv/multipli.fi__RWAUSDI__503c47d7.csv": {
+   "rows": 147,
+   "start": "2026-02-07",
+   "end": "2026-07-03"
+  },
+  "csv/spark-savings__USDS__aa2d08c0.csv": {
+   "rows": 58,
+   "start": "2026-05-07",
+   "end": "2026-07-03"
+  },
+  "csv/spectra-metavaults__USDC__d6037d12.csv": {
+   "rows": 113,
+   "start": "2026-03-13",
+   "end": "2026-07-03"
+  },
+  "csv/sprinter__USDC__4c7fc9a2.csv": {
+   "rows": 314,
+   "start": "2025-08-09",
+   "end": "2026-07-03"
+  },
+  "csv/superform__SUPERUSDC__a7e28f73.csv": {
+   "rows": 152,
+   "start": "2026-02-02",
+   "end": "2026-07-03"
+  },
+  "csv/termmax__USDC__3c4412f1.csv": {
+   "rows": 101,
+   "start": "2026-03-25",
+   "end": "2026-07-03"
+  },
+  "csv/yearn-finance__USDC__ea721c71.csv": {
+   "rows": 382,
+   "start": "2025-05-25",
+   "end": "2026-07-03"
+  },
+  "csv/yieldseeker__USDC__d9eab20a.csv": {
+   "rows": 73,
+   "start": "2026-04-22",
+   "end": "2026-07-03"
+  },
+  "csv/yo-protocol__USDC__1994cc35.csv": {
+   "rows": 417,
+   "start": "2025-05-13",
+   "end": "2026-07-03"
+  },
+  "csv/zircuit-finance__ZVUSDC__437a4c66.csv": {
+   "rows": 127,
+   "start": "2026-02-27",
+   "end": "2026-07-03"
+  },
+  "csv/eth_price.csv": {
+   "rows": 1130,
+   "start": "2023-05-31",
+   "end": "2026-07-04"
+  },
+  "csv/btc_price.csv": {
+   "rows": 1130,
+   "start": "2023-05-31",
+   "end": "2026-07-04"
+  },
+  "csv/base_chain_tvl.csv": {
+   "rows": 1116,
+   "start": "2023-06-15",
+   "end": "2026-07-04"
+  },
+  "csv/base_stablecoins.csv": {
+   "rows": 1055,
+   "start": "2023-08-15",
+   "end": "2026-07-04"
+  }
+ }
+}
