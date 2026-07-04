@@ -13,7 +13,24 @@
   "patience": 25,
   "val_start": "2025-10-01",
   "test_start": "2026-03-01",
-  "seed": 42
+  "seed": 42,
+  "recurrent_dropout": 0.0,
+  "override": {
+   "Compound V3": {
+    "lstm_units": [
+     32
+    ],
+    "dropout": 0.3,
+    "recurrent_dropout": 0.1
+   },
+   "Moonwell": {
+    "lstm_units": [
+     32
+    ],
+    "dropout": 0.3,
+    "recurrent_dropout": 0.1
+   }
+  }
  },
  "skaler": {
   "Aave V3": {
