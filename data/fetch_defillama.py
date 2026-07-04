@@ -108,7 +108,7 @@ manifest = {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(), "min_tvl
 
 
 def write_csv(path, header, rows):
-    rows = sorted(rows)
+    rows = sorted({r[0]: r for r in sorted(rows)}.values())  # 1 baris per tanggal (timestamp API kadang dobel)
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(header)

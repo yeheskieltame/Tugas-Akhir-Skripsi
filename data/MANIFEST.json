@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-07-04T05:04:25.684165+00:00",
+ "fetched_at": "2026-07-04T05:39:39.367238+00:00",
  "min_tvl_usd": 1000000,
  "source": "DefiLlama free API (yields/coins/api/stablecoins .llama.fi)",
  "files": {
@@ -249,12 +249,12 @@
    "end": "2026-07-03"
   },
   "csv/eth_price.csv": {
-   "rows": 1130,
+   "rows": 952,
    "start": "2023-05-31",
    "end": "2026-07-04"
   },
   "csv/btc_price.csv": {
-   "rows": 1130,
+   "rows": 968,
    "start": "2023-05-31",
    "end": "2026-07-04"
   },
