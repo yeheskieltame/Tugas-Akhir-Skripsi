@@ -28,6 +28,13 @@ Fabozzi, F. J., & Drake, P. P. (2010). *The basics of finance: An introduction
 to financial markets, business finance, and portfolio management*. Hoboken,
 NJ: John Wiley & Sons.
 
+Gudgeon, L., Perez, D., Harz, D., Livshits, B., & Gervais, A. (2020). The
+decentralized financial crisis. *2020 Crypto Valley Conference on Blockchain
+Technology (CVCBT)*, 1–15. https://doi.org/10.1109/CVCBT50464.2020.00005
+
+Harvey, C. R., Ramachandran, A., & Santoro, J. (2021). *DeFi and the future
+of finance*. Hoboken, NJ: John Wiley & Sons.
+
 Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural
 Computation*, *9*(8), 1735–1780. https://doi.org/10.1162/neco.1997.9.8.1735
 

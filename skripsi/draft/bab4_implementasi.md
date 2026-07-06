@@ -1,0 +1,414 @@
+# BAB IV IMPLEMENTASI DAN PEMBAHASAN
+
+## 4.1 Lingkungan Implementasi
+
+Seluruh tahapan penelitian diimplementasikan dalam bahasa Python 3.12.13 pada
+komputer berarsitektur Apple Silicon dengan sistem operasi macOS. Pustaka
+utama yang digunakan adalah TensorFlow 2.21 dengan antarmuka Keras 3.15 untuk
+pembangunan dan pelatihan model, scikit-learn 1.9 untuk standardisasi data,
+pandas 3.0 dan NumPy 2.5 untuk manipulasi data, serta Matplotlib 3.11 untuk
+visualisasi. Implementasi disusun dalam tiga *notebook* Jupyter yang
+dieksekusi berurutan sesuai tahapan pada Gambar 3.1, yaitu analisis dan
+pembersihan data, pemodelan LSTM, serta *backtesting* strategi.
+
+Reproduksibilitas hasil dijaga melalui tiga mekanisme. Pertama, seluruh data
+mentah diarsipkan secara lokal dalam repositori sehingga setiap eksekusi ulang
+membaca masukan yang identik tanpa bergantung pada API eksternal. Kedua,
+benih acak (*random seed*) dikunci pada nilai tetap untuk setiap anggota
+ensemble sehingga hasil pelatihan dapat direproduksi. Ketiga, seluruh artefak
+keluaran, meliputi lima belas berkas model, tabel metrik, dan berkas prediksi,
+disimpan bersama kode di dalam repositori penelitian.
+
+## 4.2 Implementasi Pengumpulan dan Analisis Data
+
+Pengumpulan data pada tanggal 4 Juli 2026 menghasilkan riwayat harian 49
+*pool* stablecoin di Base beserta empat deret makro, yang kemudian disaring
+menjadi lima *pool* objek penelitian sesuai Tabel 3.1. Pemeriksaan kualitas
+terhadap kelima deret tersebut dirangkum pada Tabel 4.1. Tidak ditemukan
+tanggal ganda maupun nilai APY kosong pada kelima deret, sedangkan hari
+hilang terkonsentrasi pada Moonwell sebanyak 52 hari dari 1.023 hari
+kalender.
+
+Tabel 4.1: Hasil audit kualitas data per protokol
+
+| Protokol | Hari kalender | Hari tersedia | Hari hilang | Duplikat | APY kosong |
+|---|---|---|---|---|---|
+| Aave V3 | 846 | 846 | 0 | 0 | 0 |
+| Morpho | 746 | 743 | 3 | 0 | 0 |
+| Compound V3 | 830 | 828 | 2 | 0 | 0 |
+| Moonwell | 1.023 | 971 | 52 | 0 | 0 |
+| Fluid | 627 | 627 | 0 | 0 | 0 |
+
+Sesuai rancangan Subbab 3.4, celah hingga tujuh hari diisi interpolasi linear
+sedangkan celah panjang pada Moonwell dibiarkan kosong dan dikeluarkan dari
+pembentukan sampel. Lonjakan APY ekstrem kemudian dipangkas pada persentil
+ke-99,5 setiap protokol untuk keperluan pelatihan. Gambar 4.1 memperlihatkan
+efek pemangkasan pada Fluid sebagai protokol dengan lonjakan paling ekstrem:
+lonjakan sesaat hingga sekitar 39% dipangkas ke kisaran 23%, sementara
+keseluruhan pola deret tetap terjaga.
+
+![](figures/hasil_efek_capping.png)
+
+Gambar 4.1: Efek pemangkasan pencilan APY pada protokol Fluid
+
+Statistik deskriptif APY setelah pembersihan disajikan pada Tabel 4.2, dan
+dinamika hariannya divisualisasikan pada Gambar 4.2. Moonwell tercatat
+memiliki rerata APY tertinggi sebesar 7,44% sekaligus simpangan baku terbesar
+4,24 poin persentase, sedangkan Aave V3 menjadi yang paling rendah dan paling
+stabil dengan rerata 4,91%. Perbedaan karakter antar protokol ini, baik pada
+level maupun gejolaknya, menjadi dasar keputusan untuk melatih satu model per
+protokol sebagaimana dirancang pada Subbab 3.7.
+
+Tabel 4.2: Statistik deskriptif APY per protokol setelah pembersihan (%)
+
+| Protokol | n | Rerata | Simp. baku | Min | Median | Maks | TVL rerata (juta US$) |
+|---|---|---|---|---|---|---|---|
+| Aave V3 | 846 | 4,91 | 2,66 | 2,01 | 4,22 | 20,10 | 40,0 |
+| Morpho | 746 | 5,72 | 2,71 | 0,00 | 5,51 | 18,28 | 102,1 |
+| Compound V3 | 830 | 5,98 | 2,91 | 2,78 | 4,87 | 17,51 | 2,5 |
+| Moonwell | 1.013 | 7,44 | 4,24 | 1,64 | 6,08 | 28,70 | 6,8 |
+| Fluid | 627 | 7,13 | 2,97 | 3,30 | 6,22 | 23,26 | 16,4 |
+
+![](figures/hasil_apy_harian.png)
+
+Gambar 4.2: Pergerakan APY harian kelima protokol
+
+Korelasi pergerakan APY antar protokol pada Gambar 4.3 berada pada rentang
+0,44 hingga 0,75, dengan pasangan terkuat Aave V3–Fluid (0,75) dan terlemah
+Aave V3–Morpho (0,44). Korelasi yang positif namun jauh dari sempurna ini
+menunjukkan bahwa kelima protokol memang digerakkan oleh kondisi pasar yang
+sama, tetapi masing-masing menyimpan dinamika spesifik. Kondisi demikian
+menguntungkan strategi rotasi karena protokol berimbal hasil tertinggi
+berpotensi terus berganti dari waktu ke waktu.
+
+![](figures/hasil_korelasi_apy.png)
+
+Gambar 4.3: Korelasi APY antar protokol
+
+Potensi tersebut dikonfirmasi oleh analisis pemenang harian pada Gambar 4.4
+untuk jendela pengamatan bersama 15 Oktober 2024 sampai 3 Juli 2026 (618
+hari). Tidak ada protokol yang selalu unggul: Fluid menjadi yang tertinggi
+pada 41% hari, disusul Moonwell 31%, Morpho 19%, Compound V3 7%, dan Aave V3
+1%. Apabila dana dapat selalu ditempatkan pada protokol terbaik setiap hari,
+rerata APY yang diperoleh mencapai 8,35%, atau 1,16 poin persentase di atas
+protokol statis terbaik — selisih inilah ruang gerak yang diperebutkan oleh
+strategi rotasi berbasis prediksi.
+
+![](figures/hasil_pemenang_harian.png)
+
+Gambar 4.4: Protokol dengan APY tertinggi per hari beserta pangsa hari menang
+
+## 4.3 Hasil Pelatihan Model
+
+Pembentukan sekuens dengan pemeriksaan kontinuitas menghasilkan jumlah sampel
+per protokol sebagaimana Tabel 4.3. Periode validasi dan uji berisi jumlah
+sampel yang hampir seragam antar protokol karena dibatasi tanggal yang sama,
+sedangkan jumlah sampel latih bervariasi mengikuti panjang riwayat
+masing-masing *pool*. Fluid memiliki sampel latih paling sedikit (232) karena
+merupakan *pool* termuda, sementara sampel validasi Moonwell berkurang menjadi
+122 akibat celah data panjang yang dikeluarkan dari pembentukan sekuens.
+
+Tabel 4.3: Jumlah sampel sekuens per protokol
+
+| Protokol | Latih | Validasi | Uji |
+|---|---|---|---|
+| Aave V3 | 451 | 153 | 183 |
+| Morpho | 351 | 153 | 183 |
+| Compound V3 | 450 | 153 | 184 |
+| Moonwell | 531 | 122 | 183 |
+| Fluid | 232 | 153 | 183 |
+
+Pencarian kisi delapan konfigurasi pada Tabel 3.3 menghasilkan konfigurasi
+terpilih per protokol sebagaimana Tabel 4.4, dengan kriteria MAPE validasi
+terendah. Pola yang muncul konsisten dengan karakter data: deret yang lebih
+berisik dan bergejolak (Compound V3, Moonwell, Fluid) memilih kapasitas lebih
+kecil dengan regularisasi lebih kuat, bahkan Compound V3 memilih jendela
+pendek 14 hari yang sesuai dengan sifat lonjakannya yang cepat kembali ke
+rerata. Setiap konfigurasi terpilih kemudian dilatih tiga kali dengan benih
+berbeda dan prediksinya dirata-ratakan.
+
+Tabel 4.4: Konfigurasi terpilih hasil pencarian kisi dan ringkasan pelatihan
+
+| Protokol | Unit | Dropout | Rec. dropout | Jendela | Epoch berhenti | Loss validasi terbaik |
+|---|---|---|---|---|---|---|
+| Aave V3 | 64 | 0,1 | 0,0 | 30 | 26 | 0,0047 |
+| Morpho | 64 | 0,3 | 0,1 | 30 | 40 | 0,0085 |
+| Compound V3 | 32 | 0,3 | 0,1 | 14 | 96 | 0,2703 |
+| Moonwell | 32 | 0,3 | 0,1 | 30 | 95 | 0,1521 |
+| Fluid | 32 | 0,3 | 0,1 | 30 | 39 | 0,0295 |
+
+Kurva loss pelatihan dan validasi kelima model pada Gambar 4.5 menunjukkan
+konvergensi yang sehat: loss latih menurun secara konsisten dan loss validasi
+stabil pada level rendah tanpa tren menanjak, dengan titik hitam menandai
+epoch bobot terbaik yang dipakai model final. Loss latih yang berada di atas
+loss validasi pada sebagian panel merupakan perilaku yang wajar di sini
+karena dua sebab, yaitu *dropout* hanya aktif pada saat pelatihan dan periode
+latih memuat rezim pasar 2023–2024 yang jauh lebih bergejolak daripada
+periode validasi yang relatif tenang.
+
+![](figures/hasil_kurva_loss.png)
+
+Gambar 4.5: Kurva loss pelatihan dan validasi tiap protokol
+
+## 4.4 Hasil Pengujian Model Prediksi
+
+Kinerja prediksi pada periode uji 2 Januari sampai 3 Juli 2026 disajikan pada
+Tabel 4.5, didampingi baseline naif yang mengasumsikan APY esok sama dengan
+hari ini. Tingkat akurasi model, dihitung sebagai 100% dikurangi MAPE, berada
+pada rentang 82,5% sampai 91,9% sehingga kelima protokol melampaui sasaran
+penelitian sebesar 70%. Akurasi tertinggi dicapai pada Aave V3 (91,9%) yang
+deretnya paling stabil, sedangkan terendah pada Moonwell (82,5%) yang paling
+bergejolak, menunjukkan tingkat kesulitan prediksi mengikuti tingkat gejolak
+deret masing-masing.
+
+Tabel 4.5: Metrik prediksi periode uji: LSTM vs baseline naif
+
+| Protokol | RMSE | MAE | MAPE (%) | Akurasi (%) | MAPE naif (%) | Akurasi naif (%) |
+|---|---|---|---|---|---|---|
+| Aave V3 | 1,316 | 0,360 | 8,083 | 91,9 | 6,015 | 94,0 |
+| Morpho | 0,525 | 0,442 | 10,566 | 89,4 | 4,833 | 95,2 |
+| Compound V3 | 0,946 | 0,656 | 16,024 | 84,0 | 15,124 | 84,9 |
+| Moonwell | 2,491 | 1,023 | 17,502 | 82,5 | 14,282 | 85,7 |
+| Fluid | 1,911 | 0,683 | 9,677 | 90,3 | 9,211 | 90,8 |
+
+Hasil tersebut sekaligus menjawab rumusan masalah pertama: model LSTM mampu
+memprediksi imbal hasil harian dengan akurasi 82,5–91,9% pada kelima protokol.
+Baseline naif tetap unggul tipis pada seluruh protokol dengan selisih MAPE
+0,5 sampai 5,7 poin persentase, temuan yang dilaporkan apa adanya dan lazim
+pada deret keuangan yang sangat persisten — nilai hari ini memang merupakan
+penebak terbaik untuk esok pada sebagian besar hari tenang. Meskipun demikian,
+sebagaimana ditunjukkan Subbab 4.5, keunggulan MAPE baseline naif tidak serta
+merta berarti keputusan investasinya lebih baik, karena kualitas keputusan
+rotasi ditentukan oleh kemampuan menangkap perubahan besar antar protokol,
+bukan oleh ketepatan pada hari-hari tenang.
+
+Perbandingan visual prediksi terhadap nilai aktual pada Gambar 4.6
+memperlihatkan prediksi yang mengikuti pola deret dengan mulus namun tampak
+tertinggal sekitar satu langkah pada saat lonjakan. Perilaku ini merupakan
+konsekuensi alami peramalan titik pada deret hampir *random walk*: ramalan
+optimal selalu berada dekat nilai terakhir, dan nilai tambah model terletak
+pada koreksi kecil terarah yang diberikannya, bukan pada kemampuan menebak
+lonjakan yang secara fundamental tidak terprediksi. Diagram pencar pada
+Gambar 4.7 menunjukkan titik-titik yang mengumpul di sekitar garis diagonal
+tanpa bias sistematis yang mencolok pada kelima protokol.
+
+![](figures/hasil_aktual_vs_prediksi.png)
+
+Gambar 4.6: APY aktual vs prediksi LSTM pada periode uji
+
+![](figures/hasil_scatter_prediksi.png)
+
+Gambar 4.7: Diagram pencar prediksi terhadap nilai aktual
+
+Sebagai analisis pelengkap, *confusion matrix* arah pergerakan APY pada
+Gambar 4.8 menghasilkan akurasi arah keseluruhan 54,3%, dengan rincian per
+protokol Compound V3 60,9%, Moonwell 60,7%, Fluid 52,5%, Aave V3 49,2%, dan
+Morpho 48,1%. Angka yang hanya sedikit di atas 50% ini mendekati batas wajar
+prediksi arah harian pada deret hampir *random walk*, dan menariknya justru
+dua protokol dengan MAPE terburuk (Compound V3 dan Moonwell) memiliki akurasi
+arah terbaik karena lonjakan APY keduanya bersifat kembali-ke-rerata sehingga
+arah pembalikannya lebih mudah diantisipasi. Beberapa upaya perbaikan akurasi
+arah telah diuji, meliputi kalibrasi ambang keputusan pada data validasi dan
+penambahan fitur lintas protokol, namun tidak memberikan perbaikan yang
+konsisten antar protokol sehingga tidak diadopsi dan dilaporkan sebagai hasil
+negatif.
+
+![](figures/hasil_cm_arah.png)
+
+Gambar 4.8: Confusion matrix arah pergerakan APY (seluruh protokol)
+
+## 4.5 Hasil Pengujian Strategi Investasi
+
+### 4.5.1 Komposisi Imbal Hasil dan Parameter Strategi
+
+Sebelum simulasi, komposisi imbal hasil kelima *pool* pada periode uji
+diperiksa untuk menerapkan mekanisme akrual riil pada Persamaan (3.7).
+Sebagaimana Tabel 4.6, porsi insentif token terhadap APY total sangat
+bervariasi, dari nol pada Aave V3 hingga 27,0% pada Fluid, sehingga pemodelan
+efisiensi panen insentif menjadi relevan terutama bagi Fluid dan Moonwell.
+
+Tabel 4.6: Porsi komponen insentif (apyReward) terhadap APY total pada periode uji
+
+| Protokol | Porsi insentif (%) |
+|---|---|
+| Aave V3 | 0,0 |
+| Morpho | 0,4 |
+| Compound V3 | 4,9 |
+| Moonwell | 17,9 |
+| Fluid | 27,0 |
+
+Parameter strategi dipilih dari kisi simulasi pada periode validasi
+sebagaimana Tabel 4.7. Kombinasi terbaik adalah ambang histeresis
+δ = 1,0 poin persentase dengan *rebalancing* setiap k = 7 hari, yang
+menghasilkan ROI validasi tersetahunkan 7,47%. Pola pada kisi tersebut
+informatif: ROI validasi cenderung meningkat seiring ambang yang lebih besar
+dan frekuensi yang lebih jarang, mengindikasikan bahwa perpindahan yang
+terlalu responsif lebih banyak merugikan akibat biaya dan sinyal palsu
+dibandingkan menguntungkan. Kedua nilai ini dikunci sebelum evaluasi periode
+uji dilakukan.
+
+Tabel 4.7: ROI validasi tersetahunkan (%) pada kisi ambang × frekuensi rebalancing
+
+| Ambang (pp) | k = 1 hari | k = 2 hari | k = 3 hari | k = 7 hari |
+|---|---|---|---|---|
+| 0,00 | 7,13 | 7,23 | 7,20 | 7,27 |
+| 0,10 | 7,16 | 7,26 | 7,17 | 7,27 |
+| 0,25 | 7,28 | 7,30 | 7,29 | 7,36 |
+| 0,50 | 7,27 | 7,33 | 7,34 | 7,41 |
+| 0,75 | 7,34 | 7,34 | 7,34 | 7,31 |
+| 1,00 | 7,38 | 7,38 | 7,34 | **7,47** |
+
+### 4.5.2 Kinerja Strategi pada Periode Uji
+
+Hasil simulasi 183 hari periode uji dengan modal awal US$10.000 dan biaya
+US$0,30 per perpindahan disajikan pada Tabel 4.8. Strategi Rotasi LSTM
+menempati peringkat pertama dengan ROI tersetahunkan 5,29%, mengungguli
+seluruh strategi pasif termasuk yang terbaik di antaranya, yaitu *stake and
+hold* pada Fluid sebesar 5,26%. Keunggulan dicapai hanya dengan dua kali
+perpindahan sepanjang enam bulan, sehingga total biaya transaksi yang
+dikeluarkan hanya US$0,60.
+
+Tabel 4.8: Kinerja seluruh strategi pada periode uji (183 hari)
+
+| Strategi | ROI total (%) | ROI tahunan (%) | Sharpe | MDD (%) | Jumlah pindah |
+|---|---|---|---|---|---|
+| Rotasi LSTM | 2,618 | **5,29** | 38,5 | 0,0 | 2 |
+| Hold Fluid | 2,606 | 5,26 | 38,6 | 0,0 | 0 |
+| Rotasi naif | 2,531 | 5,11 | 47,4 | 0,0 | 7 |
+| Hold Moonwell | 2,417 | 4,88 | 36,6 | 0,0 | 0 |
+| Basket rata | 2,124 | 4,28 | 89,9 | 0,0 | 0 |
+| Hold Morpho | 2,093 | 4,22 | 147,2 | 0,0 | 0 |
+| Hold Compound V3 | 1,874 | 3,77 | 67,8 | 0,0 | 0 |
+| Hold Aave V3 | 1,634 | 3,29 | 59,0 | 0,0 | 0 |
+
+Tiga perbandingan pada tabel tersebut menjawab rumusan masalah kedua secara
+berlapis. Pertama, terhadap strategi pasif terbaik (Hold Fluid), Rotasi LSTM
+unggul 0,03 poin persentase tersetahunkan — dan perlu dicatat bahwa memilih
+Fluid sebagai tempat diam memerlukan pengetahuan setelah kejadian, sedangkan
+pembanding pasif yang adil secara *ex ante*, yaitu basket rata, tertinggal
+jauh pada 4,28%. Kedua, terhadap rotasi naif (5,11%) yang memakai aturan dan
+biaya identik, keunggulan 0,18 poin persentase murni bersumber dari kualitas
+prediksi model, bukan dari gagasan rotasinya. Ketiga, seluruh nilai *Maximum
+Drawdown* praktis nol dan Sharpe Ratio seluruh strategi sangat tinggi karena
+imbal hasil *lending* stablecoin hampir selalu positif setiap hari; Sharpe
+tertinggi justru dimiliki strategi berdiversifikasi (basket) dan Morpho yang
+deret imbal hasilnya paling stabil, sehingga metrik ini lebih tepat dibaca
+sebagai indikator kehalusan pertumbuhan daripada pembeda profitabilitas.
+
+Kurva ekuitas pada Gambar 4.9 memperlihatkan lintasan Rotasi LSTM yang
+menempel pada protokol terbaik di setiap fase dan berakhir tertinggi. Pola
+alokasinya pada Gambar 4.10 sederhana namun efektif: strategi memegang Fluid
+pada paruh awal, lalu berpindah ke Moonwell ketika prediksi menunjukkan
+pergeseran keunggulan, dengan total hanya dua perpindahan. *Confusion matrix*
+pemilihan protokol pada Gambar 4.11 mencatat strategi berada pada protokol
+ber-APY riil tertinggi pada 50,3% hari — jauh di atas peluang acak 20% untuk
+lima pilihan — dan ringkasan perbandingan ROI seluruh strategi divisualkan
+pada Gambar 4.12.
+
+![](figures/hasil_kurva_ekuitas.png)
+
+Gambar 4.9: Kurva ekuitas seluruh strategi pada periode uji
+
+![](figures/hasil_alokasi_harian.png)
+
+Gambar 4.10: Alokasi harian strategi Rotasi LSTM
+
+![](figures/hasil_cm_pemilihan.png)
+
+Gambar 4.11: Confusion matrix pemilihan protokol harian
+
+![](figures/hasil_roi_bar.png)
+
+Gambar 4.12: Perbandingan ROI tersetahunkan antar strategi
+
+### 4.5.3 Analisis Sensitivitas
+
+Ketahanan kesimpulan diuji terhadap tiga sumber ketidakpastian asumsi.
+Pertama, karena gas *blockchain* bernilai tetap per transaksi, dampak
+relatif biaya terhadap ROI bergantung pada ukuran modal, sebagaimana
+Tabel 4.9: pada modal US$100.000 ke atas ROI praktis tidak berubah bahkan
+ketika gas melonjak ke US$5 per perpindahan, sedangkan pada modal kecil
+US$1.000 gas mahal mulai menggerus hasil secara berarti. Temuan ini
+menegaskan bahwa strategi paling relevan bagi modal ritel menengah ke atas,
+dengan catatan pada modal sangat besar pembatas yang bekerja bergeser dari
+biaya ke kapasitas *pool* karena deposit raksasa akan menurunkan APY melalui
+mekanisme *utilization*.
+
+Tabel 4.9: Sensitivitas ROI tahunan Rotasi LSTM (%) terhadap modal dan harga gas
+
+| Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
+|---|---|---|---|---|
+| US$1.000 | 5,26 | 5,18 | 4,89 | 3,24 |
+| US$10.000 | 5,30 | 5,29 | 5,26 | 5,09 |
+| US$100.000 | 5,30 | 5,30 | 5,30 | 5,28 |
+| US$1.000.000 | 5,30 | 5,30 | 5,30 | 5,30 |
+
+Kedua, terhadap efisiensi panen insentif token, peringkat pertama Rotasi LSTM
+bertahan pada seluruh skenario efisiensi 100% hingga 90% sebagaimana
+Tabel 4.10. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
+menurun, dari 0,03 poin persentase pada efisiensi 99% menjadi 0,06 poin pada
+efisiensi 90%, karena Fluid adalah protokol dengan porsi insentif terbesar
+sehingga paling terdampak pemanenan yang boros. Ketiga, pengaruh frekuensi
+telah tercakup pada kisi Tabel 4.7 yang menunjukkan kinerja stabil pada
+rentang frekuensi satu hingga tujuh hari.
+
+Tabel 4.10: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
+
+| Strategi | 100% | 99% | 95% | 90% |
+|---|---|---|---|---|
+| Rotasi LSTM | 5,30 | 5,29 | 5,25 | 5,20 |
+| Hold Fluid | 5,28 | 5,26 | 5,21 | 5,14 |
+| Rotasi naif | 5,12 | 5,11 | 5,08 | 5,04 |
+
+## 4.6 Pembahasan
+
+Temuan utama penelitian ini adalah bahwa strategi realokasi aktif berbasis
+prediksi LSTM mampu mengungguli seluruh strategi pasif satu-protokol pada
+periode uji enam bulan setelah memperhitungkan biaya transaksi yang
+realistis. Hasil ini sejalan dengan argumen Harvey, Ramachandran, dan Santoro
+(2021) bahwa realokasi dinamis berpotensi menghasilkan imbal hasil berlebih
+dibandingkan strategi diam, sekaligus membuktikan bahwa potensi tersebut
+dapat direalisasikan secara ekonomis pada jaringan *Layer-2* berbiaya rendah
+— kondisi yang tidak terpenuhi pada jaringan utama Ethereum yang biayanya
+jauh lebih tinggi. Gejolak APY yang menjadi bahan bakar strategi ini juga
+teramati jelas pada data, dengan lonjakan hingga 28,7% pada Moonwell,
+konsisten dengan karakter volatilitas imbal hasil DeFi yang dilaporkan
+Gudgeon, Perez, Harz, Livshits, dan Gervais (2020).
+
+Sumber keunggulan strategi dapat diurai dari tiga pembandingnya. Terhadap
+rotasi naif, keunggulan berasal dari sifat prediksi model yang stabil: model
+tidak terpancing lonjakan sesaat yang cepat kembali ke rerata, sehingga hanya
+berpindah dua kali dibandingkan tujuh kali pada rotasi naif, menghemat biaya
+sekaligus menghindari perpindahan yang salah arah. Terhadap strategi pasif,
+keunggulan berasal dari kemampuan menangkap pergeseran rezim antar protokol,
+yang teramati dari perpindahan tunggal Fluid ke Moonwell pada waktu yang
+tepat. Kendali histeresis sadar-biaya yang parameternya dipilih pada periode
+validasi terbukti menjadi komponen penting: kisi pada Tabel 4.7 menunjukkan
+strategi tanpa ambang justru menghasilkan ROI validasi terendah karena
+sebagian besar perpindahan hariannya merupakan derau.
+
+Temuan menarik lainnya adalah ketidaksejajaran antara metrik akurasi prediksi
+dan kinerja strategi. Baseline naif unggul tipis pada MAPE di kelima protokol,
+tetapi rotasi yang dibangun di atasnya kalah 0,18 poin persentase dari rotasi
+berbasis LSTM. Hal ini menunjukkan bahwa untuk aplikasi seleksi protokol,
+ketepatan pada hari-hari tenang (yang mendominasi MAPE) kurang penting
+dibandingkan ketepatan mengenali perubahan yang menggeser peringkat antar
+protokol; model LSTM lebih baik pada aspek kedua meskipun sedikit kalah pada
+aspek pertama. Implikasi metodologisnya, evaluasi model prediksi untuk
+strategi investasi sebaiknya selalu disertai *backtesting*, tidak berhenti
+pada metrik galat semata.
+
+Beberapa keterbatasan perlu dikemukakan agar hasil ini dibaca secara
+proporsional. Pertama, periode uji sepanjang 183 hari hanya mencakup satu
+konfigurasi rezim pasar; kinerja pada rezim yang berbeda, misalnya saat
+gejolak ekstrem seperti yang dijelaskan Gudgeon et al. (2020), belum teruji.
+Kedua, keunggulan terhadap strategi pasif terbaik relatif tipis sehingga
+sensitif terhadap periode evaluasi, meskipun konsistensinya pada seluruh
+skenario sensitivitas memperkuat keyakinan atas arah kesimpulan. Ketiga,
+akurasi arah harian yang mendekati 50% menandakan model belum mampu — dan
+kemungkinan memang tidak mungkin — memprediksi arah gerak harian secara
+konsisten pada deret sepersisten ini; kekuatannya terletak pada magnitudo dan
+peringkat antar protokol. Keempat, simulasi mengasumsikan dana tidak
+mengubah APY *pool* (tanpa *market impact*), asumsi yang wajar untuk modal
+ritel namun tidak untuk dana institusional pada *pool* berlikuiditas kecil
+seperti Compound V3 di Base.
