@@ -11,7 +11,7 @@ posisinya dirangkum pada Subbab 2.1.6.
 
 ### 2.1.1 Dinamika Suku Bunga pada Protokol Lending
 
-Gudgeon, Werner, Perez, dan Knottenbelt (2020) meneliti mekanisme penetapan
+Gudgeon, Werner, et al. (2020) meneliti mekanisme penetapan
 suku bunga pada protokol pasar dana pinjaman (*protocols for loanable
 funds*) yang menjadi fondasi ekosistem *lending* DeFi, dengan studi empiris
 pada Compound, Aave, dan dYdX. Penelitian tersebut menunjukkan bahwa suku
@@ -51,7 +51,7 @@ transaksi.
 
 ### 2.1.3 Prediksi Pasar Kripto Jangka Pendek
 
-Jaquart, Dann, dan Weinhardt (2021) menguji beragam model pembelajaran mesin,
+Jaquart et al. (2021) menguji beragam model pembelajaran mesin,
 termasuk LSTM, untuk memprediksi pergerakan harga Bitcoin pada horizon satu
 menit hingga satu jam. Mereka menemukan bahwa pasar kripto dapat diprediksi
 sedikit di atas peluang acak, dengan model berbasis memori berkinerja
@@ -69,7 +69,7 @@ et al. (2021) mengenai biaya tidak berulang.
 
 ### 2.1.4 Agregator Imbal Hasil di DeFi
 
-Cousaert, Xu, dan Matsui (2022) menyusun sistematisasi pengetahuan atas
+Cousaert et al. (2022) menyusun sistematisasi pengetahuan atas
 agregator imbal hasil (*yield aggregator*) seperti Yearn, Harvest, Idle, dan
 Pickle, yang secara otomatis memindahkan dana pengguna antar protokol untuk
 memaksimalkan imbal hasil. Studi tersebut memformalkan kerangka kerja umum
@@ -159,8 +159,7 @@ fungsi pasar keuangan tradisional secara terbuka dan tanpa perantara (Schär,
 strategi menyediakan likuiditas ke protokol DeFi — melalui *lending*,
 penyediaan likuiditas, maupun *staking* — untuk memperoleh imbal hasil
 berupa bunga, biaya transaksi, atau token imbalan, dengan tujuan
-memaksimalkan imbal hasil tersesuaikan risiko (Harvey, Ramachandran, &
-Santoro, 2021). Imbal hasil lazim dinyatakan sebagai *Annual Percentage
+memaksimalkan imbal hasil tersesuaikan risiko (Harvey et al., 2021). Imbal hasil lazim dinyatakan sebagai *Annual Percentage
 Yield* (APY), yaitu tingkat pengembalian tahunan yang telah memperhitungkan
 bunga majemuk sebagaimana Persamaan (2.1).
 
@@ -207,7 +206,7 @@ Base adalah jaringan *Layer-2* Ethereum yang dibangun dengan teknologi
 *optimistic rollup*, yaitu pendekatan penskalaan yang mengeksekusi transaksi
 di luar rantai utama lalu mengunggah datanya secara terkompresi ke Ethereum,
 dengan asumsi transaksi valid kecuali terbukti sebaliknya melalui mekanisme
-*fraud proof* (Thibault, Sarry, & Hafid, 2022). Pendekatan ini memangkas
+*fraud proof* (Thibault et al., 2022). Pendekatan ini memangkas
 biaya transaksi hingga dua orde besaran dibandingkan jaringan utama
 Ethereum, dengan biaya per transaksi di Base berada pada kisaran beberapa
 sen dolar AS (Base, 2026). Waktu blok Base yang singkat, sekitar dua detik,

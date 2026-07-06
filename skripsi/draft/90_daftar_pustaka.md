@@ -9,6 +9,11 @@ Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., … Zheng, X.
 the 12th USENIX Symposium on Operating Systems Design and Implementation
 (OSDI '16)*, 265–283.
 
+Bartoletti, M., Chiang, J. H., & Lluch-Lafuente, A. (2021). SoK: Lending
+pools in decentralized finance. Dalam *Financial Cryptography and Data
+Security: FC 2021 International Workshops* (hlm. 553–578). Berlin: Springer.
+https://doi.org/10.48550/arXiv.2012.13230
+
 Base. (2026). *Base documentation: Fees*. Diakses 4 Juli 2026, dari
 https://docs.base.org/chain/fees
 
@@ -100,6 +105,11 @@ Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., & Salakhutdinov, R.
 Thibault, L. T., Sarry, T., & Hafid, A. S. (2022). Blockchain scaling using
 rollups: A comprehensive survey. *IEEE Access*, *10*, 93039–93054.
 https://doi.org/10.1109/ACCESS.2022.3200051
+
+Willmott, C. J., & Matsuura, K. (2005). Advantages of the mean absolute
+error (MAE) over the root mean square error (RMSE) in assessing average
+model performance. *Climate Research*, *30*(1), 79–82.
+https://doi.org/10.3354/cr030079
 
 Zheng, Z., Xie, S., Dai, H. N., Chen, W., Chen, X., Weng, J., & Imran, M.
 (2020). An overview on smart contracts: Challenges, advances and platforms.

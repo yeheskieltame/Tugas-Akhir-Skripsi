@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 mkdir -p ../build
 # urutan bab: semua file bab*.md terurut nama, ditutup daftar pustaka
-pandoc 00_intisari_abstract.md $(ls bab*.md 2>/dev/null | sort) 90_daftar_pustaka.md \
+pandoc 00_kata_pengantar.md 00_intisari_abstract.md $(ls bab*.md 2>/dev/null | sort) 90_daftar_pustaka.md \
   --reference-doc="../Template Skripsi Baru.docx" \
   --resource-path=. \
   -o ../build/skripsi_draft.docx

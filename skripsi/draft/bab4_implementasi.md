@@ -365,15 +365,14 @@ Tabel 4.10: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
 Temuan utama penelitian ini adalah bahwa strategi realokasi aktif berbasis
 prediksi LSTM mampu mengungguli seluruh strategi pasif satu-protokol pada
 periode uji enam bulan setelah memperhitungkan biaya transaksi yang
-realistis. Hasil ini sejalan dengan argumen Harvey, Ramachandran, dan Santoro
-(2021) bahwa realokasi dinamis berpotensi menghasilkan imbal hasil berlebih
+realistis. Hasil ini sejalan dengan argumen Harvey et al. (2021) bahwa realokasi dinamis berpotensi menghasilkan imbal hasil berlebih
 dibandingkan strategi diam, sekaligus membuktikan bahwa potensi tersebut
 dapat direalisasikan secara ekonomis pada jaringan *Layer-2* berbiaya rendah
 — kondisi yang tidak terpenuhi pada jaringan utama Ethereum yang biayanya
 jauh lebih tinggi. Gejolak APY yang menjadi bahan bakar strategi ini juga
 teramati jelas pada data, dengan lonjakan hingga 28,7% pada Moonwell,
 konsisten dengan karakter volatilitas imbal hasil DeFi yang dilaporkan
-Gudgeon, Perez, Harz, Livshits, dan Gervais (2020).
+Gudgeon, Perez, et al. (2020).
 
 Sumber keunggulan strategi dapat diurai dari tiga pembandingnya. Terhadap
 rotasi naif, keunggulan berasal dari sifat prediksi model yang stabil: model
@@ -401,7 +400,7 @@ pada metrik galat semata.
 Beberapa keterbatasan perlu dikemukakan agar hasil ini dibaca secara
 proporsional. Pertama, periode uji sepanjang 183 hari hanya mencakup satu
 konfigurasi rezim pasar; kinerja pada rezim yang berbeda, misalnya saat
-gejolak ekstrem seperti yang dijelaskan Gudgeon et al. (2020), belum teruji.
+gejolak ekstrem seperti yang dijelaskan Gudgeon, Perez, et al. (2020), belum teruji.
 Kedua, keunggulan terhadap strategi pasif terbaik relatif tipis sehingga
 sensitif terhadap periode evaluasi, meskipun konsistensinya pada seluruh
 skenario sensitivitas memperkuat keyakinan atas arah kesimpulan. Ketiga,

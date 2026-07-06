@@ -13,7 +13,7 @@ Rulebook hasil riset 2026-07-06. Sumber otoritas (urutan prioritas):
 | Elemen | Aturan |
 |---|---|
 | Kertas | A4 (21 × 29,7 cm) |
-| Margin | kiri 4 cm, atas 4 ccm, kanan 3 cm, bawah 3 cm |
+| Margin | kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm |
 | Font isi | **Calibri 12 pt** (bukan Times New Roman — theme font template) |
 | Font kode program | Courier New (hanya lampiran/potongan kode) |
 | Rumus | equation editor (Cambria Math), bernomor per bab: (2.1), (3.4) |

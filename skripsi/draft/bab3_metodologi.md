@@ -202,7 +202,7 @@ Satu model LSTM dilatih untuk setiap protokol karena karakteristik statistik
 kelima deret APY berbeda nyata, baik dari level, volatilitas, maupun porsi
 insentifnya. Arsitektur dasar terdiri atas satu lapisan LSTM (Hochreiter &
 Schmidhuber, 1997) dengan 16 sampai 64 unit, diikuti lapisan *dropout*
-(Srivastava, Hinton, Krizhevsky, Sutskever, & Salakhutdinov, 2014) dan satu
+(Srivastava et al., 2014) dan satu
 neuron keluaran linear yang memprediksi delta APY terstandardisasi. Kapasitas
 yang relatif kecil ini disengaja karena jumlah sampel latih per protokol
 berada pada kisaran ratusan, sehingga model besar berisiko tinggi mengalami
@@ -312,8 +312,7 @@ $$S_{t} = S_{t-1}\left(1 + \frac{\text{APY}_{\text{riil},t}}{100}\right)^{1/365}
 Biaya transaksi dimodelkan sesuai sifat gas *blockchain* yang bernilai tetap
 per transaksi dan tidak proporsional terhadap nilai yang dipindahkan. Satu
 perpindahan terdiri atas dua transaksi (penarikan dan penyetoran) dengan
-asumsi konservatif US$0,15 per transaksi di Base (Base, 2026; Thibault,
-Sarry, & Hafid, 2022), sehingga saldo dikurangi US$0,30 setiap kali strategi
+asumsi konservatif US$0,15 per transaksi di Base (Base, 2026; Thibault et al., 2022), sehingga saldo dikurangi US$0,30 setiap kali strategi
 berpindah protokol. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
 
