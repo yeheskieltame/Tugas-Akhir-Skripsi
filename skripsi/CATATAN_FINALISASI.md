@@ -1,22 +1,25 @@
-# Checklist Finalisasi Dokumen (langkah manual di Microsoft Word)
+# Checklist Finalisasi Dokumen
 
-Draf konten lengkap dihasilkan `draft/build.sh` → `build/skripsi_draft.docx`.
-Langkah-langkah berikut HARUS dikerjakan manual di Word karena melibatkan
-elemen template yang tidak dapat digenerasi (logo, tanda tangan, field
-otomatis). Kerjakan pada salinan dari `Template Skripsi Baru.docx`.
+**Dokumen utuh sudah dirakit otomatis**: `bash skripsi/draft/build.sh` →
+`skripsi/build/Skripsi_71220903.docx` (pandoc isi bab + `assemble.py` menyalin
+template FTI dan mengisi placeholder). Yang sudah otomatis: sampul & halaman
+judul, pernyataan, persetujuan, pengesahan, publikasi, persembahan, motto, kata
+pengantar, daftar isi/tabel/gambar (field TOC, diperbarui saat dibuka), intisari,
+abstract, BAB I–V, daftar pustaka (hanging indent), lampiran A, nomor halaman
+romawi (depan) → arab (BAB I), persamaan bernomor rata kanan, caption gambar/tabel.
 
-## A. Perakitan dokumen final
-- [ ] Buka `Template Skripsi Baru.docx`, simpan sebagai `Skripsi_71220903.docx`.
-- [ ] Isi halaman sampul & halaman judul: judul lengkap, nama, NIM, tahun.
-- [ ] Halaman Persetujuan: isi judul, nama, NIM, semester/TA, nama kedua
-      dosen pembimbing.
-- [ ] Halaman Pengesahan: nama dewan penguji (diisi setelah jadwal sidang).
-- [ ] Salin isi `build/skripsi_draft.docx` (Kata Pengantar s.d. Daftar
-      Pustaka) menggantikan bagian isi template, pertahankan gaya template.
-- [ ] Kata Pengantar: isi nama dosen pembimbing I & II dan tanggal
-      (placeholder ditandai kurung siku).
+## A. Yang masih manual di Word (buka `Skripsi_71220903.docx`)
+- [ ] Saat dibuka Word menanyakan "update fields?" → pilih **Yes** agar Daftar
+      Isi/Tabel/Gambar terisi nomor halaman terbaru (atau Ctrl+A lalu F9).
+- [ ] Halaman Persetujuan & Kata Pengantar: ganti "[Nama Dosen Pembimbing I/II
+      beserta gelar]" dan "Nama Lengkap Dosen 1/2 dan Gelar" dengan nama asli;
+      isi "Pada tanggal".
+- [ ] Halaman Pengesahan: nama dewan penguji (setelah jadwal sidang) dan tanggal.
+- [ ] Persembahan & Motto: teks bawaan template masih dipakai — sesuaikan bila mau.
+- [ ] Tanggal "Yogyakarta, September 2026" di beberapa halaman: sesuaikan dengan
+      tanggal pengesahan.
 
-## B. Format yang perlu dicek setelah penyalinan
+## B. Format yang perlu dicek (sudah dibuat otomatis, cek ulang saja)
 - [ ] Setiap BAB mulai di halaman baru (Insert > Page Break bila perlu).
 - [ ] Nomor halaman: romawi kecil (i, ii, iii, …) untuk halaman depan,
       angka arab mulai BAB I (gunakan Section Break).
