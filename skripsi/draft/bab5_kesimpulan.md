@@ -13,9 +13,9 @@ kesimpulan penelitian ini adalah sebagai berikut:
    masih unggul tipis pada metrik MAPE di seluruh protokol, temuan yang
    wajar pada deret sepersisten APY dan tidak menghalangi kegunaan model
    pada tingkat strategi.
-2. Strategi rotasi berbasis prediksi LSTM menghasilkan ROI tersetahunkan
-   5,29% pada periode uji — tertinggi di antara sembilan strategi yang
-   diuji — mengungguli strategi pasif terbaik (*stake and hold* pada Fluid,
+2. Strategi rotasi berbasis prediksi LSTM dengan ambang histeresis
+   menghasilkan ROI tersetahunkan 5,29% pada periode uji — tertinggi di
+   antara sepuluh strategi yang diuji — mengungguli strategi pasif terbaik (*stake and hold* pada Fluid,
    5,26%), rotasi naif (5,11%), basket rata (4,28%), serta *stake and hold*
    pada empat protokol lainnya (3,29% sampai 4,88%), dengan *Sharpe Ratio*
    38,5 yang setara strategi pasif terbaik dan hanya dua kali perpindahan.
@@ -29,8 +29,10 @@ kesimpulan penelitian ini adalah sebagai berikut:
    *backtesting*, karena kualitas keputusan rotasi ditentukan oleh
    kemampuan mengenali pergeseran peringkat antar protokol. Kedua, kendali
    histeresis sadar-biaya yang parameternya dipilih pada periode validasi
-   terbukti esensial untuk mencegah perpindahan berlebihan yang menggerus
-   keuntungan. Ketiga, karena gas *blockchain* bernilai tetap per
+   memangkas perpindahan rotasi LSTM dari 34 menjadi 2 kali; tanpa ambang,
+   rotasi murni berakhir di bawah *stake and hold* terbaik pada modal
+   US$10.000 dan merugi pada modal kecil bergas mahal, meskipun pada modal
+   US$100.000 ke atas ia justru unggul karena biaya menjadi tidak berarti. Ketiga, karena gas *blockchain* bernilai tetap per
    transaksi, dampak biaya menyusut menuju nol pada modal besar, sehingga
    kelayakan strategi pada modal kecil ditentukan biaya sedangkan pada
    modal sangat besar ditentukan kapasitas *pool*.

@@ -275,18 +275,25 @@ arah pergerakan APY (naik atau tidak) beserta akurasi arah per protokol.
 
 ### 3.8.2 Perancangan Strategi Rotasi dan Backtesting
 
-Strategi yang diusulkan, selanjutnya disebut Rotasi LSTM, mengalokasikan
-seluruh saldo ke satu protokol berdasarkan prediksi APY esok hari dari
-ensemble model. Aturan keputusannya dilengkapi dua kendali sadar-biaya, yaitu
-frekuensi *rebalancing* setiap $k$ hari dan ambang histeresis $\delta$:
-perpindahan hanya dilakukan apabila hari tersebut adalah hari *rebalancing*
-dan prediksi APY protokol kandidat melebihi prediksi protokol yang sedang
-dipegang lebih dari $\delta$ poin persentase. Alur keputusan lengkap
-disajikan pada Gambar 3.3.
+Eksperimen *backtesting* membandingkan tiga kelompok strategi. Pertama,
+**Rotasi LSTM murni** mengalokasikan seluruh saldo setiap hari ke protokol
+dengan prediksi APY esok hari tertinggi dari ensemble model tanpa saringan
+apa pun, sehingga setiap pergantian peringkat prediksi langsung memicu
+perpindahan. Kedua, strategi pasif *stake and hold* mendiamkan dana pada satu
+protokol sepanjang periode uji, disimulasikan untuk masing-masing dari kelima
+protokol. Ketiga, **Rotasi LSTM + ambang** memakai sinyal prediksi yang sama
+namun dilengkapi dua kendali sadar-biaya, yaitu frekuensi *rebalancing*
+setiap $k$ hari dan ambang histeresis $\delta$: perpindahan hanya dilakukan
+apabila hari tersebut adalah hari *rebalancing* dan prediksi APY protokol
+kandidat melebihi prediksi protokol yang sedang dipegang lebih dari $\delta$
+poin persentase. Rotasi murni merupakan kasus khusus aturan ini dengan
+$k = 1$ dan $\delta = 0$, sehingga selisih kinerja keduanya mengukur secara
+langsung nilai tambah kendali sadar-biaya tersebut. Alur keputusan strategi
+berambang disajikan pada Gambar 3.3.
 
 ![](figures/alur_strategi_rotasi.png)
 
-Gambar 3.3: Alur keputusan harian strategi Rotasi LSTM
+Gambar 3.3: Alur keputusan harian strategi Rotasi LSTM + ambang
 
 Nilai $\delta$ dan $k$ tidak ditetapkan sembarang, melainkan dipilih dari kisi
 $\delta \in \{0; 0,1; 0,25; 0,5; 0,75; 1,0\}$ poin persentase dan
@@ -316,12 +323,11 @@ asumsi konservatif US$0,15 per transaksi di Base (Base, 2026; Thibault et al., 2
 berpindah protokol. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
 
-Kinerja Rotasi LSTM dibandingkan terhadap tujuh strategi pembanding, yaitu
-strategi pasif *stake and hold* pada masing-masing dari kelima protokol,
-strategi basket yang membagi rata dana ke lima protokol, dan strategi rotasi
-naif yang berpindah mengikuti APY aktual tertinggi kemarin dengan aturan
-kendali yang sama. Rotasi naif berperan sebagai kontrol eksperimen: apabila
-Rotasi LSTM mengunggulinya, keunggulan tersebut bersumber dari kemampuan
+Di luar tiga kelompok strategi eksperimen tersebut, disertakan dua pembanding
+tambahan, yaitu strategi basket yang membagi rata dana ke lima protokol dan
+strategi rotasi naif yang berpindah mengikuti APY aktual tertinggi kemarin
+dengan aturan kendali yang sama seperti Rotasi LSTM + ambang. Rotasi naif
+berperan sebagai kontrol eksperimen: apabila Rotasi LSTM mengunggulinya, keunggulan tersebut bersumber dari kemampuan
 prediksi model dan bukan sekadar dari gagasan rotasi itu sendiri. Evaluasi
 kinerja menggunakan ROI pada Persamaan (3.9) (Fabozzi & Drake, 2010), ROI
 tersetahunkan pada Persamaan (3.10), *Sharpe Ratio* tersetahunkan pada

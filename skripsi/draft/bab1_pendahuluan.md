@@ -132,8 +132,10 @@ hari ke depan; konfigurasi model dipilih melalui pencarian kisi pada data
 validasi dan prediksi akhir diambil dari rata-rata ensemble tiga model.
 Tahap kedua menguji nilai ekonomis prediksi: parameter strategi rotasi
 dipilih pada periode validasi, kemudian strategi disimulasikan pada periode
-uji 183 hari terhadap tujuh strategi pembanding dengan mekanisme akrual dan
-biaya yang meniru kondisi nyata. Rincian lengkap setiap tahapan diuraikan
+uji 183 hari dalam tiga kelompok strategi, yaitu rotasi LSTM murni tanpa
+saringan, *stake and hold* pada tiap protokol, dan rotasi LSTM berambang
+histeresis, ditambah basket rata dan rotasi naif sebagai pembanding, dengan
+mekanisme akrual dan biaya yang meniru kondisi nyata. Rincian lengkap setiap tahapan diuraikan
 pada Bab III.
 
 ## 1.8 Sistematika Penulisan

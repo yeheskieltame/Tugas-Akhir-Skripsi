@@ -261,19 +261,25 @@ Tabel 4.7: ROI validasi tersetahunkan (%) pada kisi ambang × frekuensi rebalanc
 ### 4.5.2 Kinerja Strategi pada Periode Uji
 
 Hasil simulasi 183 hari periode uji dengan modal awal US$10.000 dan biaya
-US$0,30 per perpindahan disajikan pada Tabel 4.8. Strategi Rotasi LSTM
-menempati peringkat pertama dengan ROI tersetahunkan 5,29%, mengungguli
-seluruh strategi pasif termasuk yang terbaik di antaranya, yaitu *stake and
-hold* pada Fluid sebesar 5,26%. Keunggulan dicapai hanya dengan dua kali
-perpindahan sepanjang enam bulan, sehingga total biaya transaksi yang
-dikeluarkan hanya US$0,60.
+US$0,30 per perpindahan disajikan pada Tabel 4.8. Strategi Rotasi LSTM +
+ambang menempati peringkat pertama dengan ROI tersetahunkan 5,29%,
+mengungguli seluruh strategi pasif termasuk yang terbaik di antaranya, yaitu
+*stake and hold* pada Fluid sebesar 5,26%. Keunggulan dicapai hanya dengan
+dua kali perpindahan sepanjang enam bulan, sehingga total biaya transaksi
+yang dikeluarkan hanya US$0,60. Rotasi LSTM murni yang mengikuti prediksi
+tanpa saringan berpindah 34 kali dan berakhir pada 5,25%, sedikit di bawah
+Hold Fluid: sinyal prediksinya sama, tetapi tanpa ambang strategi mengejar
+selisih prediksi harian yang kecil dan bising, sehingga sebagian perpindahan
+berbalik arah dalam beberapa hari dan biaya gas US$10,20 yang terkumpul
+menghapus keunggulan imbal hasil kotornya.
 
 Tabel 4.8: Kinerja seluruh strategi pada periode uji (183 hari)
 
 | Strategi | ROI total (%) | ROI tahunan (%) | Sharpe | MDD (%) | Jumlah pindah |
 |---|---|---|---|---|---|
-| Rotasi LSTM | 2,618 | **5,29** | 38,5 | 0,0 | 2 |
+| Rotasi LSTM + ambang | 2,618 | **5,29** | 38,5 | 0,0 | 2 |
 | Hold Fluid | 2,606 | 5,26 | 38,6 | 0,0 | 0 |
+| Rotasi LSTM murni | 2,597 | 5,25 | 37,2 | 0,0 | 34 |
 | Rotasi naif | 2,531 | 5,11 | 47,4 | 0,0 | 7 |
 | Hold Moonwell | 2,417 | 4,88 | 36,6 | 0,0 | 0 |
 | Basket rata | 2,124 | 4,28 | 89,9 | 0,0 | 0 |
@@ -281,9 +287,9 @@ Tabel 4.8: Kinerja seluruh strategi pada periode uji (183 hari)
 | Hold Compound V3 | 1,874 | 3,77 | 67,8 | 0,0 | 0 |
 | Hold Aave V3 | 1,634 | 3,29 | 59,0 | 0,0 | 0 |
 
-Tiga perbandingan pada tabel tersebut menjawab rumusan masalah kedua secara
+Empat perbandingan pada tabel tersebut menjawab rumusan masalah kedua secara
 berlapis. Pertama, terhadap strategi pasif terbaik (Hold Fluid), Rotasi LSTM
-unggul 0,03 poin persentase tersetahunkan — dan perlu dicatat bahwa memilih
++ ambang unggul 0,03 poin persentase tersetahunkan — dan perlu dicatat bahwa memilih
 Fluid sebagai tempat diam memerlukan pengetahuan setelah kejadian, sedangkan
 pembanding pasif yang adil secara *ex ante*, yaitu basket rata, tertinggal
 jauh pada 4,28%. Kedua, terhadap rotasi naif (5,11%) yang memakai aturan dan
@@ -294,15 +300,23 @@ imbal hasil *lending* stablecoin hampir selalu positif setiap hari; Sharpe
 tertinggi justru dimiliki strategi berdiversifikasi (basket) dan Morpho yang
 deret imbal hasilnya paling stabil, sehingga metrik ini lebih tepat dibaca
 sebagai indikator kehalusan pertumbuhan daripada pembeda profitabilitas.
+Keempat, terhadap rotasi murni yang memakai prediksi identik, ambang
+histeresis memangkas jumlah perpindahan dari 34 menjadi 2 dan menaikkan ROI
+0,04 poin persentase pada modal US$10.000, sehingga nilai tambah kendali
+sadar-biaya terukur secara terpisah dari nilai tambah prediksi.
 
-Kurva ekuitas pada Gambar 4.9 memperlihatkan lintasan Rotasi LSTM yang
-menempel pada protokol terbaik di setiap fase dan berakhir tertinggi. Pola
-alokasinya pada Gambar 4.10 sederhana namun efektif: strategi memegang Fluid
-pada paruh awal, lalu berpindah ke Moonwell ketika prediksi menunjukkan
-pergeseran keunggulan, dengan total hanya dua perpindahan. *Confusion matrix*
-pemilihan protokol pada Gambar 4.11 mencatat strategi berada pada protokol
-ber-APY riil tertinggi pada 50,3% hari — jauh di atas peluang acak 20% untuk
-lima pilihan — dan ringkasan perbandingan ROI seluruh strategi divisualkan
+Kurva ekuitas pada Gambar 4.9 memperlihatkan lintasan Rotasi LSTM + ambang
+yang menempel pada protokol terbaik di setiap fase dan berakhir tertinggi.
+Pola alokasi kedua strategi LSTM pada Gambar 4.10 kontras: rotasi murni
+berganti-ganti protokol hampir setiap pekan mengikuti fluktuasi prediksi,
+sedangkan versi berambang sederhana namun efektif: memegang Moonwell sejak
+awal Januari, berpindah ke Fluid pada akhir Maret ketika prediksi menunjukkan
+pergeseran keunggulan, lalu kembali ke Moonwell pada akhir Mei, dengan total
+hanya dua perpindahan. *Confusion matrix* pemilihan
+protokol pada Gambar 4.11 mencatat strategi berambang berada pada protokol
+ber-APY riil tertinggi pada 50,3% hari dan rotasi murni pada 54,6% hari —
+keduanya jauh di atas peluang acak 20% untuk lima pilihan; rotasi murni
+lebih sering tepat sasaran namun membayar mahal untuk mengejarnya — dan ringkasan perbandingan ROI seluruh strategi divisualkan
 pada Gambar 4.12.
 
 ![](figures/hasil_kurva_ekuitas.png)
@@ -311,7 +325,7 @@ Gambar 4.9: Kurva ekuitas seluruh strategi pada periode uji
 
 ![](figures/hasil_alokasi_harian.png)
 
-Gambar 4.10: Alokasi harian strategi Rotasi LSTM
+Gambar 4.10: Alokasi harian strategi Rotasi LSTM murni dan Rotasi LSTM + ambang
 
 ![](figures/hasil_cm_pemilihan.png)
 
@@ -332,19 +346,31 @@ US$1.000 gas mahal mulai menggerus hasil secara berarti. Temuan ini
 menegaskan bahwa strategi paling relevan bagi modal ritel menengah ke atas,
 dengan catatan pada modal sangat besar pembatas yang bekerja bergeser dari
 biaya ke kapasitas *pool* karena deposit raksasa akan menurunkan APY melalui
-mekanisme *utilization*.
+mekanisme *utilization*. Perbandingan dengan rotasi murni pada tabel yang
+sama memperjelas peran ambang: pada modal US$1.000 dengan gas US$5, rotasi
+murni yang berpindah 34 kali runtuh ke ROI negatif (−26,92%) sedangkan versi
+berambang tetap positif (3,24%); sebaliknya pada modal US$100.000 ke atas
+biaya menjadi tidak berarti dan rotasi murni justru unggul (5,44% hingga
+5,46%) karena imbal hasil kotornya lebih tinggi. Ambang histeresis dengan
+demikian bukan penyempurna universal, melainkan kendali sadar-biaya yang
+nilainya ditentukan rasio gas terhadap modal; pola ini divisualkan pada
+Gambar 4.13.
 
-Tabel 4.9: Sensitivitas ROI tahunan Rotasi LSTM (%) terhadap modal dan harga gas
+Tabel 4.9: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas — Rotasi LSTM + ambang / Rotasi LSTM murni
 
 | Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
 |---|---|---|---|---|
-| US$1.000 | 5,26 | 5,18 | 4,89 | 3,24 |
-| US$10.000 | 5,30 | 5,29 | 5,26 | 5,09 |
-| US$100.000 | 5,30 | 5,30 | 5,30 | 5,28 |
-| US$1.000.000 | 5,30 | 5,30 | 5,30 | 5,30 |
+| US$1.000 | 5,26 / 4,75 | 5,18 / 3,35 | 4,89 / −1,49 | 3,24 / −26,92 |
+| US$10.000 | 5,30 / 5,39 | 5,29 / 5,25 | 5,26 / 4,75 | 5,09 / 1,95 |
+| US$100.000 | 5,30 / 5,45 | 5,30 / 5,44 | 5,30 / 5,39 | 5,28 / 5,10 |
+| US$1.000.000 | 5,30 / 5,46 | 5,30 / 5,46 | 5,30 / 5,45 | 5,30 / 5,42 |
+
+![](figures/hasil_sens_modal.png)
+
+Gambar 4.13: Peran ambang terhadap ukuran modal — ROI rotasi LSTM murni dan berambang pada gas US$0,30 dan US$5,00
 
 Kedua, terhadap efisiensi panen insentif token, peringkat pertama Rotasi LSTM
-bertahan pada seluruh skenario efisiensi 100% hingga 90% sebagaimana
++ ambang bertahan pada seluruh skenario efisiensi 100% hingga 90% sebagaimana
 Tabel 4.10. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
 menurun, dari 0,03 poin persentase pada efisiensi 99% menjadi 0,06 poin pada
 efisiensi 90%, karena Fluid adalah protokol dengan porsi insentif terbesar
@@ -356,7 +382,8 @@ Tabel 4.10: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
 
 | Strategi | 100% | 99% | 95% | 90% |
 |---|---|---|---|---|
-| Rotasi LSTM | 5,30 | 5,29 | 5,25 | 5,20 |
+| Rotasi LSTM + ambang | 5,30 | 5,29 | 5,25 | 5,20 |
+| Rotasi LSTM murni | 5,26 | 5,25 | 5,20 | 5,14 |
 | Hold Fluid | 5,28 | 5,26 | 5,21 | 5,14 |
 | Rotasi naif | 5,12 | 5,11 | 5,08 | 5,04 |
 
@@ -374,17 +401,26 @@ teramati jelas pada data, dengan lonjakan hingga 28,7% pada Moonwell,
 konsisten dengan karakter volatilitas imbal hasil DeFi yang dilaporkan
 Gudgeon, Perez, et al. (2020).
 
-Sumber keunggulan strategi dapat diurai dari tiga pembandingnya. Terhadap
+Sumber keunggulan strategi dapat diurai dari empat pembandingnya. Terhadap
+rotasi LSTM murni yang memakai prediksi identik, keunggulan sepenuhnya
+berasal dari kendali sadar-biaya: ambang menyaring selisih prediksi harian
+yang lebih kecil dari galat model sehingga 32 perpindahan yang sebagian besar
+berbalik arah dalam hitungan hari tidak pernah dieksekusi. Terhadap
 rotasi naif, keunggulan berasal dari sifat prediksi model yang stabil: model
 tidak terpancing lonjakan sesaat yang cepat kembali ke rerata, sehingga hanya
 berpindah dua kali dibandingkan tujuh kali pada rotasi naif, menghemat biaya
 sekaligus menghindari perpindahan yang salah arah. Terhadap strategi pasif,
 keunggulan berasal dari kemampuan menangkap pergeseran rezim antar protokol,
-yang teramati dari perpindahan tunggal Fluid ke Moonwell pada waktu yang
-tepat. Kendali histeresis sadar-biaya yang parameternya dipilih pada periode
+yang teramati dari perpindahan Moonwell ke Fluid pada akhir Maret dan kembali
+ke Moonwell pada akhir Mei, keduanya pada waktu yang tepat. Kendali histeresis sadar-biaya yang parameternya dipilih pada periode
 validasi terbukti menjadi komponen penting: kisi pada Tabel 4.7 menunjukkan
 strategi tanpa ambang justru menghasilkan ROI validasi terendah karena
-sebagian besar perpindahan hariannya merupakan derau.
+sebagian besar perpindahan hariannya merupakan derau, dan pola yang sama
+terkonfirmasi pada periode uji melalui rotasi murni. Namun analisis
+sensitivitas menunjukkan batas berlakunya: manfaat ambang bergantung pada
+rasio gas terhadap modal, sehingga pada modal sangat besar rotasi tanpa
+ambang dapat lebih menguntungkan karena imbal hasil kotornya lebih tinggi
+sementara biayanya tidak lagi berarti.
 
 Temuan menarik lainnya adalah ketidaksejajaran antara metrik akurasi prediksi
 dan kinerja strategi. Baseline naif unggul tipis pada MAPE di kelima protokol,
