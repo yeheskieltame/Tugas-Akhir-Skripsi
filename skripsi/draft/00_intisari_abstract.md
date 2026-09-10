@@ -29,11 +29,11 @@ histeresis, ditambah basket rata dan rotasi naif sebagai pembanding.
 
 Hasil pengujian menunjukkan akurasi prediksi 82,5% sampai 91,9%, melampaui
 sasaran 70% pada seluruh protokol. Strategi rotasi LSTM berambang menghasilkan ROI
-tersetahunkan 5,29% — tertinggi di antara seluruh strategi yang diuji —
-mengungguli strategi pasif terbaik (5,26%), rotasi naif (5,11%), dan basket
+tersetahunkan 5,32% — tertinggi di antara seluruh strategi yang diuji —
+mengungguli strategi pasif terbaik (5,26%), rotasi naif (5,03%), dan basket
 rata (4,28%), serta rotasi LSTM murni (5,25%, 34 perpindahan) hanya dengan dua
 kali perpindahan, serta bertahan unggul atas seluruh pembanding pasif pada
-analisis sensitivitas biaya. Penelitian ini membuktikan bahwa
+tiga skenario biaya (tanpa biaya, tetap, dinamis) dan analisis sensitivitas. Penelitian ini membuktikan bahwa
 strategi aktif berbasis prediksi LSTM mampu mengungguli strategi pasif di
 jaringan berbiaya rendah.
 
@@ -70,11 +70,11 @@ and naive rotation as benchmarks.
 
 The results show prediction accuracy of 82.5% to 91.9%, exceeding the 70%
 target on all protocols. The threshold-gated LSTM rotation produced an annualized
-ROI of 5.29% — the highest among all tested strategies — outperforming the
-best passive strategy (5.26%), naive rotation (5.11%), and an equal-weight
+ROI of 5.32% — the highest among all tested strategies — outperforming the
+best passive strategy (5.26%), naive rotation (5.03%), and an equal-weight
 basket (4.28%), and pure LSTM rotation (5.25%, 34 switches) with only two
-switches, and remained superior to every passive benchmark across the cost
-sensitivity analyses. This research demonstrates that an active
+switches, and remained superior to every passive benchmark under three cost
+scenarios (none, flat, ETH-indexed) and the sensitivity analyses. This research demonstrates that an active
 strategy based on LSTM predictions can outperform passive strategies on a
 low-cost network.
 

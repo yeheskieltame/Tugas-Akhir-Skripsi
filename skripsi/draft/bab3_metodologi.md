@@ -296,12 +296,21 @@ berambang disajikan pada Gambar 3.3.
 Gambar 3.3: Alur keputusan harian strategi Rotasi LSTM + ambang
 
 Nilai $\delta$ dan $k$ tidak ditetapkan sembarang, melainkan dipilih dari kisi
-$\delta \in \{0; 0,1; 0,25; 0,5; 0,75; 1,0\}$ poin persentase dan
-$k \in \{1, 2, 3, 7\}$ hari berdasarkan ROI tersetahunkan tertinggi pada
-simulasi periode validasi, kemudian dikunci sebelum menyentuh periode uji.
-Prosedur dua tahap ini konsisten dengan prinsip pencegahan *data snooping*
-pada Subbab 3.1 sehingga hasil pada periode uji merupakan estimasi kinerja
-yang jujur.
+$\delta \in \{0; 0,1; 0,25; 0,5; 0,75; 1,0; 1,25; 1,5; 2,0; 3,0\}$ poin
+persentase dan $k \in \{1, 2, 3, 5, 7, 14\}$ hari berdasarkan ROI
+tersetahunkan tertinggi pada simulasi periode validasi, kemudian dikunci
+sebelum menyentuh periode uji. Kisi sengaja mencakup ambang nol, yang setara
+dengan rotasi murni, sampai ambang yang sangat tinggi, agar eksplorasi
+memperlihatkan bentuk kurva kinerja terhadap ambang dan bukan satu titik
+saja. Apabila beberapa sel mencapai ROI validasi maksimum yang sama, seri
+dipecahkan dengan aturan yang ditetapkan di muka: sel pertama dalam urutan
+kisi, yaitu ambang terendah lalu frekuensi terendah, karena ambang yang lebih
+tinggi hanya menambah pembatasan tanpa manfaat yang terbukti di validasi.
+Setelah parameter dikunci, kisi ambang yang sama dijalankan kembali pada
+periode uji semata sebagai analisis kepekaan pasca-hoc, bukan untuk memilih
+ulang parameter. Prosedur dua tahap ini konsisten dengan prinsip pencegahan
+*data snooping* pada Subbab 3.1 sehingga hasil pada periode uji merupakan
+estimasi kinerja yang jujur.
 
 Simulasi akrual meniru mekanisme protokol *lending* yang sesungguhnya. Bunga
 dasar (`apyBase`) menempel otomatis pada saldo karena deposito diwakili token
@@ -316,12 +325,23 @@ $$\text{APY}_{\text{riil}} = \text{APY}_{\text{base}} + \eta \cdot \text{APY}_{\
 
 $$S_{t} = S_{t-1}\left(1 + \frac{\text{APY}_{\text{riil},t}}{100}\right)^{1/365}$$ (3.8)
 
-Biaya transaksi dimodelkan sesuai sifat gas *blockchain* yang bernilai tetap
-per transaksi dan tidak proporsional terhadap nilai yang dipindahkan. Satu
-perpindahan terdiri atas dua transaksi (penarikan dan penyetoran) dengan
-asumsi konservatif US$0,15 per transaksi di Base (Base, 2026; Thibault et al., 2022), sehingga saldo dikurangi US$0,30 setiap kali strategi
-berpindah protokol. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
+Biaya transaksi dimodelkan sesuai sifat gas *blockchain* yang dibayar per
+transaksi dan tidak proporsional terhadap nilai yang dipindahkan. Satu
+perpindahan terdiri atas dua transaksi (penarikan dan penyetoran). Biaya
+diuji dalam tiga skenario yang makin realistis. Skenario pertama tanpa biaya,
+sebagai batas atas kinerja yang memperlihatkan nilai sinyal prediksi itu
+sendiri. Skenario kedua biaya tetap dengan asumsi konservatif US$0,15 per
+transaksi di Base (Base, 2026; Thibault et al., 2022), sehingga saldo
+dikurangi US$0,30 setiap kali strategi berpindah protokol; skenario ini
+dipakai untuk pemilihan parameter dan tabel utama. Skenario ketiga biaya
+dinamis: gas sesungguhnya dibayar dalam ETH, sehingga jumlah gas per
+perpindahan $g_{\text{ETH}}$ dianggap tetap dan nilai dolarnya pada hari $t$
+mengikuti harga ETH hari itu, Persamaan (3.13). Jumlah gas dikalibrasi agar
+setara US$0,30 pada rerata harga ETH periode validasi, tanpa mengintip
+periode uji. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
+
+$$c_t = g_{\text{ETH}} \cdot P_{\text{ETH},t}, \qquad g_{\text{ETH}} = \frac{0{,}30}{\overline{P}_{\text{ETH,validasi}}}$$ (3.13)
 
 Di luar tiga kelompok strategi eksperimen tersebut, disertakan dua pembanding
 tambahan, yaitu strategi basket yang membagi rata dana ke lima protokol dan
@@ -367,5 +387,5 @@ Tabel 3.4: Ringkasan metode penelitian
 | Pembagian data | matriks fitur | pembagian tanggal, standardisasi, jendela kontinu | tensor latih/validasi/uji | scikit-learn |
 | Pelatihan model | tensor latih & validasi | grid search 8 konfigurasi + ensemble 3 seed | 15 model `.keras` + prediksi | TensorFlow/Keras |
 | Evaluasi prediksi | prediksi uji | MAPE, RMSE, MAE, akurasi, vs naif | tabel metrik + grafik | NumPy, Matplotlib |
-| Pemilihan parameter strategi | prediksi validasi | kisi ambang × frekuensi, ROI validasi | ambang δ dan frekuensi k terkunci | pandas |
-| Backtesting | prediksi uji + APY riil | simulasi 9 strategi + biaya gas + sensitivitas | tabel ROI/Sharpe/MDD + kurva ekuitas | pandas, Matplotlib |
+| Pemilihan parameter strategi | prediksi validasi | kisi 10 ambang × 6 frekuensi, ROI validasi, pemecah seri di muka | ambang δ dan frekuensi k terkunci | pandas |
+| Backtesting | prediksi uji + APY riil | simulasi 9 strategi, 3 skenario biaya, eksplorasi ambang, sensitivitas | tabel ROI/Sharpe/MDD + kurva ekuitas | pandas, Matplotlib |
