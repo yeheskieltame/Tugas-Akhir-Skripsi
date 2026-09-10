@@ -356,7 +356,7 @@ kualitas prediksi, adalah yang membuat ambang diperlukan.
 
 Tabel 4.9: ROI tahunan (%) seluruh strategi pada tiga skenario biaya perpindahan
 
-| Strategi | Tanpa biaya | Biaya tetap US$0,30 | Biaya dinamis (ETH) | Jumlah pindah | Total biaya dinamis (US$) |
+| Strategi | Tanpa biaya | Biaya tetap US\$0,30 | Biaya dinamis (ETH) | Jumlah pindah | Total biaya dinamis (US\$) |
 |---|---|---|---|---|---|
 | Rotasi LSTM + ambang | 5,34 | **5,32** | 5,33 | 2 | 0,34 |
 | Rotasi LSTM murni | **5,46** | 5,25 | **5,34** | 34 | 5,61 |
