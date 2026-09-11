@@ -328,31 +328,35 @@ $$S_{t} = S_{t-1}\left(1 + \frac{\text{APY}_{\text{riil},t}}{100}\right)^{1/365}
 Biaya transaksi dimodelkan sesuai sifat gas *blockchain* yang dibayar per
 transaksi dan tidak proporsional terhadap nilai yang dipindahkan. Satu
 perpindahan terdiri atas dua transaksi (penarikan dan penyetoran). Biaya
-diuji dalam lima skenario. Skenario pertama tanpa biaya, sebagai batas atas
-kinerja yang memperlihatkan nilai sinyal prediksi itu sendiri. Skenario
-kedua biaya tetap dengan asumsi konservatif US$0,15 per transaksi di Base
-(Base, 2026; Thibault et al., 2022), sehingga saldo dikurangi US$0,30 setiap
-kali strategi berpindah protokol; skenario ini dipakai untuk pemilihan
-parameter dan tabel utama. Tiga skenario berikutnya memakai biaya yang
-benar-benar dibayar pengguna pada hari perpindahan. Untuk setiap hari $t$,
-seluruh transaksi sukses ke kontrak Aave V3 Pool di Base diambil dari tabel
+utama simulasi adalah biaya yang benar-benar dibayar pengguna pada hari
+perpindahan, bukan angka asumsi. Untuk setiap hari $t$, seluruh transaksi
+sukses ke kontrak Aave V3 Pool di Base diambil dari tabel
 `base.transactions` Dune Analytics, biaya tiap transaksi dihitung sebagai
-gas terpakai dikali harga gas ditambah biaya data L1, lalu diringkas menjadi
-persentil ke-10, rata-rata, dan persentil ke-90 hari itu sebagai skenario
-termurah, rerata, dan termahal. Biaya satu perpindahan pada hari $t$ untuk
-kuantil $q$ adalah dua kali ringkasan tersebut dikonversi ke dolar dengan
-harga ETH hari itu, Persamaan (3.13). Aave V3 Pool dipilih sebagai proksi
-karena merupakan kontrak *lending* dengan transaksi terbanyak di Base,
-sehingga ringkasan hariannya stabil (median di atas 4.800 transaksi per
-hari). Data ditarik sekali dan disimpan sebagai berkas lokal, sama seperti
-data APY. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
+gas terpakai dikali harga gas ditambah biaya data L1, lalu dirata-ratakan;
+biaya satu perpindahan pada hari $t$ adalah dua kali rata-rata itu
+dikonversi ke dolar dengan harga ETH hari yang sama, Persamaan (3.13).
+Biaya utama ini dipakai di seluruh pipeline: pemilihan parameter pada
+periode validasi, tabel utama periode uji, eksplorasi ambang, dan analisis
+sensitivitas. Aave V3 Pool dipilih sebagai proksi karena merupakan kontrak
+*lending* dengan transaksi terbanyak di Base, sehingga rata-rata hariannya
+stabil (median di atas 4.800 transaksi per hari). Data ditarik sekali dan
+disimpan sebagai berkas lokal, sama seperti data APY. Empat skenario
+pembanding melengkapinya: tanpa biaya sebagai batas atas yang
+memperlihatkan nilai sinyal prediksi itu sendiri; biaya riil termurah dan
+termahal, yaitu persentil ke-10 dan ke-90 biaya transaksi hari itu, yang
+mewakili pengguna yang sabar menunggu gas murah dan pengguna yang membayar
+mahal; serta biaya tetap US$0,30 per perpindahan (dua kali asumsi US$0,15
+per transaksi menurut Base, 2026 dan Thibault et al., 2022) sebagai uji
+tekanan yang mewakili hari lonjakan gas atau jaringan yang jauh lebih mahal
+daripada Base. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
 
-$$c_{q,t} = 2 \cdot f_{q,t} \cdot P_{\text{ETH},t}, \qquad q \in \{P_{10}, \text{rerata}, P_{90}\}$$ (3.13)
+$$c_{t} = 2 \cdot \bar{f}_{t} \cdot P_{\text{ETH},t}$$ (3.13)
 
-dengan $f_{q,t}$ ringkasan biaya per transaksi (dalam ETH) ke Aave V3 Pool
-pada hari $t$ dan $P_{\text{ETH},t}$ harga ETH dalam dolar pada hari yang
-sama.
+dengan $\bar{f}_{t}$ rata-rata biaya per transaksi (dalam ETH) ke Aave V3
+Pool pada hari $t$ dan $P_{\text{ETH},t}$ harga ETH dalam dolar pada hari
+yang sama; skenario termurah dan termahal mengganti $\bar{f}_{t}$ dengan
+persentil ke-10 dan ke-90 hari itu.
 
 Di luar tiga kelompok strategi eksperimen tersebut, disertakan dua pembanding
 tambahan, yaitu strategi basket yang membagi rata dana ke lima protokol dan

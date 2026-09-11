@@ -176,7 +176,7 @@ dijelaskan dengan alasan (praktik akademik yang benar, bukan aib):
 | MinMaxScaler | StandardScaler (fit di train saja) | mencegah kebocoran; robust utk delta |
 | LSTM 3 lapis 128/64/32, MSE | 1 lapis 32–64/protokol (grid search), Huber, target delta | data ~500 sampel/protokol; kurva konvergen; MAPE membaik |
 | Split 70/15/15 | split by-date (train → Jul'25, val 5 bln, test 6 bln) | periode uji identik antar protokol (syarat backtest adil) |
-| Threshold 2% | ambang 0,5 pp + rebalance 14 hari (dipilih di kisi validasi 10×6, pemecah seri: ambang terendah lalu k terendah) | dipilih berbasis data validasi, bukan angka arbitrer |
+| Threshold 2% | ambang 0,5 pp + rebalance 14 hari (dipilih di kisi validasi 10×6 dengan biaya riil rerata, pemecah seri: ambang terendah lalu k terendah) | dipilih berbasis data validasi, bukan angka arbitrer |
 | Fee $0,01–0,05/tx | gas tetap US$0,30/pindah + efisiensi reward 99% | model biaya mekanis-riil |
 | Benchmark equal-weight hold | 5 hold individual + basket + rotasi naif | pembanding lebih ketat & kontrol eksperimen |
 
@@ -185,7 +185,7 @@ dijelaskan dengan alasan (praktik akademik yang benar, bukan aib):
 Semua angka hasil di Bab 4 HANYA dari output notebook ter-commit
 (`notebooks/01–03`, `models/metrics.csv`): akurasi test (100−MAPE): Aave 91,9 ·
 Fluid 90,3 · Morpho 89,4 · Compound 84,0 · Moonwell 82,5; backtest 183 hari:
-Rotasi LSTM + ambang 5,32%/thn (2 pindah) > Hold Fluid 5,26 > Rotasi murni 5,25 (34 pindah) > Rotasi naif 5,03 (4 pindah) > …; 3 skenario biaya (tanpa 5,34 / tetap 5,32 / dinamis 5,33; murni tanpa biaya 5,46);
+biaya utama = riil rerata harian (Dune, Aave V3 Pool Base): Rotasi murni 5,44%/thn (34 pindah, US$0,93) > LSTM+ambang 5,33 (2 pindah) > Hold Fluid 5,26 > Rotasi naif 5,05 (4 pindah) > …; skenario: tanpa biaya murni 5,46/ambang 5,34; uji tekanan tetap US$0,30 murni 5,25/ambang 5,32;
 DirAcc ~54%; akurasi pemilihan protokol 50,3%; sensitivitas modal×gas &
 efisiensi reward. Dilarang menulis angka dari ingatan.
 

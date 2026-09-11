@@ -13,35 +13,35 @@ kesimpulan penelitian ini adalah sebagai berikut:
    masih unggul tipis pada metrik MAPE di seluruh protokol, temuan yang
    wajar pada deret sepersisten APY dan tidak menghalangi kegunaan model
    pada tingkat strategi.
-2. Strategi rotasi berbasis prediksi LSTM dengan ambang histeresis
-   menghasilkan ROI tersetahunkan 5,32% pada periode uji, tertinggi di
-   antara sepuluh strategi yang diuji, mengungguli strategi pasif terbaik (*stake and hold* pada Fluid,
-   5,26%), rotasi naif (5,03%), basket rata (4,28%), serta *stake and hold*
-   pada empat protokol lainnya (3,29% sampai 4,88%), dengan *Sharpe Ratio*
-   38,2 yang setara strategi pasif terbaik dan hanya dua kali perpindahan.
-   Keunggulan tersebut sudah bersih dari biaya transaksi, bertahan di atas seluruh
-   strategi pasif pada lima skenario biaya (tanpa biaya, tetap US$0,30, dan
-   tiga skenario biaya riil harian) serta pada seluruh skenario analisis
-   sensitivitas, sehingga hipotesis kedua
-   diterima dan strategi aktif berbasis prediksi terbukti mampu mengungguli
-   strategi diam di satu protokol.
+2. Kedua strategi rotasi berbasis prediksi LSTM menempati dua peringkat
+   teratas dari sepuluh strategi yang diuji pada periode uji dengan biaya
+   perpindahan riil: rotasi LSTM murni 5,44% (34 perpindahan, total biaya
+   US$0,93) dan rotasi LSTM berambang 5,33% (dua perpindahan, US$0,03),
+   keduanya mengungguli strategi pasif terbaik (*stake and hold* pada
+   Fluid, 5,26%), rotasi naif (5,05%), basket rata (4,28%), serta *stake
+   and hold* pada empat protokol lainnya (3,29% sampai 4,88%), dengan
+   *Sharpe Ratio* 39,2 dan 38,3 yang setara strategi pasif terbaik.
+   Keunggulan tersebut sudah bersih dari biaya transaksi, bertahan pada
+   tiga skenario biaya riil harian dan pada seluruh skenario analisis
+   sensitivitas, sehingga hipotesis kedua diterima dan strategi aktif
+   berbasis prediksi terbukti mampu mengungguli strategi diam di satu
+   protokol.
 3. Tiga temuan tambahan melengkapi jawaban utama. Pertama, keunggulan pada
    metrik galat tidak identik dengan keunggulan ekonomis: baseline naif
-   yang lebih baik pada MAPE justru kalah 0,29 poin persentase pada
+   yang lebih baik pada MAPE justru kalah 0,28 poin persentase pada
    *backtesting*, karena kualitas keputusan rotasi ditentukan oleh
    kemampuan mengenali pergeseran peringkat antar protokol. Kedua, kendali
    histeresis sadar-biaya yang parameternya dipilih pada periode validasi
-   memangkas perpindahan rotasi LSTM dari 34 menjadi 2 kali; tanpa ambang,
-   rotasi murni berakhir di bawah *stake and hold* terbaik pada modal
-   US$10.000 dan merugi pada modal kecil bergas mahal, meskipun pada modal
-   US$100.000 ke atas ia justru unggul karena biaya menjadi tidak berarti;
-   tanpa biaya rotasi murni bahkan menjadi strategi terbaik (5,46%), dan
-   pada biaya yang benar-benar dibayar pengguna Aave di Base sepanjang 2026
-   (median sekitar US$0,008 per perpindahan) rotasi murni tetap yang
-   terbaik (5,42 sampai 5,45%), sehingga biaya perpindahan, bukan kualitas
-   prediksi, yang membuat ambang diperlukan, dan pada jaringan semurah Base
-   dengan modal US$10.000 ambang lebih berperan sebagai pengaman terhadap
-   kondisi biaya berat daripada penambah hasil. Eksplorasi ambang memperlihatkan dataran
+   memangkas perpindahan rotasi LSTM dari 34 menjadi 2 kali, dan nilainya
+   bergantung pada biaya: pada biaya yang benar-benar dibayar pengguna Aave
+   di Base sepanjang 2026 (rerata sekitar US$0,015 per perpindahan)
+   penyaringan itu mengorbankan 0,11 poin persentase, sedangkan pada uji
+   tekanan biaya tetap US$0,30 rotasi murni jatuh ke bawah *stake and hold*
+   terbaik dan pada modal kecil bergas mahal merugi, sementara rotasi
+   berambang tetap unggul. Biaya perpindahan, bukan kualitas prediksi, yang
+   membuat ambang diperlukan; pada jaringan semurah Base dengan modal
+   US$10.000 ambang berperan sebagai pengaman terhadap kondisi biaya berat,
+   bukan penambah hasil. Eksplorasi ambang memperlihatkan dataran
    kinerja pada 0,5 sampai 0,75 poin persentase; ambang yang lebih rendah
    menambah perpindahan tanpa menambah hasil, yang lebih tinggi menunda
    perpindahan sehingga tertinggal. Keunggulan atas hold terbaik tipis dan

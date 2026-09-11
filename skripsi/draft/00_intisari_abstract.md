@@ -28,13 +28,13 @@ saringan, *stake and hold* pada tiap protokol, dan rotasi LSTM berambang
 histeresis, ditambah basket rata dan rotasi naif sebagai pembanding.
 
 Hasil pengujian menunjukkan akurasi prediksi 82,5% sampai 91,9%, melampaui
-sasaran 70% pada seluruh protokol. Strategi rotasi LSTM berambang menghasilkan ROI
-tersetahunkan 5,32%, tertinggi di antara seluruh strategi yang diuji,
-mengungguli strategi pasif terbaik (5,26%), rotasi naif (5,03%), dan basket
-rata (4,28%), serta rotasi LSTM murni (5,25%, 34 perpindahan) hanya dengan dua
-kali perpindahan, serta bertahan unggul atas seluruh pembanding pasif pada
-lima skenario biaya, termasuk biaya gas riil harian di Base, dan analisis
-sensitivitas. Penelitian ini membuktikan bahwa
+sasaran 70% pada seluruh protokol. Dengan biaya perpindahan riil harian di Base,
+kedua strategi rotasi LSTM menempati peringkat teratas: rotasi murni
+5,44% (34 perpindahan) dan rotasi berambang 5,33% (dua perpindahan),
+mengungguli strategi pasif terbaik (5,26%), rotasi naif (5,05%), dan basket
+rata (4,28%), serta bertahan unggul pada tiga skenario biaya riil dan
+analisis sensitivitas; ambang histeresis terbukti berperan sebagai pengaman
+saat biaya tinggi, bukan penambah hasil pada jaringan semurah Base. Penelitian ini membuktikan bahwa
 strategi aktif berbasis prediksi LSTM mampu mengungguli strategi pasif di
 jaringan berbiaya rendah.
 
@@ -70,13 +70,14 @@ protocol, and threshold-gated LSTM rotation, plus an equal-weight basket
 and naive rotation as benchmarks.
 
 The results show prediction accuracy of 82.5% to 91.9%, exceeding the 70%
-target on all protocols. The threshold-gated LSTM rotation produced an annualized
-ROI of 5.32%, the highest among all tested strategies, outperforming the
-best passive strategy (5.26%), naive rotation (5.03%), and an equal-weight
-basket (4.28%), and pure LSTM rotation (5.25%, 34 switches) with only two
-switches, and remained superior to every passive benchmark under five cost
-scenarios, including actual daily gas fees on Base, and the sensitivity
-analyses. This research demonstrates that an active
+target on all protocols. Under actual daily switching costs on Base, the two LSTM
+rotation strategies ranked first and second: pure rotation at 5.44%
+annualized ROI (34 switches) and threshold-gated rotation at 5.33% (two
+switches), both outperforming the best passive strategy (5.26%), naive
+rotation (5.05%), and an equal-weight basket (4.28%), and remaining ahead
+under three real-fee scenarios and the sensitivity analyses; the hysteresis
+threshold acts as protection when fees are high rather than a source of
+extra return on a network as cheap as Base. This research demonstrates that an active
 strategy based on LSTM predictions can outperform passive strategies on a
 low-cost network.
 
