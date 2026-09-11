@@ -267,6 +267,12 @@
    "rows": 1055,
    "start": "2023-08-15",
    "end": "2026-07-04"
+  },
+  "csv/base_aave_pool_tx_fee_daily.csv": {
+   "rows": 338,
+   "start": "2025-08-01",
+   "end": "2026-07-04",
+   "source": "Dune Analytics query 8673900 (base.transactions): biaya per transaksi sukses ke Aave V3 Pool Base 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5, harian min/p10/mean/median/p90/max dalam ETH, gas_used, gas price, l1_fee; ditarik 2026-09-11"
   }
  }
 }

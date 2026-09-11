@@ -18,7 +18,7 @@ PETA = {  # notebook -> {awalan markdown: nama berkas}
         "Kurva loss latih": "hasil_kurva_loss", "Visualisasikan APY aktual vs prediksi": "hasil_aktual_vs_prediksi",
         "Periksa bias sistematis": "hasil_scatter_prediksi", "Analisis tambahan: confusion matrix arah": "hasil_cm_arah"},
     "03_backtest.ipynb": {
-        "Visualisasikan kisi validasi": "hasil_kisi_validasi", "Gambar eksplorasi ambang": "hasil_ambang_uji",
+        "Visualisasikan biaya satu perpindahan": "hasil_biaya_harian", "Visualisasikan kisi validasi": "hasil_kisi_validasi", "Gambar eksplorasi ambang": "hasil_ambang_uji",
         "Kurva ekuitas seluruh strategi": "hasil_kurva_ekuitas", "Linimasa alokasi": "hasil_alokasi_harian",
         "Confusion matrix pemilihan protokol": "hasil_cm_pemilihan", "Perbandingan ROI disetahunkan": "hasil_roi_bar",
         "Visualisasikan peran ambang": "hasil_sens_modal"},

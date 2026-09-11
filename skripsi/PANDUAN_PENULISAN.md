@@ -1,9 +1,9 @@
-# Panduan Penulisan Skripsi — Aturan Mengikat
+# Panduan Penulisan Skripsi, Aturan Mengikat
 
 Rulebook hasil riset 2026-07-06. Sumber otoritas (urutan prioritas):
-1. `Template Skripsi Baru.docx` — template resmi FTI UKDW (format & struktur FINAL).
+1. `Template Skripsi Baru.docx`, template resmi FTI UKDW (format & struktur FINAL).
 2. Panduan Umum Penulisan Skripsi/Tesis/Disertasi UKDW 2022 + aturan prodi (Turnitin ≤30% syarat sidang).
-3. `Kolokium_71220903.pdf` — proposal yang sudah lolos desk evaluation (struktur konten Bab 1–3).
+3. `Kolokium_71220903.pdf`, proposal yang sudah lolos desk evaluation (struktur konten Bab 1–3).
 4. Konvensi karya ilmiah Indonesia (PUEBI, paragraf, APA).
 
 ---
@@ -14,13 +14,13 @@ Rulebook hasil riset 2026-07-06. Sumber otoritas (urutan prioritas):
 |---|---|
 | Kertas | A4 (21 × 29,7 cm) |
 | Margin | kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm |
-| Font isi | **Calibri 12 pt** (bukan Times New Roman — theme font template) |
+| Font isi | **Calibri 12 pt** (bukan Times New Roman, theme font template) |
 | Font kode program | Courier New (hanya lampiran/potongan kode) |
 | Rumus | equation editor (Cambria Math), bernomor per bab: (2.1), (3.4) |
 | Spasi | 1,5 (default template); intisari/abstract & kutipan blok: 1 |
 | Perataan | justify; awal paragraf menjorok (first-line indent) |
 | Judul bab | "BAB I" + nama bab, 14 pt, bold, center, halaman baru |
-| Sub-bab | 1.1., 1.1.1. — bold, rata kiri, Title Case |
+| Sub-bab | 1.1., 1.1.1., bold, rata kiri, Title Case |
 | No. halaman | romawi kecil (iii, iv, …) untuk halaman depan; angka arab mulai BAB I |
 
 ## 2. Struktur Dokumen (urutan wajib template)
@@ -73,14 +73,14 @@ Motto → Kata Pengantar → Daftar Isi → Daftar Tabel → Daftar Gambar → *
 - Ragam ilmiah baku (PUEBI): tidak ada bahasa percakapan, singkatan tidak resmi,
   atau kata ganti orang pertama ("saya", "kita") di bab isi. "Penulis" hanya di
   Kata Pengantar; bab isi memakai bentuk pasif atau "penelitian ini" /
-  "peneliti" secara konsisten (pilih satu — default: pasif + "penelitian ini").
+  "peneliti" secara konsisten (pilih satu, default: pasif + "penelitian ini").
 - Istilah asing dicetak *miring* saat pertama muncul, diberi padanan bila lazim:
   *yield farming*, *lending*, *stake and hold*. Istilah yang sudah diserap tidak
   miring. Konsisten satu istilah untuk satu konsep (imbal hasil = APY;
   jangan bergantian "keuntungan/return/yield" tanpa definisi).
 - Singkatan didefinisikan saat pertama muncul: "Long Short-Term Memory (LSTM)",
   selanjutnya cukup "LSTM". Berlaku juga per bab pertama pemakaian.
-- Angka: desimal pakai koma (5,29%), ribuan pakai titik (10.000) — konsisten
+- Angka: desimal pakai koma (5,29%), ribuan pakai titik (10.000), konsisten
   bahasa Indonesia; angka di awal kalimat ditulis huruf; satuan mata uang
   konsisten (US$).
 - Kalimat efektif: satu kalimat satu gagasan; hindari kalimat >3 baris;
@@ -90,25 +90,24 @@ Motto → Kata Pengantar → Daftar Isi → Daftar Tabel → Daftar Gambar → *
 
 Template memakai **gaya APA dengan pola sitasi pertama menyebut semua penulis**
 (pola APA ed. 6, contoh di template: "(Chrismanto, Delima, Santoso, Wibowo, &
-Kristiawan, 2019)") — ikuti pola template, konsisten di seluruh dokumen:
+Kristiawan, 2019)"), ikuti pola template, konsisten di seluruh dokumen:
 
 - **Parenthetical**: (Nama, Tahun). Dua penulis: (Qin & Gervais, 2021).
-  3–5 penulis: sitasi PERTAMA sebut semua — (Gudgeon, Perez, Harz, Livshits, &
+  3–5 penulis: sitasi PERTAMA sebut semua, (Gudgeon, Perez, Harz, Livshits, &
   Gervais, 2020); sitasi berikutnya (Gudgeon et al., 2020). ≥6 penulis:
   langsung et al.
 - **Naratif** (penulis jadi subjek kalimat): "Harvey et al. (2021) membuktikan
-  bahwa …" — gunakan "**dan**" (bukan &) di luar kurung: "Hochreiter dan
+  bahwa …", gunakan "**dan**" (bukan &) di luar kurung: "Hochreiter dan
   Schmidhuber (1997)".
-- **Multi-sumber sekaligus**: (Gudgeon et al., 2020; Qin et al., 2021) —
-  urut alfabet, pisah titik-koma.
+- **Multi-sumber sekaligus**: (Gudgeon et al., 2020; Qin et al., 2021), urut alfabet, pisah titik-koma.
 - **Kutipan langsung** hanya untuk definisi penting yang rugi diparafrase:
   <40 kata → dalam tanda kutip + halaman: (Harvey et al., 2021, hlm. 12);
   ≥40 kata → paragraf blok menjorok, spasi 1, tanpa tanda kutip. Maksimalkan
-  **parafrase** (wajib demi Turnitin ≤30%) — parafrase = tulis ulang dengan
+  **parafrase** (wajib demi Turnitin ≤30%), parafrase = tulis ulang dengan
   struktur kalimat sendiri, bukan ganti sinonim.
 - **Larangan**: sitasi sekunder ("dalam") kecuali sumber asli mustahil diakses;
   klaim angka/fakta tanpa sitasi; sitasi yang tidak ada di Daftar Pustaka
-  (dan sebaliknya — daftar pustaka hanya berisi yang disitasi).
+  (dan sebaliknya, daftar pustaka hanya berisi yang disitasi).
 - Setiap paragraf tinjauan pustaka/landasan teori yang memuat klaim orang lain
   HARUS bersitasi; posisi sitasi menempel pada klaimnya, bukan ditumpuk di
   akhir paragraf.
@@ -122,7 +121,7 @@ Kristiawan, 2019)") — ikuti pola template, konsisten di seluruh dokumen:
 - Proceeding, buku, laporan, situs (dengan tanggal akses untuk sumber web
   dinamis seperti dokumentasi API).
 - ⚠️ Daftar pustaka proposal TIDAK konsisten (entri Kitzler bergaya ACM, entri
-  Bakare bergaya lain, DOI Wang salah format "https://10.1109/…") — WAJIB
+  Bakare bergaya lain, DOI Wang salah format "https://10.1109/…"), WAJIB
   dirapikan ulang seragam APA saat dipakai di skripsi.
 - Kelola dengan Zotero/Mendeley (disarankan eksplisit oleh template); simpan
   master `refs.bib`/RIS di repo agar reproducible.
@@ -152,12 +151,12 @@ Kristiawan, 2019)") — ikuti pola template, konsisten di seluruh dokumen:
 - SEMUA tabel/gambar/rumus wajib dirujuk di teks SEBELUM muncul ("… disajikan
   pada Tabel 4.1.") dan masuk Daftar Tabel/Gambar.
 - Gambar hasil penelitian diekspor dari notebook (PNG resolusi cukup, ≥150 dpi);
-  gaya visual konsisten (palet & font seragam — sudah dipenuhi notebook).
+  gaya visual konsisten (palet & font seragam, sudah dipenuhi notebook).
 - Tabel diketik ulang sebagai tabel Word (bukan screenshot).
 
 ## 9. Anti-Plagiarisme (Turnitin ≤30%, syarat sidang)
 
-- Semua narasi ditulis ulang dengan kalimat sendiri — TERMASUK dari proposal
+- Semua narasi ditulis ulang dengan kalimat sendiri, TERMASUK dari proposal
   sendiri (bagian proposal boleh diadaptasi tetapi diparafrase & diperbarui
   sesuai penelitian final).
 - Kutipan langsung dibatasi seminimal mungkin.

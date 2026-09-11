@@ -42,7 +42,7 @@ dapat menghapus seluruh keunggulan prediksi (Jaquart, Dann, & Weinhardt,
 perpindahan dan lingkungan eksekusi berbiaya rendah.
 
 Jaringan Base, *Layer-2* Ethereum berbasis *optimistic rollup*, menjawab
-tuntutan kedua dengan biaya transaksi hanya beberapa sen dolar AS — dua orde
+tuntutan kedua dengan biaya transaksi hanya beberapa sen dolar AS, dua orde
 besaran lebih murah daripada jaringan utama Ethereum (Thibault, Sarry, &
 Hafid, 2022; Base, 2026). Berdasarkan latar tersebut, penelitian ini
 membangun model LSTM untuk memprediksi APY harian lima protokol *lending*

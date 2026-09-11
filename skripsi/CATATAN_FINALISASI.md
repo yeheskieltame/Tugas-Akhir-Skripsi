@@ -15,7 +15,7 @@ romawi (depan) → arab (BAB I), persamaan bernomor rata kanan, caption gambar/t
       beserta gelar]" dan "Nama Lengkap Dosen 1/2 dan Gelar" dengan nama asli;
       isi "Pada tanggal".
 - [ ] Halaman Pengesahan: nama dewan penguji (setelah jadwal sidang) dan tanggal.
-- [ ] Persembahan & Motto: teks bawaan template masih dipakai — sesuaikan bila mau.
+- [ ] Persembahan & Motto: teks bawaan template masih dipakai, sesuaikan bila mau.
 - [ ] Tanggal "Yogyakarta, September 2026" di beberapa halaman: sesuaikan dengan
       tanggal pengesahan.
 
@@ -26,7 +26,7 @@ romawi (depan) → arab (BAB I), persamaan bernomor rata kanan, caption gambar/t
 - [ ] Daftar Isi/Tabel/Gambar: gunakan field otomatis Word (References >
       Table of Contents; captions untuk tabel & gambar) lalu Update Field.
 - [ ] Caption tabel di ATAS tabel, caption gambar di BAWAH gambar; nomor
-      mengikuti bab (mis. Tabel 4.1) — sudah sesuai di draf, cek setelah
+      mengikuti bab (mis. Tabel 4.1), sudah sesuai di draf, cek setelah
       penomoran otomatis Word bila dipakai.
 - [ ] Persamaan: pastikan render benar; nomor persamaan rata kanan.
 - [ ] Justify seluruh paragraf isi; spasi 1,5; Calibri 12.
@@ -37,7 +37,7 @@ romawi (depan) → arab (BAB I), persamaan bernomor rata kanan, caption gambar/t
 - [ ] Pernyataan Keaslian: cetak, tempel materai Rp10.000, tanda tangan.
 - [ ] Lampiran A: kode sumber program (ekspor notebook / tautan repositori).
 - [ ] Lampiran B & C: scan kartu konsultasi dosen 1 dan dosen 2.
-- [ ] Cek Turnitin melalui perpustakaan — syarat < 30%.
+- [ ] Cek Turnitin melalui perpustakaan, syarat < 30%.
 - [ ] Konfirmasi tertulis pembimbing atas perubahan objek penelitian dari
       proposal (3 protokol → 5 pool; alasan di Subbab 3.2).
 - [ ] (Opsional, menjelang sidang) refresh data & jalankan ulang notebook

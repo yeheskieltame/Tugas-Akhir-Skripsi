@@ -91,7 +91,7 @@ hari). Tidak ada protokol yang selalu unggul: Fluid menjadi yang tertinggi
 pada 41% hari, disusul Moonwell 31%, Morpho 19%, Compound V3 7%, dan Aave V3
 1%. Apabila dana dapat selalu ditempatkan pada protokol terbaik setiap hari,
 rerata APY yang diperoleh mencapai 8,35%, atau 1,16 poin persentase di atas
-protokol statis terbaik — selisih inilah ruang gerak yang diperebutkan oleh
+protokol statis terbaik. Selisih inilah ruang gerak yang diperebutkan oleh
 strategi rotasi berbasis prediksi.
 
 ![](figures/hasil_pemenang_harian.png)
@@ -175,7 +175,7 @@ Hasil tersebut sekaligus menjawab rumusan masalah pertama: model LSTM mampu
 memprediksi imbal hasil harian dengan akurasi 82,5–91,9% pada kelima protokol.
 Baseline naif tetap unggul tipis pada seluruh protokol dengan selisih MAPE
 0,5 sampai 5,7 poin persentase, temuan yang dilaporkan apa adanya dan lazim
-pada deret keuangan yang sangat persisten — nilai hari ini memang merupakan
+pada deret keuangan yang sangat persisten: nilai hari ini memang merupakan
 penebak terbaik untuk esok pada sebagian besar hari tenang. Meskipun demikian,
 sebagaimana ditunjukkan Subbab 4.5, keunggulan MAPE baseline naif tidak serta
 merta berarti keputusan investasinya lebih baik, karena kualitas keputusan
@@ -336,67 +336,111 @@ dan menaikkan ROI 0,07 poin persentase pada modal US$10.000, sehingga nilai
 tambah kendali sadar-biaya terukur secara terpisah dari nilai tambah
 prediksi.
 
-Biaya kemudian diuji dalam tiga skenario yang makin realistis pada Tabel
-4.9: tanpa biaya sebagai batas atas, biaya tetap US$0,30 seperti pada tabel
-utama, dan biaya dinamis yang mengikuti harga ETH harian. Pada skenario
-dinamis, jumlah gas per perpindahan dianggap tetap dalam ETH dan
-dikalibrasi setara US$0,30 pada rerata harga ETH periode validasi
-(US$3.674), yaitu 81,6 mikro-ETH, tanpa mengintip periode uji; karena harga
-ETH lebih rendah sepanjang periode uji, biaya per perpindahan bergerak
-antara US$0,13 dan US$0,27 dengan rerata US$0,18. Tiga hal terbaca dari
-tabel itu. Strategi yang tidak berpindah tidak terpengaruh skenario mana
-pun. Peringkat Rotasi LSTM + ambang di atas seluruh strategi pasif bertahan
-di ketiga skenario karena dua perpindahannya hanya menelan US$0,34 sampai
-US$0,60. Yang paling sensitif adalah rotasi murni: tanpa biaya ia justru
-menjadi strategi terbaik dengan 5,46%, bukti bahwa sinyal prediksi LSTM
-sendiri bernilai, tetapi 34 perpindahan menelan US$10,20 pada biaya tetap
-atau US$5,61 pada biaya dinamis sehingga ia turun di bawah Hold Fluid pada
-biaya tetap dan hanya sedikit di atasnya pada biaya dinamis. Biaya, bukan
-kualitas prediksi, adalah yang membuat ambang diperlukan.
+Biaya kemudian diuji dalam lima skenario, dari yang paling longgar sampai
+yang paling dekat dengan kenyataan. Dua skenario pertama adalah tanpa biaya,
+sebagai batas atas, dan biaya tetap US$0,30 per perpindahan, asumsi
+konservatif yang dipakai pada pemilihan parameter dan tabel utama. Tiga
+skenario berikutnya memakai biaya yang benar-benar dibayar pengguna: untuk
+setiap hari, seluruh transaksi sukses ke kontrak Aave V3 Pool di Base
+dikumpulkan dari tabel `base.transactions` Dune Analytics, biaya tiap
+transaksi dihitung sebagai gas terpakai dikali harga gas ditambah biaya data
+L1, lalu diringkas menjadi persentil ke-10 (termurah), rata-rata (rerata),
+dan persentil ke-90 (termahal) hari itu; satu perpindahan dikenai dua kali
+biaya tersebut dan dikonversi ke dolar dengan harga ETH hari itu. Nilai
+minimum dan maksimum absolut tidak dipakai sebagai skenario karena maksimum
+harian didominasi transaksi berjenis lain, seperti likuidasi dan *flash
+loan*, yang gasnya puluhan kali lipat transaksi *supply* atau *withdraw*
+biasa. Tabel 4.9 meringkas data tersebut pada periode uji. Temuan pertama
+sudah terlihat di sini: biaya riil satu perpindahan di Base pada 2026 hanya
+sekitar US$0,004 sampai US$0,027 pada hari biasa, sehingga asumsi tetap
+US$0,30 sekitar 20 sampai 40 kali lebih mahal daripada kenyataan. Gambar
+4.10 memperlihatkan deret harian ketiga kuantil itu bersama asumsi tetap.
 
-Tabel 4.9: ROI tahunan (%) seluruh strategi pada tiga skenario biaya perpindahan
+Tabel 4.9: Biaya riil satu perpindahan (dua transaksi ke Aave V3 Pool di Base) pada periode uji, US$
 
-| Strategi | Tanpa biaya | Biaya tetap US\$0,30 | Biaya dinamis (ETH) | Jumlah pindah | Total biaya dinamis (US\$) |
+| Ukuran | Rerata harian | Hari termurah | Hari termahal |
+|---|---|---|---|
+| Termurah absolut (minimum harian) | 0,0008 | | |
+| Termurah (persentil ke-10) | 0,0040 | 0,0016 | 0,0114 |
+| Median | 0,0078 | | |
+| Rerata | 0,0152 | 0,0038 | 0,2579 |
+| Termahal (persentil ke-90) | 0,0271 | 0,0063 | 0,8261 |
+| Termahal absolut (maksimum harian) | 1,7063 | | |
+| Asumsi tetap | 0,30 | | |
+
+![](figures/hasil_biaya_harian.png)
+
+Gambar 4.10: Biaya riil satu perpindahan per hari pada tiga kuantil, dibandingkan asumsi tetap US$0,30 (sumbu logaritmik)
+
+Tabel 4.10 menyajikan ROI seluruh strategi pada kelima skenario dan Tabel
+4.11 total biaya perpindahan yang dibayar strategi rotasi. Strategi yang tidak berpindah tidak
+terpengaruh skenario mana pun. Rotasi LSTM + ambang hampir tidak
+terpengaruh pula, karena dua perpindahannya menelan US$0,60 pada biaya tetap
+dan hanya US$0,01 sampai US$0,03 pada biaya riil, sehingga ROI-nya tetap
+5,32 sampai 5,34% dan selalu di atas seluruh strategi pasif. Yang berubah
+drastis adalah rotasi murni: tanpa biaya ia strategi terbaik dengan 5,46%,
+pada biaya tetap ia jatuh ke 5,25% karena 34 perpindahannya menelan
+US$10,20, tetapi pada biaya riil 34 perpindahan itu hanya menelan US$0,15
+sampai US$1,93 sehingga ia kembali menjadi strategi terbaik dengan 5,42
+sampai 5,45%, bahkan pada skenario termahal. Dua hal harus ditarik dari
+sini secara jujur. Pertama, sinyal prediksi LSTM sendiri bernilai: tanpa
+biaya, mengikutinya setiap hari mengalahkan semua strategi lain. Kedua,
+pada biaya gas Base tahun 2026 dan modal US$10.000, ambang histeresis tidak
+lagi diperlukan; manfaatnya baru muncul ketika rasio biaya terhadap modal
+besar, yaitu kondisi yang diwakili skenario biaya tetap dan yang dibahas
+lebih lanjut pada analisis sensitivitas Subbab 4.5.4.
+
+Tabel 4.10: ROI tahunan (%) seluruh strategi pada lima skenario biaya perpindahan
+
+| Strategi | Tanpa biaya | Tetap US\$0,30 | Riil termurah | Riil rerata | Riil termahal |
 |---|---|---|---|---|---|
-| Rotasi LSTM + ambang | 5,34 | **5,32** | 5,33 | 2 | 0,34 |
-| Rotasi LSTM murni | **5,46** | 5,25 | **5,34** | 34 | 5,61 |
-| Hold Fluid | 5,26 | 5,26 | 5,26 | 0 | 0,00 |
-| Rotasi naif | 5,05 | 5,03 | 5,04 | 4 | 0,72 |
-| Hold Moonwell | 4,88 | 4,88 | 4,88 | 0 | 0,00 |
-| Basket rata | 4,28 | 4,28 | 4,28 | 0 | 0,00 |
-| Hold Morpho | 4,22 | 4,22 | 4,22 | 0 | 0,00 |
-| Hold Compound V3 | 3,77 | 3,77 | 3,77 | 0 | 0,00 |
-| Hold Aave V3 | 3,29 | 3,29 | 3,29 | 0 | 0,00 |
+| Rotasi LSTM + ambang | 5,34 | **5,32** | 5,34 | 5,33 | 5,33 |
+| Rotasi LSTM murni | **5,46** | 5,25 | **5,45** | **5,44** | **5,42** |
+| Hold Fluid | 5,26 | 5,26 | 5,26 | 5,26 | 5,26 |
+| Rotasi naif | 5,05 | 5,03 | 5,05 | 5,05 | 5,05 |
+| Hold Moonwell | 4,88 | 4,88 | 4,88 | 4,88 | 4,88 |
+| Basket rata | 4,28 | 4,28 | 4,28 | 4,28 | 4,28 |
+| Hold Morpho | 4,22 | 4,22 | 4,22 | 4,22 | 4,22 |
+| Hold Compound V3 | 3,77 | 3,77 | 3,77 | 3,77 | 3,77 |
+| Hold Aave V3 | 3,29 | 3,29 | 3,29 | 3,29 | 3,29 |
 
-Kurva ekuitas pada Gambar 4.10 memperlihatkan lintasan Rotasi LSTM + ambang
+Tabel 4.11: Total biaya perpindahan yang dibayar strategi rotasi pada periode uji (US\$); strategi *hold* dan basket tidak berpindah
+
+| Strategi | Jumlah pindah | Tetap US\$0,30 | Riil termurah | Riil rerata | Riil termahal |
+|---|---|---|---|---|---|
+| Rotasi LSTM + ambang | 2 | 0,60 | 0,01 | 0,03 | 0,03 |
+| Rotasi LSTM murni | 34 | 10,20 | 0,15 | 0,93 | 1,93 |
+| Rotasi naif | 4 | 1,20 | 0,02 | 0,10 | 0,25 |
+
+Kurva ekuitas pada Gambar 4.11 memperlihatkan lintasan Rotasi LSTM + ambang
 yang menempel pada protokol terbaik di setiap fase dan berakhir tertinggi.
-Pola alokasi kedua strategi LSTM pada Gambar 4.11 kontras: rotasi murni
+Pola alokasi kedua strategi LSTM pada Gambar 4.12 kontras: rotasi murni
 berganti-ganti protokol hampir setiap pekan mengikuti fluktuasi prediksi,
 sedangkan versi berambang sederhana namun efektif: memegang Moonwell sejak
 awal Januari, berpindah ke Fluid pada akhir Maret ketika prediksi
 menunjukkan pergeseran keunggulan, lalu kembali ke Moonwell pada akhir Mei,
 dengan total hanya dua perpindahan. *Confusion matrix* pemilihan protokol
-pada Gambar 4.12 mencatat strategi berambang berada pada protokol ber-APY
+pada Gambar 4.13 mencatat strategi berambang berada pada protokol ber-APY
 riil tertinggi pada 51,9% hari dan rotasi murni pada 54,6% hari, keduanya
 jauh di atas peluang acak 20% untuk lima pilihan; rotasi murni lebih sering
 tepat sasaran namun membayar mahal untuk mengejarnya. Ringkasan perbandingan
-ROI seluruh strategi divisualkan pada Gambar 4.13.
+ROI seluruh strategi divisualkan pada Gambar 4.14.
 
 ![](figures/hasil_kurva_ekuitas.png)
 
-Gambar 4.10: Kurva ekuitas seluruh strategi pada periode uji
+Gambar 4.11: Kurva ekuitas seluruh strategi pada periode uji
 
 ![](figures/hasil_alokasi_harian.png)
 
-Gambar 4.11: Alokasi harian strategi Rotasi LSTM murni dan Rotasi LSTM + ambang
+Gambar 4.12: Alokasi harian strategi Rotasi LSTM murni dan Rotasi LSTM + ambang
 
 ![](figures/hasil_cm_pemilihan.png)
 
-Gambar 4.12: Confusion matrix pemilihan protokol harian
+Gambar 4.13: Confusion matrix pemilihan protokol harian
 
 ![](figures/hasil_roi_bar.png)
 
-Gambar 4.13: Perbandingan ROI tersetahunkan antar strategi
+Gambar 4.14: Perbandingan ROI tersetahunkan antar strategi
 
 ### 4.5.3 Eksplorasi Ambang pada Periode Uji
 
@@ -404,7 +448,7 @@ Parameter strategi telah dikunci dari validasi, sehingga kisi pada bagian
 ini bukan pemilihan parameter melainkan analisis pasca-hoc: seberapa peka
 hasil uji terhadap ambang bila ambang diturunkan bertahap sampai nol atau
 dinaikkan sampai 3 poin persentase pada frekuensi terpilih k = 14 hari,
-untuk ketiga skenario biaya. Tabel 4.10 dan Gambar 4.14 memperlihatkan
+untuk kelima skenario biaya. Tabel 4.12 dan Gambar 4.15 memperlihatkan
 bentuk yang sama dengan kisi validasi. Menurunkan ambang ke 0,1 atau 0,25
 menambah perpindahan dari dua menjadi empat tanpa menambah imbal hasil (ROI
 5,29% pada biaya tetap), dan menurunkannya sampai nol menambah menjadi enam
@@ -414,33 +458,35 @@ persentase adalah puncaknya (5,32%). Menaikkan ambang ke 1,0 sampai 2,0
 masih menghasilkan dua perpindahan, tetapi perpindahan kembali ke Moonwell
 tertunda hingga ambang terlampaui sehingga ROI turun ke 5,13%, di bawah Hold
 Fluid; dan pada 3,0 poin persentase strategi tidak pernah berpindah dan
-berakhir pada ROI Moonwell, 4,88%. Selisih antar skenario biaya kecil pada
-ambang menengah ke atas karena perpindahannya sedikit, dan baru terasa pada
-ambang nol, tempat biaya tetap memotong 0,04 poin persentase dari hasil
-tanpa biaya.
+berakhir pada ROI Moonwell, 4,88%. Pada frekuensi 14 hari perpindahan paling
+banyak hanya enam, sehingga ketiga skenario biaya riil praktis berimpit
+dengan skenario tanpa biaya; hanya biaya tetap yang terlihat memotong 0,04
+poin persentase pada ambang nol. Perbedaan antar skenario biaya baru
+menjadi besar pada rotasi harian tanpa ambang, seperti terlihat pada Tabel
+4.10.
 
-Tabel 4.10: Eksplorasi ambang pada periode uji (k = 14 hari): ROI tahunan (%) pada tiga skenario biaya
+Tabel 4.12: Eksplorasi ambang pada periode uji (k = 14 hari): ROI tahunan (%) pada lima skenario biaya
 
-| Ambang δ (pp) | Jumlah pindah | Tanpa biaya | Biaya tetap | Biaya dinamis |
-|---|---|---|---|---|
-| 0,00 | 6 | 5,23 | 5,19 | 5,21 |
-| 0,10 | 4 | 5,31 | 5,29 | 5,30 |
-| 0,25 | 4 | 5,31 | 5,29 | 5,30 |
-| 0,50 | 2 | 5,34 | **5,32** | 5,33 |
-| 0,75 | 2 | 5,34 | 5,32 | 5,33 |
-| 1,00 | 2 | 5,14 | 5,13 | 5,13 |
-| 1,25 | 2 | 5,14 | 5,13 | 5,13 |
-| 1,50 | 2 | 5,14 | 5,13 | 5,13 |
-| 2,00 | 2 | 5,14 | 5,13 | 5,13 |
-| 3,00 | 0 | 4,88 | 4,88 | 4,88 |
+| Ambang δ (pp) | Pindah | Tanpa biaya | Tetap US\$0,30 | Riil termurah | Riil rerata | Riil termahal |
+|---|---|---|---|---|---|---|
+| 0,00 | 6 | 5,23 | 5,19 | 5,23 | 5,23 | 5,23 |
+| 0,10 | 4 | 5,31 | 5,29 | 5,31 | 5,31 | 5,31 |
+| 0,25 | 4 | 5,31 | 5,29 | 5,31 | 5,31 | 5,31 |
+| 0,50 | 2 | 5,34 | **5,32** | 5,34 | 5,33 | 5,33 |
+| 0,75 | 2 | 5,34 | 5,32 | 5,34 | 5,33 | 5,33 |
+| 1,00 | 2 | 5,14 | 5,13 | 5,14 | 5,14 | 5,13 |
+| 1,25 | 2 | 5,14 | 5,13 | 5,14 | 5,14 | 5,13 |
+| 1,50 | 2 | 5,14 | 5,13 | 5,14 | 5,14 | 5,13 |
+| 2,00 | 2 | 5,14 | 5,13 | 5,14 | 5,14 | 5,13 |
+| 3,00 | 0 | 4,88 | 4,88 | 4,88 | 4,88 | 4,88 |
 
 ![](figures/hasil_ambang_uji.png)
 
-Gambar 4.14: ROI periode uji terhadap ambang pada tiga skenario biaya, dibandingkan diam di Fluid
+Gambar 4.15: ROI periode uji terhadap ambang pada lima skenario biaya, dibandingkan diam di Fluid
 
 Karena delapan sel kisi validasi seri pada nilai maksimum, aturan pemecah
 seri ikut menentukan hasil, dan hal itu harus dilaporkan apa adanya. Tabel
-4.11 mengevaluasi kedelapan sel yang seri pada periode uji dengan biaya
+4.13 mengevaluasi kedelapan sel yang seri pada periode uji dengan biaya
 tetap. Lima dari delapan sel mengungguli Hold Fluid (dua sel k = 14 dengan
 δ = 0,5 dan 0,75 pada 5,32%, tiga sel k = 7 pada 5,29%), sedangkan tiga sel
 k = 14 dengan δ ≥ 1,0 berakhir pada 5,13%, tertinggal 0,14 poin persentase
@@ -451,7 +497,7 @@ tabel ini: keunggulan terhadap hold terbaik bersifat tipis dan bergantung
 pada pemecah seri, sedangkan keunggulan terhadap pembanding *ex ante*
 (basket rata, rotasi naif) berlaku pada seluruh dataran ambang.
 
-Tabel 4.11: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (ROI validasi 7,47%, biaya tetap)
+Tabel 4.13: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (ROI validasi 7,47%, biaya tetap)
 
 | Ambang δ (pp) | k (hari) | ROI uji (%) | Pindah (uji) | Selisih vs Hold Fluid (pp) |
 |---|---|---|---|---|
@@ -468,7 +514,7 @@ Tabel 4.11: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (R
 
 Ketahanan kesimpulan diuji terhadap tiga sumber ketidakpastian asumsi.
 Pertama, karena gas *blockchain* dibayar per transaksi, dampak relatif biaya
-terhadap ROI bergantung pada ukuran modal, sebagaimana Tabel 4.12: pada
+terhadap ROI bergantung pada ukuran modal, sebagaimana Tabel 4.14: pada
 modal US$100.000 ke atas ROI praktis tidak berubah bahkan ketika gas
 melonjak ke US$5 per perpindahan, sedangkan pada modal kecil US$1.000 gas
 mahal mulai menggerus hasil secara berarti. Temuan ini menegaskan bahwa
@@ -483,9 +529,9 @@ biaya menjadi tidak berarti dan rotasi murni justru unggul (5,44% hingga
 5,46%) karena imbal hasil kotornya lebih tinggi. Ambang histeresis dengan
 demikian bukan penyempurna universal, melainkan kendali sadar-biaya yang
 nilainya ditentukan rasio gas terhadap modal; pola ini divisualkan pada
-Gambar 4.15.
+Gambar 4.16.
 
-Tabel 4.12: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas, Rotasi LSTM + ambang / Rotasi LSTM murni
+Tabel 4.14: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas, Rotasi LSTM + ambang / Rotasi LSTM murni
 
 | Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
 |---|---|---|---|---|
@@ -496,17 +542,18 @@ Tabel 4.12: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas, Rotasi LS
 
 ![](figures/hasil_sens_modal.png)
 
-Gambar 4.15: Peran ambang terhadap ukuran modal, ROI rotasi LSTM murni dan berambang pada gas US$0,30 dan US$5,00
+Gambar 4.16: Peran ambang terhadap ukuran modal, ROI rotasi LSTM murni dan berambang pada gas US$0,30 dan US$5,00
 
 Kedua, terhadap efisiensi panen insentif token, peringkat pertama Rotasi LSTM
 + ambang bertahan pada seluruh skenario efisiensi 100% hingga 90% sebagaimana
-Tabel 4.13. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
+Tabel 4.15. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
 menurun, dari 0,06 poin persentase pada efisiensi 99% menjadi 0,09 poin pada
 efisiensi 90%, karena Fluid adalah protokol dengan porsi insentif terbesar
 sehingga paling terdampak pemanenan yang boros. Ketiga, pengaruh frekuensi
-dan ambang telah tercakup pada kisi Tabel 4.7 dan eksplorasi Tabel 4.10.
+dan ambang telah tercakup pada kisi Tabel 4.7 dan eksplorasi Tabel 4.12,
+dan pengaruh tingkat biaya pada lima skenario Tabel 4.10.
 
-Tabel 4.13: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
+Tabel 4.15: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
 
 | Strategi | 100% | 99% | 95% | 90% |
 |---|---|---|---|---|
@@ -522,8 +569,8 @@ prediksi LSTM mampu mengungguli seluruh strategi pasif satu-protokol pada
 periode uji enam bulan setelah memperhitungkan biaya transaksi yang
 realistis. Hasil ini sejalan dengan argumen Harvey et al. (2021) bahwa realokasi dinamis berpotensi menghasilkan imbal hasil berlebih
 dibandingkan strategi diam, sekaligus membuktikan bahwa potensi tersebut
-dapat direalisasikan secara ekonomis pada jaringan *Layer-2* berbiaya rendah
-— kondisi yang tidak terpenuhi pada jaringan utama Ethereum yang biayanya
+dapat direalisasikan secara ekonomis pada jaringan *Layer-2* berbiaya rendah,
+kondisi yang tidak terpenuhi pada jaringan utama Ethereum yang biayanya
 jauh lebih tinggi. Gejolak APY yang menjadi bahan bakar strategi ini juga
 teramati jelas pada data, dengan lonjakan hingga 28,7% pada Moonwell,
 konsisten dengan karakter volatilitas imbal hasil DeFi yang dilaporkan
@@ -545,10 +592,16 @@ validasi terbukti menjadi komponen penting: kisi pada Tabel 4.7 menunjukkan
 strategi tanpa ambang justru menghasilkan ROI validasi terendah karena
 sebagian besar perpindahan hariannya merupakan derau, dan pola yang sama
 terkonfirmasi pada periode uji melalui rotasi murni serta eksplorasi ambang
-pada Tabel 4.10. Tiga skenario biaya pada Tabel 4.9 mempertegas asal
-usulnya: tanpa biaya, rotasi murni adalah strategi terbaik, sehingga yang
-membuat ambang diperlukan adalah biaya perpindahan, bukan kelemahan
-prediksi. Namun analisis
+pada Tabel 4.12. Lima skenario biaya pada Tabel 4.10 mempertegas asal
+usulnya sekaligus membatasinya: tanpa biaya rotasi murni adalah strategi
+terbaik, dan pada biaya yang benar-benar dibayar pengguna Aave di Base
+sepanjang 2026, yang mediannya hanya sekitar US$0,008 per perpindahan,
+rotasi murni tetap yang terbaik. Yang membuat ambang diperlukan adalah biaya
+perpindahan, bukan kelemahan prediksi, dan pada jaringan semurah Base dengan
+modal US$10.000 biaya itu ternyata terlalu kecil untuk mengubah keputusan.
+Ambang dengan demikian adalah asuransi terhadap kondisi biaya yang lebih
+berat, seperti modal kecil, jaringan yang lebih mahal, atau lonjakan gas,
+bukan komponen yang menambah hasil pada kondisi normal Base. Namun analisis
 sensitivitas menunjukkan batas berlakunya: manfaat ambang bergantung pada
 rasio gas terhadap modal, sehingga pada modal sangat besar rotasi tanpa
 ambang dapat lebih menguntungkan karena imbal hasil kotornya lebih tinggi
@@ -570,14 +623,17 @@ proporsional. Pertama, periode uji sepanjang 183 hari hanya mencakup satu
 konfigurasi rezim pasar; kinerja pada rezim yang berbeda, misalnya saat
 gejolak ekstrem seperti yang dijelaskan Gudgeon, Perez, et al. (2020), belum teruji.
 Kedua, keunggulan terhadap strategi pasif terbaik relatif tipis, dan Tabel
-4.11 menunjukkan bahwa tiga dari delapan sel kisi validasi yang seri justru
+4.13 menunjukkan bahwa tiga dari delapan sel kisi validasi yang seri justru
 sedikit tertinggal dari Hold Fluid pada periode uji, sehingga keunggulan itu
 sensitif terhadap periode evaluasi dan aturan pemecah seri, meskipun konsistensinya pada seluruh
 skenario sensitivitas memperkuat keyakinan atas arah kesimpulan. Ketiga,
-akurasi arah harian yang mendekati 50% menandakan model belum mampu — dan
-kemungkinan memang tidak mungkin — memprediksi arah gerak harian secara
+akurasi arah harian yang mendekati 50% menandakan model belum mampu, dan
+kemungkinan memang tidak mungkin, memprediksi arah gerak harian secara
 konsisten pada deret sepersisten ini; kekuatannya terletak pada magnitudo dan
-peringkat antar protokol. Keempat, simulasi mengasumsikan dana tidak
-mengubah APY *pool* (tanpa *market impact*), asumsi yang wajar untuk modal
+peringkat antar protokol. Keempat, biaya riil diwakili oleh transaksi ke satu kontrak, Aave V3
+Pool, sebagai proksi untuk keempat protokol lain; biaya *withdraw* dan
+*supply* pada Morpho, Compound, Moonwell, dan Fluid dapat berbeda beberapa
+puluh persen, tetapi tetap pada orde sen dolar yang sama. Kelima, simulasi
+mengasumsikan dana tidak mengubah APY *pool* (tanpa *market impact*), asumsi yang wajar untuk modal
 ritel namun tidak untuk dana institusional pada *pool* berlikuiditas kecil
 seperti Compound V3 di Base.

@@ -328,20 +328,31 @@ $$S_{t} = S_{t-1}\left(1 + \frac{\text{APY}_{\text{riil},t}}{100}\right)^{1/365}
 Biaya transaksi dimodelkan sesuai sifat gas *blockchain* yang dibayar per
 transaksi dan tidak proporsional terhadap nilai yang dipindahkan. Satu
 perpindahan terdiri atas dua transaksi (penarikan dan penyetoran). Biaya
-diuji dalam tiga skenario yang makin realistis. Skenario pertama tanpa biaya,
-sebagai batas atas kinerja yang memperlihatkan nilai sinyal prediksi itu
-sendiri. Skenario kedua biaya tetap dengan asumsi konservatif US$0,15 per
-transaksi di Base (Base, 2026; Thibault et al., 2022), sehingga saldo
-dikurangi US$0,30 setiap kali strategi berpindah protokol; skenario ini
-dipakai untuk pemilihan parameter dan tabel utama. Skenario ketiga biaya
-dinamis: gas sesungguhnya dibayar dalam ETH, sehingga jumlah gas per
-perpindahan $g_{\text{ETH}}$ dianggap tetap dan nilai dolarnya pada hari $t$
-mengikuti harga ETH hari itu, Persamaan (3.13). Jumlah gas dikalibrasi agar
-setara US$0,30 pada rerata harga ETH periode validasi, tanpa mengintip
-periode uji. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
+diuji dalam lima skenario. Skenario pertama tanpa biaya, sebagai batas atas
+kinerja yang memperlihatkan nilai sinyal prediksi itu sendiri. Skenario
+kedua biaya tetap dengan asumsi konservatif US$0,15 per transaksi di Base
+(Base, 2026; Thibault et al., 2022), sehingga saldo dikurangi US$0,30 setiap
+kali strategi berpindah protokol; skenario ini dipakai untuk pemilihan
+parameter dan tabel utama. Tiga skenario berikutnya memakai biaya yang
+benar-benar dibayar pengguna pada hari perpindahan. Untuk setiap hari $t$,
+seluruh transaksi sukses ke kontrak Aave V3 Pool di Base diambil dari tabel
+`base.transactions` Dune Analytics, biaya tiap transaksi dihitung sebagai
+gas terpakai dikali harga gas ditambah biaya data L1, lalu diringkas menjadi
+persentil ke-10, rata-rata, dan persentil ke-90 hari itu sebagai skenario
+termurah, rerata, dan termahal. Biaya satu perpindahan pada hari $t$ untuk
+kuantil $q$ adalah dua kali ringkasan tersebut dikonversi ke dolar dengan
+harga ETH hari itu, Persamaan (3.13). Aave V3 Pool dipilih sebagai proksi
+karena merupakan kontrak *lending* dengan transaksi terbanyak di Base,
+sehingga ringkasan hariannya stabil (median di atas 4.800 transaksi per
+hari). Data ditarik sekali dan disimpan sebagai berkas lokal, sama seperti
+data APY. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
 
-$$c_t = g_{\text{ETH}} \cdot P_{\text{ETH},t}, \qquad g_{\text{ETH}} = \frac{0{,}30}{\overline{P}_{\text{ETH,validasi}}}$$ (3.13)
+$$c_{q,t} = 2 \cdot f_{q,t} \cdot P_{\text{ETH},t}, \qquad q \in \{P_{10}, \text{rerata}, P_{90}\}$$ (3.13)
+
+dengan $f_{q,t}$ ringkasan biaya per transaksi (dalam ETH) ke Aave V3 Pool
+pada hari $t$ dan $P_{\text{ETH},t}$ harga ETH dalam dolar pada hari yang
+sama.
 
 Di luar tiga kelompok strategi eksperimen tersebut, disertakan dua pembanding
 tambahan, yaitu strategi basket yang membagi rata dana ke lima protokol dan
@@ -381,11 +392,11 @@ Tabel 3.4: Ringkasan metode penelitian
 
 | Tahap | Masukan | Proses | Keluaran | Alat |
 |---|---|---|---|---|
-| Pengumpulan data | API DefiLlama | unduh riwayat 49 pool + 4 deret makro, arsip lokal | JSON mentah + CSV + manifes | Python |
+| Pengumpulan data | API DefiLlama, Dune Analytics | unduh riwayat 49 pool + 4 deret makro + biaya transaksi harian Aave Pool Base, arsip lokal | JSON mentah + CSV + manifes | Python, DuneSQL |
 | Prapemrosesan | CSV mentah | kalender harian, interpolasi ≤7 hari, capping p99,5 | matriks APY & TVL bersih | pandas |
 | Rekayasa fitur | matriks bersih | 10 fitur teknikal + target delta H+1 | matriks fitur per protokol | pandas, NumPy |
 | Pembagian data | matriks fitur | pembagian tanggal, standardisasi, jendela kontinu | tensor latih/validasi/uji | scikit-learn |
 | Pelatihan model | tensor latih & validasi | grid search 8 konfigurasi + ensemble 3 seed | 15 model `.keras` + prediksi | TensorFlow/Keras |
 | Evaluasi prediksi | prediksi uji | MAPE, RMSE, MAE, akurasi, vs naif | tabel metrik + grafik | NumPy, Matplotlib |
 | Pemilihan parameter strategi | prediksi validasi | kisi 10 ambang × 6 frekuensi, ROI validasi, pemecah seri di muka | ambang δ dan frekuensi k terkunci | pandas |
-| Backtesting | prediksi uji + APY riil | simulasi 9 strategi, 3 skenario biaya, eksplorasi ambang, sensitivitas | tabel ROI/Sharpe/MDD + kurva ekuitas | pandas, Matplotlib |
+| Backtesting | prediksi uji + APY riil + biaya gas riil | simulasi 9 strategi, 5 skenario biaya, eksplorasi ambang, sensitivitas | tabel ROI/Sharpe/MDD + kurva ekuitas | pandas, Matplotlib |

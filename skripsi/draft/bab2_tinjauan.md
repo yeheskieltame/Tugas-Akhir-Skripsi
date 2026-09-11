@@ -156,8 +156,8 @@ protokol hanya memerlukan dua transaksi yang dapat dikirim oleh program.
 dibangun di atas blockchain publik dan kontrak pintar untuk mereplikasi
 fungsi pasar keuangan tradisional secara terbuka dan tanpa perantara (Schär,
 2021). Salah satu aktivitas investasi utamanya adalah *yield farming*, yaitu
-strategi menyediakan likuiditas ke protokol DeFi — melalui *lending*,
-penyediaan likuiditas, maupun *staking* — untuk memperoleh imbal hasil
+strategi menyediakan likuiditas ke protokol DeFi, melalui *lending*,
+penyediaan likuiditas, maupun *staking*, untuk memperoleh imbal hasil
 berupa bunga, biaya transaksi, atau token imbalan, dengan tujuan
 memaksimalkan imbal hasil tersesuaikan risiko (Harvey et al., 2021). Imbal hasil lazim dinyatakan sebagai *Annual Percentage
 Yield* (APY), yaitu tingkat pengembalian tahunan yang telah memperhitungkan
@@ -192,7 +192,7 @@ kolam. Suku bunga ditetapkan algoritmis sebagai fungsi menaik dari
 yang dibebankan ke peminjam dan semakin tinggi pula APY yang diterima
 penyedia dana (Gudgeon, Werner, et al., 2020). Karena permintaan pinjaman
 berubah-ubah mengikuti dinamika pasar, APY protokol *lending* berfluktuasi
-setiap saat — inilah sumber variasi yang dipelajari model prediksi pada
+setiap saat. Inilah sumber variasi yang dipelajari model prediksi pada
 penelitian ini.
 
 $$U_t = \frac{B_t}{C_t + B_t}$$ (2.2)

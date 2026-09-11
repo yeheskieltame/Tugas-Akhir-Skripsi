@@ -87,7 +87,7 @@ Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel,
 O., … Duchesnay, É. (2011). Scikit-learn: Machine learning in Python.
 *Journal of Machine Learning Research*, *12*, 2825–2830.
 
-Prechelt, L. (1998). Early stopping — but when? Dalam G. B. Orr & K.-R. Müller
+Prechelt, L. (1998). Early stopping - but when? Dalam G. B. Orr & K.-R. Müller
 (Eds.), *Neural networks: Tricks of the trade* (hlm. 55–69). Berlin:
 Springer. https://doi.org/10.1007/3-540-49430-8_3
 

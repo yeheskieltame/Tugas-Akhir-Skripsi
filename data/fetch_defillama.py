@@ -1,6 +1,6 @@
 """Koleksi data mentah DefiLlama (gratis, tanpa API key) untuk skripsi V5.
 
-Sekali jalan, semua diamankan lokal — modeling TIDAK perlu fetch ulang:
+Sekali jalan, semua diamankan lokal, modeling TIDAK perlu fetch ulang:
   raw/pools_base.json          snapshot semua pool di Base (metadata + TVL saat fetch)
   raw/charts/*.json            riwayat APY/TVL harian per pool (apa adanya dari API)
   raw/macro/*.json             harga ETH & BTC harian, TVL chain Base, mcap stablecoin Base
