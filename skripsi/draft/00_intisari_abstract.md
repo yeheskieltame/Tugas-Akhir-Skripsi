@@ -30,13 +30,13 @@ histeresis, ditambah basket rata dan rotasi naif sebagai pembanding.
 Hasil pengujian menunjukkan akurasi prediksi 82,5% sampai 91,9%, melampaui
 sasaran 70% pada seluruh protokol. Dengan biaya perpindahan riil harian di Base,
 kedua strategi rotasi LSTM menempati peringkat teratas: rotasi murni
-5,44% (34 perpindahan) dan rotasi berambang 5,33% (dua perpindahan),
-mengungguli strategi pasif terbaik (5,26%), rotasi naif (5,05%), dan basket
+dengan ROI total 2,69% dalam 183 hari (5,44% tahunan, 34 perpindahan) dan
+rotasi berambang 2,64% (5,33% tahunan, dua perpindahan), mengungguli
+strategi pasif terbaik (2,61%, 5,26% tahunan), rotasi naif (5,05%), dan basket
 rata (4,28%), serta bertahan unggul pada tiga skenario biaya riil dan
 analisis sensitivitas; ambang histeresis terbukti berperan sebagai pengaman
 saat biaya tinggi, bukan penambah hasil pada jaringan semurah Base. Penelitian ini membuktikan bahwa
-strategi aktif berbasis prediksi LSTM mampu mengungguli strategi pasif di
-jaringan berbiaya rendah.
+strategi aktif berbasis prediksi LSTM mampu mengungguli strategi pasif.
 
 Kata-kata kunci: DeFi, yield farming, LSTM, prediksi APY, strategi rotasi,
 Base
@@ -71,9 +71,10 @@ and naive rotation as benchmarks.
 
 The results show prediction accuracy of 82.5% to 91.9%, exceeding the 70%
 target on all protocols. Under actual daily switching costs on Base, the two LSTM
-rotation strategies ranked first and second: pure rotation at 5.44%
-annualized ROI (34 switches) and threshold-gated rotation at 5.33% (two
-switches), both outperforming the best passive strategy (5.26%), naive
+rotation strategies ranked first and second: pure rotation with a total
+ROI of 2.69% over 183 days (5.44% annualized, 34 switches) and
+threshold-gated rotation at 2.64% (5.33% annualized, two switches), both
+outperforming the best passive strategy (2.61%, 5.26% annualized), naive
 rotation (5.05%), and an equal-weight basket (4.28%), and remaining ahead
 under three real-fee scenarios and the sensitivity analyses; the hysteresis
 threshold acts as protection when fees are high rather than a source of

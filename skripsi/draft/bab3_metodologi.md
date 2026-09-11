@@ -301,7 +301,7 @@ Gambar 3.3: Alur keputusan harian strategi Rotasi LSTM + ambang
 Nilai $\delta$ dan $k$ tidak ditetapkan sembarang, melainkan dipilih dari kisi
 $\delta \in \{0; 0,1; 0,25; 0,5; 0,75; 1,0; 1,25; 1,5; 2,0; 3,0\}$ poin
 persentase dan $k \in \{1, 2, 3, 5, 7, 14\}$ hari berdasarkan ROI
-tersetahunkan tertinggi pada simulasi periode validasi, kemudian dikunci
+tahunan tertinggi pada simulasi periode validasi, kemudian dikunci
 sebelum menyentuh periode uji. Kisi sengaja mencakup ambang nol, yang setara
 dengan rotasi murni, sampai ambang yang sangat tinggi, agar eksplorasi
 memperlihatkan bentuk kurva kinerja terhadap ambang dan bukan satu titik
@@ -368,7 +368,7 @@ dengan aturan kendali yang sama seperti Rotasi LSTM + ambang. Rotasi naif
 berperan sebagai kontrol eksperimen: apabila Rotasi LSTM mengunggulinya, keunggulan tersebut bersumber dari kemampuan
 prediksi model dan bukan sekadar dari gagasan rotasi itu sendiri. Evaluasi
 kinerja menggunakan ROI pada Persamaan (3.9) (Fabozzi & Drake, 2010), ROI
-tersetahunkan pada Persamaan (3.10), *Sharpe Ratio* tersetahunkan pada
+tahunan pada Persamaan (3.10), *Sharpe Ratio* tahunan pada
 Persamaan (3.11) dengan asumsi suku bunga bebas risiko nol (Sharpe, 1994),
 dan *Maximum Drawdown* pada Persamaan (3.12) (Magdon-Ismail, Atiya, Pratap, &
 Abu-Mostafa, 2004).

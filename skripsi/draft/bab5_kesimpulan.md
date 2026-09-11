@@ -15,10 +15,11 @@ kesimpulan penelitian ini adalah sebagai berikut:
    pada tingkat strategi.
 2. Kedua strategi rotasi berbasis prediksi LSTM menempati dua peringkat
    teratas dari sepuluh strategi yang diuji pada periode uji dengan biaya
-   perpindahan riil: rotasi LSTM murni 5,44% (34 perpindahan, total biaya
-   US$0,93) dan rotasi LSTM berambang 5,33% (dua perpindahan, US$0,03),
-   keduanya mengungguli strategi pasif terbaik (*stake and hold* pada
-   Fluid, 5,26%), rotasi naif (5,05%), basket rata (4,28%), serta *stake
+   perpindahan riil: rotasi LSTM murni dengan ROI total 2,69% dalam 183
+   hari (5,44% tahunan; 34 perpindahan, total biaya US$0,93) dan rotasi
+   LSTM berambang dengan ROI total 2,64% (5,33% tahunan; dua perpindahan,
+   US$0,03), keduanya mengungguli strategi pasif terbaik (*stake and hold*
+   pada Fluid, ROI total 2,61%, 5,26% tahunan), rotasi naif (5,05%), basket rata (4,28%), serta *stake
    and hold* pada empat protokol lainnya (3,29% sampai 4,88%), dengan
    *Sharpe Ratio* 39,2 dan 38,3 yang setara strategi pasif terbaik.
    Keunggulan tersebut sudah bersih dari biaya transaksi, bertahan pada
