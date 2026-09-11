@@ -412,6 +412,62 @@ Tabel 4.11: Total biaya perpindahan yang dibayar strategi rotasi pada periode uj
 | Rotasi LSTM murni | 34 | 10,20 | 0,15 | 0,93 | 1,93 |
 | Rotasi naif | 4 | 1,20 | 0,02 | 0,10 | 0,25 |
 
+Agar jelas berapa yang sebenarnya dibayar pada hari-hari perpindahan itu
+terjadi, Tabel 4.12 merinci ke-34 perpindahan rotasi murni satu per satu:
+tanggal, protokol asal dan tujuan, harga ETH hari itu, serta biaya riil satu
+perpindahan pada tiga kuantil. Tiga puluh empat perpindahan itu menumpuk pada
+Februari, ketika prediksi kelima protokol berdekatan dan peringkatnya
+berganti hampir setiap hari, lalu menjarang menjadi bolak-balik Moonwell dan
+Fluid. Pada hari biasa satu perpindahan menelan sekitar US$0,004 pada kuantil
+termurah, US$0,01 pada rerata, dan US$0,015 pada kuantil termahal. Hari
+termahal adalah 5 Februari 2026, ketika lonjakan gas Base menaikkan rerata
+biaya menjadi US$0,26 dan persentil ke-90 menjadi US$0,83, dan hanya pada
+hari seperti itulah asumsi tetap US$0,30 tersentuh. Dua perpindahan strategi
+berambang jatuh pada hari tenang (27 Maret dan 22 Mei) dengan biaya rerata
+US$0,013 dan US$0,020. Asumsi tetap US$0,30 dengan demikian dipertahankan
+bukan sebagai perkiraan biaya, melainkan sebagai uji tekanan yang mewakili
+hari lonjakan gas atau jaringan yang jauh lebih mahal daripada Base.
+
+Tabel 4.12: Rincian biaya riil setiap perpindahan strategi Rotasi LSTM murni pada periode uji (US\$ per perpindahan, dua transaksi)
+
+| Tanggal | Dari | Ke | ETH (US\$) | Termurah | Rerata | Termahal |
+|---|---|---|---|---|---|---|
+| 2026-01-31 | Moonwell | Aave V3 | 2.703 | 0,0114 | 0,1446 | 0,3185 |
+| 2026-02-01 | Aave V3 | Fluid | 2.445 | 0,0096 | 0,0414 | 0,0760 |
+| 2026-02-04 | Fluid | Aave V3 | 2.344 | 0,0051 | 0,0482 | 0,1046 |
+| 2026-02-05 | Aave V3 | Fluid | 2.143 | 0,0114 | 0,2579 | 0,8261 |
+| 2026-02-06 | Fluid | Aave V3 | 2.143 | 0,0039 | 0,0890 | 0,0594 |
+| 2026-02-11 | Aave V3 | Fluid | 2.020 | 0,0033 | 0,0114 | 0,0228 |
+| 2026-02-12 | Fluid | Aave V3 | 1.946 | 0,0024 | 0,0082 | 0,0149 |
+| 2026-02-14 | Aave V3 | Fluid | 2.048 | 0,0027 | 0,0087 | 0,0147 |
+| 2026-02-15 | Fluid | Aave V3 | 2.086 | 0,0023 | 0,0079 | 0,0148 |
+| 2026-02-16 | Aave V3 | Fluid | 1.997 | 0,0025 | 0,0101 | 0,0148 |
+| 2026-02-18 | Fluid | Moonwell | 1.992 | 0,0026 | 0,0109 | 0,0207 |
+| 2026-02-20 | Moonwell | Fluid | 1.948 | 0,0042 | 0,0112 | 0,0185 |
+| 2026-02-27 | Fluid | Moonwell | 1.931 | 0,0053 | 0,0120 | 0,0202 |
+| 2026-02-28 | Moonwell | Fluid | 1.931 | 0,0050 | 0,0150 | 0,0254 |
+| 2026-03-01 | Fluid | Moonwell | 1.965 | 0,0045 | 0,0104 | 0,0174 |
+| 2026-03-04 | Moonwell | Morpho | 2.027 | 0,0046 | 0,0119 | 0,0198 |
+| 2026-03-05 | Morpho | Moonwell | 2.127 | 0,0043 | 0,0090 | 0,0148 |
+| 2026-03-11 | Moonwell | Fluid | 2.036 | 0,0040 | 0,0085 | 0,0132 |
+| 2026-03-12 | Fluid | Moonwell | 2.051 | 0,0042 | 0,0115 | 0,0146 |
+| 2026-03-23 | Moonwell | Fluid | 2.053 | 0,0040 | 0,0132 | 0,0184 |
+| 2026-04-11 | Fluid | Moonwell | 2.245 | 0,0042 | 0,0083 | 0,0128 |
+| 2026-04-12 | Moonwell | Fluid | 2.286 | 0,0042 | 0,0084 | 0,0129 |
+| 2026-05-09 | Fluid | Moonwell | 2.307 | 0,0046 | 0,0080 | 0,0128 |
+| 2026-05-12 | Moonwell | Fluid | 2.369 | 0,0043 | 0,0106 | 0,0140 |
+| 2026-05-15 | Fluid | Moonwell | 2.281 | 0,0044 | 0,0122 | 0,0154 |
+| 2026-06-09 | Moonwell | Fluid | 1.690 | 0,0033 | 0,0085 | 0,0134 |
+| 2026-06-15 | Fluid | Morpho | 1.725 | 0,0035 | 0,0090 | 0,0134 |
+| 2026-06-16 | Morpho | Moonwell | 1.795 | 0,0036 | 0,0104 | 0,0119 |
+| 2026-06-18 | Moonwell | Fluid | 1.748 | 0,0034 | 0,0078 | 0,0132 |
+| 2026-06-21 | Fluid | Moonwell | 1.739 | 0,0035 | 0,0066 | 0,0107 |
+| 2026-06-24 | Moonwell | Fluid | 1.666 | 0,0035 | 0,0259 | 0,0475 |
+| 2026-06-25 | Fluid | Moonwell | 1.620 | 0,0035 | 0,0566 | 0,0710 |
+| 2026-07-01 | Moonwell | Fluid | 1.570 | 0,0031 | 0,0090 | 0,0144 |
+| 2026-07-03 | Fluid | Moonwell | 1.698 | 0,0035 | 0,0083 | 0,0128 |
+| **Total 34 perpindahan** | | | | **0,15** | **0,93** | **1,93** |
+
 Kurva ekuitas pada Gambar 4.11 memperlihatkan lintasan Rotasi LSTM + ambang
 yang menempel pada protokol terbaik di setiap fase dan berakhir tertinggi.
 Pola alokasi kedua strategi LSTM pada Gambar 4.12 kontras: rotasi murni
@@ -448,7 +504,7 @@ Parameter strategi telah dikunci dari validasi, sehingga kisi pada bagian
 ini bukan pemilihan parameter melainkan analisis pasca-hoc: seberapa peka
 hasil uji terhadap ambang bila ambang diturunkan bertahap sampai nol atau
 dinaikkan sampai 3 poin persentase pada frekuensi terpilih k = 14 hari,
-untuk kelima skenario biaya. Tabel 4.12 dan Gambar 4.15 memperlihatkan
+untuk kelima skenario biaya. Tabel 4.13 dan Gambar 4.15 memperlihatkan
 bentuk yang sama dengan kisi validasi. Menurunkan ambang ke 0,1 atau 0,25
 menambah perpindahan dari dua menjadi empat tanpa menambah imbal hasil (ROI
 5,29% pada biaya tetap), dan menurunkannya sampai nol menambah menjadi enam
@@ -465,7 +521,7 @@ poin persentase pada ambang nol. Perbedaan antar skenario biaya baru
 menjadi besar pada rotasi harian tanpa ambang, seperti terlihat pada Tabel
 4.10.
 
-Tabel 4.12: Eksplorasi ambang pada periode uji (k = 14 hari): ROI tahunan (%) pada lima skenario biaya
+Tabel 4.13: Eksplorasi ambang pada periode uji (k = 14 hari): ROI tahunan (%) pada lima skenario biaya
 
 | Ambang δ (pp) | Pindah | Tanpa biaya | Tetap US\$0,30 | Riil termurah | Riil rerata | Riil termahal |
 |---|---|---|---|---|---|---|
@@ -486,7 +542,7 @@ Gambar 4.15: ROI periode uji terhadap ambang pada lima skenario biaya, dibanding
 
 Karena delapan sel kisi validasi seri pada nilai maksimum, aturan pemecah
 seri ikut menentukan hasil, dan hal itu harus dilaporkan apa adanya. Tabel
-4.13 mengevaluasi kedelapan sel yang seri pada periode uji dengan biaya
+4.14 mengevaluasi kedelapan sel yang seri pada periode uji dengan biaya
 tetap. Lima dari delapan sel mengungguli Hold Fluid (dua sel k = 14 dengan
 δ = 0,5 dan 0,75 pada 5,32%, tiga sel k = 7 pada 5,29%), sedangkan tiga sel
 k = 14 dengan δ ≥ 1,0 berakhir pada 5,13%, tertinggal 0,14 poin persentase
@@ -497,7 +553,7 @@ tabel ini: keunggulan terhadap hold terbaik bersifat tipis dan bergantung
 pada pemecah seri, sedangkan keunggulan terhadap pembanding *ex ante*
 (basket rata, rotasi naif) berlaku pada seluruh dataran ambang.
 
-Tabel 4.13: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (ROI validasi 7,47%, biaya tetap)
+Tabel 4.14: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (ROI validasi 7,47%, biaya tetap)
 
 | Ambang δ (pp) | k (hari) | ROI uji (%) | Pindah (uji) | Selisih vs Hold Fluid (pp) |
 |---|---|---|---|---|
@@ -514,7 +570,7 @@ Tabel 4.13: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (R
 
 Ketahanan kesimpulan diuji terhadap tiga sumber ketidakpastian asumsi.
 Pertama, karena gas *blockchain* dibayar per transaksi, dampak relatif biaya
-terhadap ROI bergantung pada ukuran modal, sebagaimana Tabel 4.14: pada
+terhadap ROI bergantung pada ukuran modal, sebagaimana Tabel 4.15: pada
 modal US$100.000 ke atas ROI praktis tidak berubah bahkan ketika gas
 melonjak ke US$5 per perpindahan, sedangkan pada modal kecil US$1.000 gas
 mahal mulai menggerus hasil secara berarti. Temuan ini menegaskan bahwa
@@ -531,7 +587,7 @@ demikian bukan penyempurna universal, melainkan kendali sadar-biaya yang
 nilainya ditentukan rasio gas terhadap modal; pola ini divisualkan pada
 Gambar 4.16.
 
-Tabel 4.14: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas, Rotasi LSTM + ambang / Rotasi LSTM murni
+Tabel 4.15: Sensitivitas ROI tahunan (%) terhadap modal dan harga gas, Rotasi LSTM + ambang / Rotasi LSTM murni
 
 | Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
 |---|---|---|---|---|
@@ -546,14 +602,14 @@ Gambar 4.16: Peran ambang terhadap ukuran modal, ROI rotasi LSTM murni dan beram
 
 Kedua, terhadap efisiensi panen insentif token, peringkat pertama Rotasi LSTM
 + ambang bertahan pada seluruh skenario efisiensi 100% hingga 90% sebagaimana
-Tabel 4.15. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
+Tabel 4.16. Selisih terhadap Hold Fluid justru melebar ketika efisiensi
 menurun, dari 0,06 poin persentase pada efisiensi 99% menjadi 0,09 poin pada
 efisiensi 90%, karena Fluid adalah protokol dengan porsi insentif terbesar
 sehingga paling terdampak pemanenan yang boros. Ketiga, pengaruh frekuensi
-dan ambang telah tercakup pada kisi Tabel 4.7 dan eksplorasi Tabel 4.12,
+dan ambang telah tercakup pada kisi Tabel 4.7 dan eksplorasi Tabel 4.13,
 dan pengaruh tingkat biaya pada lima skenario Tabel 4.10.
 
-Tabel 4.15: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
+Tabel 4.16: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
 
 | Strategi | 100% | 99% | 95% | 90% |
 |---|---|---|---|---|
@@ -592,7 +648,7 @@ validasi terbukti menjadi komponen penting: kisi pada Tabel 4.7 menunjukkan
 strategi tanpa ambang justru menghasilkan ROI validasi terendah karena
 sebagian besar perpindahan hariannya merupakan derau, dan pola yang sama
 terkonfirmasi pada periode uji melalui rotasi murni serta eksplorasi ambang
-pada Tabel 4.12. Lima skenario biaya pada Tabel 4.10 mempertegas asal
+pada Tabel 4.13. Lima skenario biaya pada Tabel 4.10 mempertegas asal
 usulnya sekaligus membatasinya: tanpa biaya rotasi murni adalah strategi
 terbaik, dan pada biaya yang benar-benar dibayar pengguna Aave di Base
 sepanjang 2026, yang mediannya hanya sekitar US$0,008 per perpindahan,
@@ -623,7 +679,7 @@ proporsional. Pertama, periode uji sepanjang 183 hari hanya mencakup satu
 konfigurasi rezim pasar; kinerja pada rezim yang berbeda, misalnya saat
 gejolak ekstrem seperti yang dijelaskan Gudgeon, Perez, et al. (2020), belum teruji.
 Kedua, keunggulan terhadap strategi pasif terbaik relatif tipis, dan Tabel
-4.13 menunjukkan bahwa tiga dari delapan sel kisi validasi yang seri justru
+4.14 menunjukkan bahwa tiga dari delapan sel kisi validasi yang seri justru
 sedikit tertinggal dari Hold Fluid pada periode uji, sehingga keunggulan itu
 sensitif terhadap periode evaluasi dan aturan pemecah seri, meskipun konsistensinya pada seluruh
 skenario sensitivitas memperkuat keyakinan atas arah kesimpulan. Ketiga,
