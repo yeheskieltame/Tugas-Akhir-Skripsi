@@ -413,8 +413,9 @@ Tabel 4.11: Total biaya perpindahan yang dibayar strategi rotasi pada periode uj
 
 Agar jelas berapa yang sebenarnya dibayar pada hari-hari perpindahan itu
 terjadi, Tabel 4.12 merinci ke-34 perpindahan rotasi murni satu per satu:
-tanggal, protokol asal dan tujuan, harga ETH hari itu, serta biaya riil satu
-perpindahan pada tiga kuantil. Tiga puluh empat perpindahan itu menumpuk pada
+tanggal, protokol asal dan tujuan, harga ETH hari itu (kurs yang mengubah
+biaya gas dalam ETH menjadi dolar; yang dipindahkan selalu seluruh saldo
+USDC), serta biaya riil satu perpindahan pada tiga kuantil. Tiga puluh empat perpindahan itu menumpuk pada
 Februari, ketika prediksi kelima protokol berdekatan dan peringkatnya
 berganti hampir setiap hari, lalu menjarang menjadi bolak-balik Moonwell dan
 Fluid. Pada hari biasa satu perpindahan menelan sekitar US$0,004 pada kuantil
@@ -429,7 +430,7 @@ jauh lebih mahal daripada Base.
 
 Tabel 4.12: Rincian biaya riil setiap perpindahan strategi Rotasi LSTM murni pada periode uji (US\$ per perpindahan, dua transaksi)
 
-| Tanggal | Dari | Ke | ETH (US\$) | Termurah | Rerata | Termahal |
+| Tanggal | Dari | Ke | Harga ETH (US\$) | Termurah | Rerata | Termahal |
 |---|---|---|---|---|---|---|
 | 2026-01-31 | Moonwell | Aave V3 | 2.703 | 0,0114 | 0,1446 | 0,3185 |
 | 2026-02-01 | Aave V3 | Fluid | 2.445 | 0,0096 | 0,0414 | 0,0760 |

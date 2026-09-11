@@ -286,7 +286,10 @@ namun dilengkapi dua kendali sadar-biaya, yaitu frekuensi *rebalancing*
 setiap $k$ hari dan ambang histeresis $\delta$: perpindahan hanya dilakukan
 apabila hari tersebut adalah hari *rebalancing* dan prediksi APY protokol
 kandidat melebihi prediksi protokol yang sedang dipegang lebih dari $\delta$
-poin persentase. Rotasi murni merupakan kasus khusus aturan ini dengan
+poin persentase. Satuan poin persentase (pp) adalah selisih mutlak dua nilai
+APY, bukan persentase relatif: dari APY 5,2% ke 5,6% selisihnya 0,4 pp,
+sehingga ambang $\delta = 0{,}5$ pp berarti perpindahan baru dilakukan bila
+prediksi kandidat unggul lebih dari setengah poin APY tahunan. Rotasi murni merupakan kasus khusus aturan ini dengan
 $k = 1$ dan $\delta = 0$, sehingga selisih kinerja keduanya mengukur secara
 langsung nilai tambah kendali sadar-biaya tersebut. Alur keputusan strategi
 berambang disajikan pada Gambar 3.3.
