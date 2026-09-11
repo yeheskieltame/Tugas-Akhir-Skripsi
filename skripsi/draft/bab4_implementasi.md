@@ -345,15 +345,15 @@ hasil terhadap tingkat biaya, empat skenario pembanding disusun di sekitar
 biaya utama: tanpa biaya sebagai batas atas; biaya riil termurah dan
 termahal, yaitu persentil ke-10 dan ke-90 biaya transaksi hari itu, yang
 mewakili pengguna yang sabar menunggu gas murah dan pengguna yang membayar
-mahal; serta biaya tetap US$0,30 per perpindahan sebagai uji tekanan. Nilai
+mahal; serta biaya tetap US$0,30 per perpindahan sebagai skenario pesimis. Nilai
 minimum dan maksimum absolut tidak dipakai sebagai skenario karena maksimum
 harian didominasi transaksi berjenis lain, seperti likuidasi dan *flash
 loan*, yang gasnya puluhan kali lipat transaksi *supply* atau *withdraw*
 biasa. Tabel 4.9 meringkas data tersebut pada periode uji: biaya riil satu
 perpindahan di Base pada 2026 hanya sekitar US$0,004 sampai US$0,027 pada
-hari biasa, sehingga uji tekanan US$0,30 berada 20 sampai 40 kali di atas
+hari biasa, sehingga biaya tetap US$0,30 berada 20 sampai 40 kali di atas
 kenyataan dan hanya tersentuh pada hari lonjakan gas. Gambar 4.10
-memperlihatkan deret harian ketiga kuantil itu bersama garis uji tekanan.
+memperlihatkan deret harian ketiga kuantil itu bersama garis biaya tetap.
 
 Tabel 4.9: Biaya riil satu perpindahan (dua transaksi ke Aave V3 Pool di Base) pada periode uji, US$
 
@@ -365,33 +365,33 @@ Tabel 4.9: Biaya riil satu perpindahan (dua transaksi ke Aave V3 Pool di Base) p
 | Rerata | 0,0152 | 0,0038 | 0,2579 |
 | Termahal (persentil ke-90) | 0,0271 | 0,0063 | 0,8261 |
 | Termahal absolut (maksimum harian) | 1,7063 | | |
-| Uji tekanan tetap | 0,30 | | |
+| Biaya tetap (skenario pesimis) | 0,30 | | |
 
 ![](figures/hasil_biaya_harian.png)
 
-Gambar 4.10: Biaya riil satu perpindahan per hari pada tiga kuantil, dibandingkan uji tekanan tetap US$0,30 (sumbu logaritmik)
+Gambar 4.10: Biaya riil satu perpindahan per hari pada tiga kuantil, dibandingkan biaya tetap US$0,30 (sumbu logaritmik)
 
 Tabel 4.10 menyajikan ROI seluruh strategi pada kelima skenario dan Tabel
 4.11 total biaya perpindahan yang dibayar strategi rotasi. Strategi yang
 tidak berpindah tidak terpengaruh skenario mana pun. Rotasi LSTM + ambang
 hampir tidak terpengaruh pula: dua perpindahannya menelan US$0,01 sampai
-US$0,03 pada biaya riil dan US$0,60 pada uji tekanan, sehingga ROI-nya tetap
+US$0,03 pada biaya riil dan US$0,60 pada biaya tetap, sehingga ROI-nya tetap
 5,32 sampai 5,34% dan selalu di atas seluruh strategi pasif. Rotasi murni
 adalah yang paling peka: 5,46% tanpa biaya, 5,45 sampai 5,42% pada tiga
 skenario biaya riil karena 34 perpindahannya hanya menelan US$0,15 sampai
-US$1,93, tetapi jatuh ke 5,25%, di bawah Hold Fluid, pada uji tekanan
+US$1,93, tetapi jatuh ke 5,25%, di bawah Hold Fluid, pada biaya tetap
 US$0,30 ketika perpindahan yang sama menelan US$10,20. Dua hal ditarik dari
 sini. Pertama, sinyal prediksi LSTM sendiri bernilai: pada biaya nyata,
 mengikutinya setiap hari mengalahkan semua strategi lain, bahkan pada
 skenario termahal. Kedua, pada biaya gas Base tahun 2026 dan modal
 US$10.000, ambang histeresis tidak menambah hasil; manfaatnya baru muncul
-ketika rasio biaya terhadap modal besar, yaitu kondisi yang diwakili uji
-tekanan dan yang dibahas lebih lanjut pada analisis sensitivitas Subbab
+ketika rasio biaya terhadap modal besar, yaitu kondisi yang diwakili skenario
+biaya tetap US$0,30 dan yang dibahas lebih lanjut pada analisis sensitivitas Subbab
 4.5.4.
 
 Tabel 4.10: ROI tahunan (%) seluruh strategi pada lima skenario biaya perpindahan; biaya utama adalah riil rerata
 
-| Strategi | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Uji tekanan US\$0,30 |
+| Strategi | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
 |---|---|---|---|---|---|
 | Rotasi LSTM murni | **5,46** | **5,45** | **5,44** | **5,42** | 5,25 |
 | Rotasi LSTM + ambang | 5,34 | 5,34 | 5,33 | 5,33 | **5,32** |
@@ -405,7 +405,7 @@ Tabel 4.10: ROI tahunan (%) seluruh strategi pada lima skenario biaya perpindaha
 
 Tabel 4.11: Total biaya perpindahan yang dibayar strategi rotasi pada periode uji (US\$); strategi *hold* dan basket tidak berpindah
 
-| Strategi | Jumlah pindah | Riil termurah | **Riil rerata** | Riil termahal | Uji tekanan US\$0,30 |
+| Strategi | Jumlah pindah | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
 |---|---|---|---|---|---|
 | Rotasi LSTM murni | 34 | 0,15 | 0,93 | 1,93 | 10,20 |
 | Rotasi LSTM + ambang | 2 | 0,01 | 0,03 | 0,03 | 0,60 |
@@ -424,7 +424,7 @@ biaya menjadi US$0,26 dan persentil ke-90 menjadi US$0,83, dan hanya pada
 hari seperti itulah asumsi tetap US$0,30 tersentuh. Dua perpindahan strategi
 berambang jatuh pada hari tenang (27 Maret dan 22 Mei) dengan biaya rerata
 US$0,013 dan US$0,020. Angka US$0,30 dengan demikian bukan perkiraan biaya,
-melainkan uji tekanan yang mewakili hari lonjakan gas atau jaringan yang
+melainkan skenario pesimis yang mewakili hari lonjakan gas atau jaringan yang
 jauh lebih mahal daripada Base.
 
 Tabel 4.12: Rincian biaya riil setiap perpindahan strategi Rotasi LSTM murni pada periode uji (US\$ per perpindahan, dua transaksi)
@@ -515,13 +515,13 @@ terlampaui sehingga ROI turun ke 5,14%, di bawah Hold Fluid; dan pada 3,0
 poin persentase strategi tidak pernah berpindah dan berakhir pada ROI
 Moonwell, 4,88%. Karena pada frekuensi 14 hari perpindahan paling banyak
 hanya enam, keempat skenario biaya riil dan tanpa biaya praktis berimpit;
-hanya uji tekanan yang terlihat memotong 0,04 poin persentase pada ambang
+hanya biaya tetap US$0,30 yang terlihat memotong 0,04 poin persentase pada ambang
 nol. Perbedaan antar skenario biaya baru menjadi besar pada rotasi harian
 tanpa ambang, seperti terlihat pada Tabel 4.10.
 
 Tabel 4.13: Eksplorasi ambang pada periode uji (k = 14 hari): ROI tahunan (%) pada lima skenario biaya
 
-| Ambang δ (pp) | Pindah | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Uji tekanan US\$0,30 |
+| Ambang δ (pp) | Pindah | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
 |---|---|---|---|---|---|---|
 | 0,00 | 6 | 5,23 | 5,23 | 5,23 | 5,23 | 5,19 |
 | 0,10 | 4 | 5,31 | 5,31 | 5,31 | 5,31 | 5,29 |
@@ -567,7 +567,7 @@ Tabel 4.14: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (R
 ### 4.5.4 Analisis Sensitivitas
 
 Ketahanan kesimpulan diuji terhadap tiga sumber ketidakpastian asumsi.
-Pertama, uji tekanan biaya tetap dari US$0,10 sampai US$5 per perpindahan,
+Pertama, skenario biaya tetap dari US$0,10 sampai US$5 per perpindahan,
 jauh di atas biaya riil Base 2026, terhadap ukuran modal. Karena gas
 *blockchain* dibayar per transaksi, dampak relatif biaya terhadap ROI
 bergantung pada ukuran modal, sebagaimana Tabel 4.15: pada
@@ -587,7 +587,7 @@ demikian bukan penyempurna universal, melainkan kendali sadar-biaya yang
 nilainya ditentukan rasio gas terhadap modal; pola ini divisualkan pada
 Gambar 4.16.
 
-Tabel 4.15: Uji tekanan ROI tahunan (%) terhadap modal dan biaya tetap per perpindahan, Rotasi LSTM + ambang / Rotasi LSTM murni
+Tabel 4.15: Sensitivitas ROI tahunan (%) terhadap modal dan biaya tetap per perpindahan, Rotasi LSTM + ambang / Rotasi LSTM murni
 
 | Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
 |---|---|---|---|---|
@@ -642,7 +642,7 @@ dan menghindari perpindahan yang salah arah. Antara dua varian LSTM, ambang
 histeresis menyaring selisih prediksi harian yang lebih kecil dari galat
 model sehingga 32 perpindahan tidak pernah dieksekusi; pada biaya riil Base
 yang hanya sekitar satu sen per perpindahan, penyaringan itu justru
-mengorbankan 0,11 poin persentase, sedangkan pada uji tekanan US$0,30 ia
+mengorbankan 0,11 poin persentase, sedangkan pada biaya tetap US$0,30 ia
 menyelamatkan 0,07 poin. Terhadap strategi pasif,
 keunggulan berasal dari kemampuan menangkap pergeseran rezim antar protokol,
 yang teramati dari perpindahan Moonwell ke Fluid pada akhir Maret dan kembali
@@ -653,7 +653,7 @@ perpindahan, bukan biaya; pada periode uji, eksplorasi Tabel 4.13
 menunjukkan pola yang sama. Lima skenario biaya pada Tabel 4.10 menegaskan
 asal usul ambang sekaligus batasnya: rotasi murni adalah strategi terbaik
 tanpa biaya dan pada ketiga skenario biaya riil, dan baru kalah dari rotasi
-berambang pada uji tekanan US$0,30. Yang membuat ambang diperlukan adalah
+berambang pada biaya tetap US$0,30. Yang membuat ambang diperlukan adalah
 biaya perpindahan, bukan kelemahan prediksi, dan pada jaringan semurah Base
 dengan modal US$10.000 biaya itu terlalu kecil untuk mengubah keputusan.
 Ambang dengan demikian adalah asuransi terhadap kondisi biaya yang lebih

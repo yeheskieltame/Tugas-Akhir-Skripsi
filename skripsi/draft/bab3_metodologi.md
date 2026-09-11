@@ -346,8 +346,8 @@ memperlihatkan nilai sinyal prediksi itu sendiri; biaya riil termurah dan
 termahal, yaitu persentil ke-10 dan ke-90 biaya transaksi hari itu, yang
 mewakili pengguna yang sabar menunggu gas murah dan pengguna yang membayar
 mahal; serta biaya tetap US$0,30 per perpindahan (dua kali asumsi US$0,15
-per transaksi menurut Base, 2026 dan Thibault et al., 2022) sebagai uji
-tekanan yang mewakili hari lonjakan gas atau jaringan yang jauh lebih mahal
+per transaksi menurut Base, 2026 dan Thibault et al., 2022) sebagai skenario
+pesimis yang mewakili hari lonjakan gas atau jaringan yang jauh lebih mahal
 daripada Base. Modal awal simulasi ditetapkan US$10.000 sesuai rancangan
 proposal.
 

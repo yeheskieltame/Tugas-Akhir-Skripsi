@@ -185,7 +185,7 @@ dijelaskan dengan alasan (praktik akademik yang benar, bukan aib):
 Semua angka hasil di Bab 4 HANYA dari output notebook ter-commit
 (`notebooks/01–03`, `models/metrics.csv`): akurasi test (100−MAPE): Aave 91,9 ·
 Fluid 90,3 · Morpho 89,4 · Compound 84,0 · Moonwell 82,5; backtest 183 hari:
-biaya utama = riil rerata harian (Dune, Aave V3 Pool Base): Rotasi murni 5,44%/thn (34 pindah, US$0,93) > LSTM+ambang 5,33 (2 pindah) > Hold Fluid 5,26 > Rotasi naif 5,05 (4 pindah) > …; skenario: tanpa biaya murni 5,46/ambang 5,34; uji tekanan tetap US$0,30 murni 5,25/ambang 5,32;
+biaya utama = riil rerata harian (Dune, Aave V3 Pool Base): Rotasi murni 5,44%/thn (34 pindah, US$0,93) > LSTM+ambang 5,33 (2 pindah) > Hold Fluid 5,26 > Rotasi naif 5,05 (4 pindah) > …; skenario: tanpa biaya murni 5,46/ambang 5,34; biaya tetap US$0,30 (skenario pesimis) murni 5,25/ambang 5,32;
 DirAcc ~54%; akurasi pemilihan protokol 50,3%; sensitivitas modal×gas &
 efisiensi reward. Dilarang menulis angka dari ingatan.
 

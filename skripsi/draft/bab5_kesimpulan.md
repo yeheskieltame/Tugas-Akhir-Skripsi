@@ -35,8 +35,8 @@ kesimpulan penelitian ini adalah sebagai berikut:
    memangkas perpindahan rotasi LSTM dari 34 menjadi 2 kali, dan nilainya
    bergantung pada biaya: pada biaya yang benar-benar dibayar pengguna Aave
    di Base sepanjang 2026 (rerata sekitar US$0,015 per perpindahan)
-   penyaringan itu mengorbankan 0,11 poin persentase, sedangkan pada uji
-   tekanan biaya tetap US$0,30 rotasi murni jatuh ke bawah *stake and hold*
+   penyaringan itu mengorbankan 0,11 poin persentase, sedangkan pada skenario
+   biaya tetap US$0,30 rotasi murni jatuh ke bawah *stake and hold*
    terbaik dan pada modal kecil bergas mahal merugi, sementara rotasi
    berambang tetap unggul. Biaya perpindahan, bukan kualitas prediksi, yang
    membuat ambang diperlukan; pada jaringan semurah Base dengan modal
