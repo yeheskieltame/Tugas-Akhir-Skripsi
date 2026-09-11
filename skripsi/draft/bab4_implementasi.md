@@ -496,8 +496,8 @@ yang menempel pada protokol terbaik di setiap fase dan berakhir tertinggi.
 Pola alokasi kedua strategi LSTM pada Gambar 4.12 kontras: rotasi murni
 berganti-ganti protokol hampir setiap pekan mengikuti fluktuasi prediksi,
 sedangkan versi berambang sederhana namun efektif: memegang Moonwell sejak
-awal Januari, berpindah ke Fluid pada akhir Maret ketika prediksi
-menunjukkan pergeseran keunggulan, lalu kembali ke Moonwell pada akhir Mei,
+awal Januari, berpindah ke Fluid pada 27 Maret ketika prediksi
+menunjukkan pergeseran keunggulan, lalu kembali ke Moonwell pada 22 Mei,
 dengan total hanya dua perpindahan. *Confusion matrix* pemilihan protokol
 pada Gambar 4.13 mencatat strategi berambang berada pada protokol ber-APY
 riil tertinggi pada 51,9% hari dan rotasi murni pada 54,6% hari, keduanya
@@ -669,8 +669,8 @@ yang hanya sekitar satu sen per perpindahan, penyaringan itu justru
 mengorbankan 0,11 poin persentase, sedangkan pada biaya tetap US$0,30 ia
 menyelamatkan 0,07 poin. Terhadap strategi pasif,
 keunggulan berasal dari kemampuan menangkap pergeseran rezim antar protokol,
-yang teramati dari perpindahan Moonwell ke Fluid pada akhir Maret dan kembali
-ke Moonwell pada akhir Mei, keduanya pada waktu yang tepat. Kendali histeresis sadar-biaya perlu dibaca dalam konteks biayanya. Pada
+yang teramati dari perpindahan Moonwell ke Fluid pada 27 Maret dan kembali
+ke Moonwell pada 22 Mei, keduanya pada waktu yang tepat. Kendali histeresis sadar-biaya perlu dibaca dalam konteks biayanya. Pada
 periode validasi dengan biaya riil, kisi Tabel 4.7 memperlihatkan seluruh
 sel berada dalam rentang sempit dan yang membedakan adalah ketepatan waktu
 perpindahan, bukan biaya; pada periode uji, eksplorasi Tabel 4.14
