@@ -282,7 +282,10 @@ Gambar 4.9: ROI tahunan periode validasi dan jumlah perpindahan terhadap ambang 
 ### 4.5.2 Kinerja Strategi pada Periode Uji
 
 Hasil simulasi 183 hari periode uji dengan modal awal US$10.000 dan biaya
-riil rerata harian pada setiap perpindahan disajikan pada Tabel 4.8. Setiap
+riil rerata harian pada setiap perpindahan disajikan pada Tabel 4.8;
+Rotasi LSTM + ambang dan Rotasi naif memakai parameter terkunci dari
+validasi, ambang 0,5 poin persentase dan pengecekan tiap 14 hari, sedangkan
+Rotasi LSTM murni memakai ambang nol dan pengecekan harian. Setiap
 kolom mempunyai arti yang berbeda dan perlu dibaca dengan tepat. ROI total
 adalah keuntungan kumulatif sepanjang 183 hari relatif terhadap modal awal,
 Persamaan (3.9); ROI tahunan adalah ROI total yang disetahunkan secara
@@ -306,7 +309,7 @@ biaya sekecil ini, kesalahan perpindahan yang cepat dikoreksi hampir tidak
 berbiaya; ambang mengorbankan sebagian imbal hasil itu demi perpindahan
 yang jauh lebih sedikit.
 
-Tabel 4.8: Kinerja seluruh strategi pada periode uji (183 hari, biaya riil rerata harian)
+Tabel 4.8: Kinerja seluruh strategi pada periode uji (183 hari; biaya riil rerata harian; Rotasi LSTM + ambang dan Rotasi naif memakai ambang 0,5 pp dan k = 14 hari, Rotasi LSTM murni ambang 0 dan k = 1 hari)
 
 | Strategi | ROI total (%) | ROI tahunan (%) | Sharpe (tahunan) | MDD (%) | Jumlah pindah |
 |---|---|---|---|---|---|
