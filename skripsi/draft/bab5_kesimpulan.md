@@ -22,9 +22,9 @@ kesimpulan penelitian ini adalah sebagai berikut:
    pada Fluid, ROI total 2,61%, 5,26% tahunan), rotasi naif (5,05%), basket rata (4,28%), serta *stake
    and hold* pada empat protokol lainnya (3,29% sampai 4,88%), dengan
    *Sharpe Ratio* 39,2 dan 38,3 yang setara strategi pasif terbaik.
-   Keunggulan tersebut sudah bersih dari biaya transaksi, bertahan pada
-   tiga skenario biaya riil harian dan pada seluruh skenario analisis
-   sensitivitas, sehingga hipotesis kedua diterima dan strategi aktif
+   Keunggulan tersebut sudah bersih dari biaya transaksi dan bertahan pada
+   tiga skenario biaya riil harian; pada analisis sensitivitas modal hanya
+   rotasi berambang yang selalu unggul, sehingga hipotesis kedua diterima dan strategi aktif
    berbasis prediksi terbukti mampu mengungguli strategi diam di satu
    protokol.
 3. Tiga temuan tambahan melengkapi jawaban utama. Pertama, keunggulan pada
@@ -38,11 +38,20 @@ kesimpulan penelitian ini adalah sebagai berikut:
    di Base sepanjang 2026 (rerata sekitar US$0,015 per perpindahan)
    penyaringan itu mengorbankan 0,11 poin persentase, sedangkan pada skenario
    biaya tetap US$0,30 rotasi murni jatuh ke bawah *stake and hold*
-   terbaik dan pada modal kecil bergas mahal merugi, sementara rotasi
-   berambang tetap unggul. Biaya perpindahan, bukan kualitas prediksi, yang
+   terbaik dan pada modal US$1.000 atau lebih kecil kalah dari versi
+   berambang (5,26% terhadap 5,33%, dan 3,53% pada modal US$100), sementara
+   rotasi berambang tetap unggul. Biaya perpindahan, bukan kualitas prediksi, yang
    membuat ambang diperlukan; pada jaringan semurah Base dengan modal
    US$10.000 ambang berperan sebagai pengaman terhadap kondisi biaya berat,
-   bukan penambah hasil. Eksplorasi ambang memperlihatkan dataran
+   dan pada frekuensi harian yang sama ambang 0,1 sampai 1,0 poin
+   persentase justru mengalahkan rotasi murni. Keputusan akhir penelitian
+   ini (Tabel 4.18) menetapkan Rotasi LSTM + ambang dengan δ = 0,5 poin
+   persentase dan k = 14 hari sebagai konfigurasi baku, karena keunggulan
+   rotasi murni hanya 0,051 poin persentase dan terbalik pada periode
+   validasi, rentang hasil rotasi berambang jauh lebih sempit, dan biaya
+   perpindahan berpotensi naik, antara lain akibat migrasi ke tanda tangan
+   pasca-kuantum yang jauh lebih besar; rotasi murni hanya dipakai bila
+   total biaya perpindahan di bawah sekitar 0,06% modal. Eksplorasi ambang memperlihatkan dataran
    kinerja pada 0,5 sampai 0,75 poin persentase; ambang yang lebih rendah
    menambah perpindahan tanpa menambah hasil, yang lebih tinggi menunda
    perpindahan sehingga tertinggal. Keunggulan atas hold terbaik tipis dan

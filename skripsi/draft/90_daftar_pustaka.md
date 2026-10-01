@@ -83,6 +83,11 @@ the maximum drawdown of a Brownian motion. *Journal of Applied Probability*,
 Nakamoto, S. (2008). *Bitcoin: A peer-to-peer electronic cash system*.
 https://bitcoin.org/bitcoin.pdf
 
+National Institute of Standards and Technology. (2024). *Module-lattice-based
+digital signature standard* (Federal Information Processing Standards
+Publication 204). U.S. Department of Commerce.
+https://doi.org/10.6028/NIST.FIPS.204
+
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel,
 O., … Duchesnay, É. (2011). Scikit-learn: Machine learning in Python.
 *Journal of Machine Learning Research*, *12*, 2825–2830.
@@ -94,6 +99,10 @@ Springer. https://doi.org/10.1007/3-540-49430-8_3
 Schär, F. (2021). Decentralized finance: On blockchain- and smart
 contract-based financial markets. *Federal Reserve Bank of St. Louis
 Review*, *103*(2), 153–174. https://doi.org/10.20955/r.103.153-74
+
+Seck, M., & Roux-Langlois, A. (2025). Towards post-quantum Bitcoin
+blockchain using Dilithium signature. *IACR Communications in Cryptology*,
+*2*(3). https://doi.org/10.62056/ak5wom2hd
 
 Sharpe, W. F. (1994). The Sharpe ratio. *The Journal of Portfolio Management*,
 *21*(1), 49–58. https://doi.org/10.3905/jpm.1994.409501

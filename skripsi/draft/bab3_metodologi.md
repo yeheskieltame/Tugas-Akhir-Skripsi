@@ -384,8 +384,9 @@ $$\text{MDD} = \min_{t}\left(\frac{S_t - \max_{\tau \le t} S_\tau}{\max_{\tau \l
 dengan $V$ nilai portofolio, $H$ panjang periode uji dalam hari, $\bar{r}_d$
 dan $\sigma_d$ rerata serta simpangan baku imbal hasil harian, dan $S_t$
 saldo pada hari ke-$t$. Ketahanan kesimpulan turut diuji melalui analisis
-sensitivitas tiga dimensi, yaitu ukuran modal (US$1.000 sampai US$1.000.000)
-terhadap harga gas (US$0,10 sampai US$5 per perpindahan), efisiensi panen
+sensitivitas tiga dimensi, yaitu ukuran modal (US$100 sampai US$1.000.000)
+pada biaya dinamis riil persentil ke-10, mean harian, dan persentil ke-90
+Persamaan (3.13), efisiensi panen
 insentif (100% sampai 90%), serta frekuensi *rebalancing* harian dan mingguan.
 
 ## 3.9 Ringkasan Metode Penelitian

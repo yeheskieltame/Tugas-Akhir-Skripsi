@@ -245,7 +245,8 @@ terbaik melainkan bentuk permukaannya. Pada biaya riil yang hanya sekitar
 satu sen per perpindahan, seluruh kisi berada dalam rentang sempit 6,89
 sampai 7,48%; biaya tidak lagi menjadi penentu, yang menentukan adalah
 ketepatan waktu perpindahan. Rotasi harian tanpa ambang berpindah 30 kali
-dalam 153 hari validasi dan menghasilkan 7,39%, sel terendah adalah ambang
+dalam 122 hari validasi yang prediksi kelima protokolnya tersedia (2 September
+sampai 31 Desember 2025) dan menghasilkan 7,39%, sel terendah adalah ambang
 0,1 dengan k 14 hari (6,89%) yang dua perpindahannya jatuh pada waktu yang
 salah, dan dataran maksimum 7,48% dicapai delapan sel sekaligus (δ 0,5
 sampai 1,5 pada k 14 hari, dan δ 1,0 sampai 1,5 pada k 7 hari). Kedelapan
@@ -260,20 +261,20 @@ persentase dan k = 14 hari**, yang kemudian dikunci. Gambar 4.9
 memvisualkan kisi tersebut beserta jumlah perpindahan di setiap selnya, dan
 konsekuensi pemecah seri diperiksa lebih lanjut pada Subbab 4.5.3.
 
-Tabel 4.7: ROI tahunan periode validasi (%) pada kisi ambang × frekuensi rebalancing, biaya riil rerata harian
+Tabel 4.7: ROI tahunan periode validasi (%) dan jumlah perpindahan (dalam kurung, 122 hari) pada kisi ambang × frekuensi rebalancing, biaya riil rerata harian
 
 | Ambang δ (pp) | k = 1 | k = 2 | k = 3 | k = 5 | k = 7 | k = 14 |
 |---|---|---|---|---|---|---|
-| 0,00 | 7,39 | 7,38 | 7,34 | 7,30 | 7,35 | 7,26 |
-| 0,10 | 7,38 | 7,37 | 7,30 | 7,30 | 7,35 | 6,89 |
-| 0,25 | 7,42 | 7,38 | 7,36 | 7,30 | 7,39 | 7,39 |
-| 0,50 | 7,38 | 7,39 | 7,39 | 7,27 | 7,45 | **7,48** |
-| 0,75 | 7,42 | 7,40 | 7,37 | 7,30 | 7,35 | 7,48 |
-| 1,00 | 7,42 | 7,42 | 7,34 | 7,36 | 7,48 | 7,48 |
-| 1,25 | 7,38 | 7,38 | 7,34 | 7,39 | 7,48 | 7,48 |
-| 1,50 | 7,39 | 7,34 | 7,34 | 7,39 | 7,48 | 7,48 |
-| 2,00 | 7,34 | 7,34 | 7,34 | 7,34 | 7,34 | 7,34 |
-| 3,00 | 7,34 | 7,34 | 7,34 | 7,34 | 7,34 | 7,34 |
+| 0,00 | 7,39 (30) | 7,38 (16) | 7,34 (16) | 7,30 (7) | 7,35 (8) | 7,26 (4) |
+| 0,10 | 7,38 (24) | 7,37 (12) | 7,30 (14) | 7,30 (7) | 7,35 (8) | 6,89 (2) |
+| 0,25 | 7,42 (15) | 7,38 (8) | 7,36 (8) | 7,30 (7) | 7,39 (4) | 7,39 (2) |
+| 0,50 | 7,38 (12) | 7,39 (6) | 7,39 (6) | 7,27 (6) | 7,45 (4) | **7,48** (1) |
+| 0,75 | 7,42 (8) | 7,40 (6) | 7,37 (4) | 7,30 (6) | 7,35 (4) | 7,48 (1) |
+| 1,00 | 7,42 (4) | 7,42 (4) | 7,34 (0) | 7,36 (4) | 7,48 (1) | 7,48 (1) |
+| 1,25 | 7,38 (4) | 7,38 (4) | 7,34 (0) | 7,39 (3) | 7,48 (1) | 7,48 (1) |
+| 1,50 | 7,39 (3) | 7,34 (3) | 7,34 (0) | 7,39 (3) | 7,48 (1) | 7,48 (1) |
+| 2,00 | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) |
+| 3,00 | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) | 7,34 (0) |
 
 ![](figures/hasil_kisi_validasi.png)
 
@@ -400,31 +401,31 @@ biaya tetap US$0,30 dan yang dibahas lebih lanjut pada analisis sensitivitas Sub
 
 Tabel 4.10: ROI total (%) seluruh strategi selama 183 hari periode uji pada lima skenario biaya perpindahan; biaya utama adalah riil rerata
 
-| Strategi | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
-|---|---|---|---|---|---|
-| Rotasi LSTM murni | **2,700** | **2,699** | **2,691** | **2,680** | 2,597 |
-| Rotasi LSTM + ambang | 2,640 | 2,640 | 2,640 | 2,640 | **2,634** |
-| Hold Fluid | 2,606 | 2,606 | 2,606 | 2,606 | 2,606 |
-| Rotasi naif | 2,501 | 2,501 | 2,500 | 2,499 | 2,489 |
-| Hold Moonwell | 2,417 | 2,417 | 2,417 | 2,417 | 2,417 |
-| Basket rata | 2,124 | 2,124 | 2,124 | 2,124 | 2,124 |
-| Hold Morpho | 2,093 | 2,093 | 2,093 | 2,093 | 2,093 |
-| Hold Compound V3 | 1,874 | 1,874 | 1,874 | 1,874 | 1,874 |
-| Hold Aave V3 | 1,634 | 1,634 | 1,634 | 1,634 | 1,634 |
+| Strategi | Jumlah pindah | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
+|---|---|---|---|---|---|---|
+| Rotasi LSTM murni | 34 | **2,700** | **2,699** | **2,691** | **2,680** | 2,597 |
+| Rotasi LSTM + ambang | 2 | 2,640 | 2,640 | 2,640 | 2,640 | **2,634** |
+| Hold Fluid | 0 | 2,606 | 2,606 | 2,606 | 2,606 | 2,606 |
+| Rotasi naif | 4 | 2,501 | 2,501 | 2,500 | 2,499 | 2,489 |
+| Hold Moonwell | 0 | 2,417 | 2,417 | 2,417 | 2,417 | 2,417 |
+| Basket rata | 0 | 2,124 | 2,124 | 2,124 | 2,124 | 2,124 |
+| Hold Morpho | 0 | 2,093 | 2,093 | 2,093 | 2,093 | 2,093 |
+| Hold Compound V3 | 0 | 1,874 | 1,874 | 1,874 | 1,874 | 1,874 |
+| Hold Aave V3 | 0 | 1,634 | 1,634 | 1,634 | 1,634 | 1,634 |
 
 Tabel 4.11: ROI tahunan (%) seluruh strategi pada lima skenario biaya perpindahan; biaya utama adalah riil rerata
 
-| Strategi | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
-|---|---|---|---|---|---|
-| Rotasi LSTM murni | **5,46** | **5,45** | **5,44** | **5,42** | 5,25 |
-| Rotasi LSTM + ambang | 5,34 | 5,34 | 5,33 | 5,33 | **5,32** |
-| Hold Fluid | 5,26 | 5,26 | 5,26 | 5,26 | 5,26 |
-| Rotasi naif | 5,05 | 5,05 | 5,05 | 5,05 | 5,03 |
-| Hold Moonwell | 4,88 | 4,88 | 4,88 | 4,88 | 4,88 |
-| Basket rata | 4,28 | 4,28 | 4,28 | 4,28 | 4,28 |
-| Hold Morpho | 4,22 | 4,22 | 4,22 | 4,22 | 4,22 |
-| Hold Compound V3 | 3,77 | 3,77 | 3,77 | 3,77 | 3,77 |
-| Hold Aave V3 | 3,29 | 3,29 | 3,29 | 3,29 | 3,29 |
+| Strategi | Jumlah pindah | Tanpa biaya | Riil termurah | **Riil rerata** | Riil termahal | Biaya tetap US\$0,30 |
+|---|---|---|---|---|---|---|
+| Rotasi LSTM murni | 34 | **5,46** | **5,45** | **5,44** | **5,42** | 5,25 |
+| Rotasi LSTM + ambang | 2 | 5,34 | 5,34 | 5,33 | 5,33 | **5,32** |
+| Hold Fluid | 0 | 5,26 | 5,26 | 5,26 | 5,26 | 5,26 |
+| Rotasi naif | 4 | 5,05 | 5,05 | 5,05 | 5,05 | 5,03 |
+| Hold Moonwell | 0 | 4,88 | 4,88 | 4,88 | 4,88 | 4,88 |
+| Basket rata | 0 | 4,28 | 4,28 | 4,28 | 4,28 | 4,28 |
+| Hold Morpho | 0 | 4,22 | 4,22 | 4,22 | 4,22 | 4,22 |
+| Hold Compound V3 | 0 | 3,77 | 3,77 | 3,77 | 3,77 | 3,77 |
+| Hold Aave V3 | 0 | 3,29 | 3,29 | 3,29 | 3,29 | 3,29 |
 
 Tabel 4.12: Total biaya perpindahan yang dibayar strategi rotasi pada periode uji (US\$); strategi *hold* dan basket tidak berpindah
 
@@ -562,6 +563,21 @@ Tabel 4.14: Eksplorasi ambang pada periode uji (k = 14 hari): ROI total dan ROI 
 
 Gambar 4.15: ROI periode uji terhadap ambang pada lima skenario biaya, dibandingkan diam di Fluid
 
+Eksplorasi yang sama pada frekuensi harian (k = 1), yaitu frekuensi rotasi
+murni, memberi gambaran yang lebih tajam tentang peran ambang. Pada biaya
+utama, setiap ambang dari 0,1 sampai 1,0 poin persentase mengalahkan rotasi
+murni: ROI tahunan 5,46%, 5,49%, 5,50%, 5,58%, dan 5,59% untuk ambang 0,1;
+0,25; 0,5; 0,75; dan 1,0, terhadap 5,44% tanpa ambang, sambil memangkas
+perpindahan dari 34 menjadi 24, 17, 11, 7, dan 6 kali. Ambang di atas itu
+kembali menurunkan hasil (5,37% pada 1,25 dan 5,18% pada 2,0). Pada
+frekuensi pengecekan yang sama, rotasi murni dengan demikian adalah varian
+terlemah dari versi-versi tersaringnya sendiri; keunggulannya atas
+konfigurasi terkunci berasal dari pengecekan harian, bukan dari mengikuti
+setiap prediksi. Konfigurasi harian berambang itu tidak dapat dipilih karena
+baris k = 1 pada kisi validasi Tabel 4.7 datar (7,38 sampai 7,42%), sehingga
+hasil ini dicatat sebagai analisis pasca-hoc dan arah penelitian lanjutan,
+bukan dasar penggantian parameter.
+
 Karena delapan sel kisi validasi seri pada nilai maksimum, aturan pemecah
 seri ikut menentukan hasil, dan hal itu harus dilaporkan apa adanya. Tabel
 4.15 mengevaluasi kedelapan sel yang seri pada periode uji dengan biaya
@@ -591,38 +607,41 @@ Tabel 4.15: Kinerja pada periode uji dari delapan sel kisi validasi yang seri (R
 ### 4.5.4 Analisis Sensitivitas
 
 Ketahanan kesimpulan diuji terhadap tiga sumber ketidakpastian asumsi.
-Pertama, skenario biaya tetap dari US$0,10 sampai US$5 per perpindahan,
-jauh di atas biaya riil Base 2026, terhadap ukuran modal. Karena gas
-*blockchain* dibayar per transaksi, dampak relatif biaya terhadap ROI
-bergantung pada ukuran modal, sebagaimana Tabel 4.16: pada
-modal US$100.000 ke atas ROI praktis tidak berubah bahkan ketika gas
-melonjak ke US$5 per perpindahan, sedangkan pada modal kecil US$1.000 gas
-mahal mulai menggerus hasil secara berarti. Temuan ini menegaskan bahwa
-strategi paling relevan bagi modal ritel menengah ke atas, dengan catatan
-pada modal sangat besar pembatas yang bekerja bergeser dari biaya ke
-kapasitas *pool* karena deposit raksasa akan menurunkan APY melalui
-mekanisme *utilization*. Perbandingan dengan rotasi murni pada tabel yang
-sama memperjelas peran ambang: pada modal US$1.000 dengan gas US$5, rotasi
-murni yang berpindah 34 kali runtuh ke ROI negatif (−26,92%) sedangkan versi
-berambang tetap positif (3,27%); sebaliknya pada modal US$100.000 ke atas
-biaya menjadi tidak berarti dan rotasi murni justru unggul (5,44% hingga
-5,46%) karena imbal hasil kotornya lebih tinggi. Ambang histeresis dengan
-demikian bukan penyempurna universal, melainkan kendali sadar-biaya yang
-nilainya ditentukan rasio gas terhadap modal; pola ini divisualkan pada
-Gambar 4.16.
+Pertama, ukuran modal dari US$100 sampai US$1.000.000 dengan biaya
+perpindahan dinamis riil, yaitu biaya hari perpindahan pada tiga kuantil:
+persentil ke-10 $Q_{0,10}$, mean harian $\bar{f}_t$ sebagai biaya utama,
+dan persentil ke-90 $Q_{0,90}$. Karena gas *blockchain* dibayar dalam
+dolar tetap per transaksi, dampak relatif biaya terhadap ROI bergantung
+pada ukuran modal, sebagaimana Tabel 4.16. Rotasi berambang yang hanya
+berpindah dua kali praktis tidak terpengaruh: ROI tahunannya 5,26% sampai
+5,34% pada seluruh kombinasi modal dan kuantil biaya. Rotasi murni yang
+berpindah 34 kali jauh lebih peka. Pada modal US$100 total biayanya
+US$0,93 pada mean harian, hampir 1% modal, sehingga ROI tahunannya turun ke
+3,53% dan bahkan 1,47% pada kuantil termahal; pada modal US$1.000 ROI-nya
+5,26%, setara Hold Fluid dan di bawah versi berambang (5,33%); baru mulai
+modal US$10.000 rotasi murni unggul (5,44%) dan pada US$100.000 ke atas
+mencapai 5,46% karena biaya menjadi tidak berarti. Titik silang kedua
+varian dengan demikian berada di antara modal US$1.000 dan US$10.000,
+konsisten dengan syarat 0,06% modal pada Subbab 4.5.5. Ambang histeresis
+bukan penyempurna universal, melainkan kendali sadar-biaya yang nilainya
+ditentukan rasio biaya terhadap modal, dengan catatan pada modal sangat
+besar pembatas yang bekerja bergeser dari biaya ke kapasitas *pool* karena
+deposit raksasa akan menurunkan APY melalui mekanisme *utilization*. Pola
+ini divisualkan pada Gambar 4.16.
 
-Tabel 4.16: Sensitivitas ROI tahunan (%) terhadap modal dan biaya tetap per perpindahan, Rotasi LSTM + ambang / Rotasi LSTM murni
+Tabel 4.16: Sensitivitas ROI tahunan (%) terhadap modal pada biaya dinamis riil, Rotasi LSTM + ambang / Rotasi LSTM murni; jumlah perpindahan tetap 2 / 34 pada seluruh sel
 
-| Modal | Gas US$0,10 | US$0,30 | US$1,00 | US$5,00 |
-|---|---|---|---|---|
-| US$1.000 | 5,29 / 4,75 | 5,21 / 3,35 | 4,92 / −1,49 | 3,27 / −26,92 |
-| US$10.000 | 5,33 / 5,39 | 5,32 / 5,25 | 5,29 / 4,75 | 5,13 / 1,95 |
-| US$100.000 | 5,33 / 5,45 | 5,33 / 5,44 | 5,33 / 5,39 | 5,31 / 5,10 |
-| US$1.000.000 | 5,34 / 5,46 | 5,34 / 5,46 | 5,33 / 5,45 | 5,33 / 5,42 |
+| Modal | $Q_{0,10}$ | $\bar{f}_t$ (mean) | $Q_{0,90}$ |
+|---|---|---|---|
+| US$100 | 5,32 / 5,15 | 5,27 / 3,53 | 5,26 / 1,47 |
+| US$1.000 | 5,33 / 5,43 | 5,33 / 5,26 | 5,33 / 5,06 |
+| US$10.000 | 5,34 / 5,45 | 5,33 / 5,44 | 5,33 / 5,42 |
+| US$100.000 | 5,34 / 5,46 | 5,34 / 5,46 | 5,34 / 5,45 |
+| US$1.000.000 | 5,34 / 5,46 | 5,34 / 5,46 | 5,34 / 5,46 |
 
 ![](figures/hasil_sens_modal.png)
 
-Gambar 4.16: Peran ambang terhadap ukuran modal, ROI rotasi LSTM murni dan berambang pada gas US$0,30 dan US$5,00
+Gambar 4.16: ROI tahunan rotasi LSTM berambang dan murni terhadap modal pada biaya mean harian; garis kecil menunjukkan rentang hasil antara biaya $Q_{0,10}$ dan $Q_{0,90}$
 
 Kedua, terhadap efisiensi panen insentif token, kedua strategi rotasi LSTM
 tetap di atas Hold Fluid pada seluruh skenario efisiensi 100% hingga 90%
@@ -636,12 +655,89 @@ dan pengaruh tingkat biaya pada lima skenario Tabel 4.10 dan 4.11.
 
 Tabel 4.17: Sensitivitas ROI tahunan (%) terhadap efisiensi panen insentif
 
-| Strategi | 100% | 99% | 95% | 90% |
-|---|---|---|---|---|
-| Rotasi LSTM murni | 5,45 | 5,44 | 5,39 | 5,34 |
-| Rotasi LSTM + ambang | 5,35 | 5,33 | 5,29 | 5,24 |
-| Hold Fluid | 5,28 | 5,26 | 5,21 | 5,14 |
-| Rotasi naif | 5,06 | 5,05 | 5,01 | 4,97 |
+| Strategi | Jumlah pindah | 100% | 99% | 95% | 90% |
+|---|---|---|---|---|---|
+| Rotasi LSTM murni | 34 | 5,45 | 5,44 | 5,39 | 5,34 |
+| Rotasi LSTM + ambang | 2 | 5,35 | 5,33 | 5,29 | 5,24 |
+| Hold Fluid | 0 | 5,28 | 5,26 | 5,21 | 5,14 |
+| Rotasi naif | 4 | 5,06 | 5,05 | 5,01 | 4,97 |
+
+### 4.5.5 Keputusan Akhir Strategi dan Parameter Ambang
+
+Seluruh hasil Subbab 4.5.1 sampai 4.5.4 dirangkum menjadi satu keputusan
+yang dapat dipakai sebagai konfigurasi baku strategi, disajikan pada Tabel
+4.18. Konfigurasi baku yang ditetapkan adalah Rotasi LSTM + ambang dengan
+δ = 0,5 poin persentase dan k = 14 hari pada biaya perpindahan riil rerata
+harian, dengan tiga alasan. Pertama, parameter itu dipilih *ex ante* dari
+kisi validasi Tabel 4.7 tanpa menyentuh periode uji, sehingga hasil ujinya,
+ROI total 2,640% (5,33% tahunan) dengan dua perpindahan seharga US$0,03,
+adalah hasil yang tidak dipoles. Kedua, konfigurasi ini tetap di atas
+strategi pasif terbaik pada kelima skenario biaya Tabel 4.11 (5,32 sampai
+5,34%) dan tetap 5,26% sampai 5,34% pada seluruh kombinasi modal dan
+biaya dinamis Tabel 4.16, sedangkan rotasi murni jatuh ke bawah Hold Fluid
+pada biaya tetap US$0,30 dan pada modal US$1.000 atau lebih kecil. Ketiga, dua perpindahan dalam
+183 hari berarti beban operasional dan risiko eksekusi yang jauh lebih
+kecil daripada 34 perpindahan.
+
+Rotasi LSTM murni dipertahankan sebagai varian alternatif, bukan
+konfigurasi baku, dengan syarat yang terukur. Selisih ROI total keduanya
+tanpa biaya hanya 0,060 poin persentase dalam 183 hari (2,700% terhadap
+2,640%, Tabel 4.10), sehingga rotasi murni baru unggul bila total biaya 34
+perpindahannya lebih kecil dari sekitar 0,06% modal. Pada modal US$10.000
+syarat itu setara dengan biaya di bawah kira-kira US$0,18 per perpindahan,
+yang terpenuhi oleh biaya riil Base 2026 (total US$0,93 untuk 34
+perpindahan) tetapi tidak oleh biaya tetap US$0,30. Pada biaya riil mean
+harian, syarat itu berarti modal minimal sekitar US$1.550, sesuai Tabel
+4.16: rotasi berambang unggul pada modal US$1.000 dan rotasi murni unggul
+mulai modal US$10.000. Di luar
+kondisi tersebut, atau ketika biaya masa depan tidak dapat dipastikan,
+konfigurasi baku berambanglah yang dipakai.
+
+Keputusan ini diperkuat oleh empat hasil lain yang semuanya menunjuk ke arah
+yang sama. Pertama, keunggulan rotasi murni tipis dan tidak stabil: hanya
+0,051 poin persentase ROI total, sekitar US$5 pada modal US$10.000 selama
+enam bulan, dan pada periode validasi urutannya justru terbalik (7,39%
+untuk rotasi murni terhadap 7,48% untuk konfigurasi terpilih, Tabel 4.7).
+Kedua, pada frekuensi harian yang sama setiap ambang 0,1 sampai 1,0 poin
+persentase mengalahkan rotasi murni di periode uji (Subbab 4.5.3). Ketiga,
+risiko penurunannya tidak simetris: pada lima skenario biaya dan modal
+US$100 sampai US$1.000.000 rotasi berambang selalu berada di 5,26% sampai
+5,34%, sedangkan rotasi murni berkisar 1,47% sampai 5,46%. Keempat, rotasi
+murni sering bertindak atas selisih yang tidak dapat dibedakan model: pada
+45% hari uji selisih dua prediksi tertinggi di bawah 0,5 poin persentase,
+masih di dalam *mean absolute error* 0,36 sampai 1,02 poin (Tabel 4.5),
+dan akurasi arah hanya 54,3%.
+
+Ketidakpastian biaya ke depan menjadi pertimbangan terakhir. Periode uji
+hanya mencakup 183 hari sehingga hasil setahun ke depan belum diketahui,
+dan biaya harian sendiri sudah bergejolak: mean harian satu perpindahan
+berkisar US$0,0038 sampai US$0,26, dan satu hari lonjakan pada 5 Februari
+2026 sudah melampaui batas impas US$0,18 per perpindahan, kira-kira tujuh
+kali rata-rata biaya yang dibayar rotasi murni (US$0,027). Tekanan kenaikan
+biaya juga datang dari keamanan kriptografi. *Blockchain* yang memakai
+tanda tangan kurva eliptik diperkirakan bermigrasi ke tanda tangan
+pasca-kuantum yang terstandar (Seck & Roux-Langlois, 2025); tanda tangan
+lattice terstandar terkecil, ML-DSA-44, berukuran 2.420 *byte* (National
+Institute of Standards and Technology, 2024), puluhan kali lebih besar
+daripada tanda tangan kurva eliptik saat ini, dan di Base biaya data L1
+dikenakan menurut panjang *byte* transaksi (Base, 2026). Strategi dengan 34
+perpindahan menanggung eksposur tujuh belas kali lebih besar terhadap
+kenaikan itu daripada strategi dengan 2 perpindahan, sedangkan strategi
+berambang hampir tidak kehilangan apa pun bila biaya tetap rendah.
+
+Tabel 4.18: Keputusan akhir strategi rotasi dan parameter ambang
+
+| Butir | Keputusan |
+|---|---|
+| Strategi baku | Rotasi LSTM + ambang |
+| Ambang δ | 0,5 poin persentase selisih prediksi APY kandidat terhadap protokol yang dipegang |
+| Frekuensi pengecekan k | 14 hari |
+| Dasar pemilihan | Kisi validasi 10 ambang × 6 frekuensi (Tabel 4.7), ROI validasi 7,48% dengan satu perpindahan; seri dipecah dengan ambang terendah lalu k terendah |
+| Biaya utama | Biaya riil rerata harian transaksi ke Aave V3 Pool di Base (Tabel 4.9) |
+| Hasil periode uji (183 hari) | ROI total 2,640%, ROI tahunan 5,33%, Sharpe 38,3, 2 perpindahan (27 Maret dan 22 Mei), total biaya US$0,03 (Tabel 4.8) |
+| Varian alternatif | Rotasi LSTM murni (δ = 0, k = 1 hari): ROI tahunan 5,44% dengan 34 perpindahan; dipakai hanya bila total biaya perpindahan di bawah sekitar 0,06% modal |
+| Alasan utama | Keunggulan murni hanya 0,051 pp dan terbalik di validasi; pada k = 1 setiap ambang 0,1 sampai 1,0 pp mengalahkan rotasi murni; rentang hasil berambang 5,26 sampai 5,34% terhadap 1,47 sampai 5,46% untuk murni; biaya bergejolak dan berpotensi naik (migrasi tanda tangan pasca-kuantum) |
+| Pembanding yang dikalahkan | Hold Fluid 5,26%, rotasi naif 5,05% (4 perpindahan), basket rata 4,28%, hold empat protokol lain 3,29 sampai 4,88% |
 
 ## 4.6 Pembahasan
 
@@ -682,7 +778,8 @@ biaya perpindahan, bukan kelemahan prediksi, dan pada jaringan semurah Base
 dengan modal US$10.000 biaya itu terlalu kecil untuk mengubah keputusan.
 Ambang dengan demikian adalah asuransi terhadap kondisi biaya yang lebih
 berat, seperti modal kecil, jaringan yang lebih mahal, atau lonjakan gas,
-bukan komponen yang menambah hasil pada kondisi normal Base. Namun analisis
+dan eksplorasi pada frekuensi harian menunjukkan bahwa ambang juga menyaring
+perpindahan yang dipicu selisih prediksi yang bising. Namun analisis
 sensitivitas menunjukkan batas berlakunya: manfaat ambang bergantung pada
 rasio gas terhadap modal, sehingga pada modal sangat besar rotasi tanpa
 ambang dapat lebih menguntungkan karena imbal hasil kotornya lebih tinggi

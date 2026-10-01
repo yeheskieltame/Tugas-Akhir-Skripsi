@@ -31,23 +31,27 @@ def selesai(ax, nama, xlim, ylim):
     plt.savefig(OUT / f"{nama}.png"); plt.close()
 
 # ---------- 1. alur strategi rotasi ----------
-fig, ax = plt.subplots(figsize=(8.6, 6.4))
+fig, ax = plt.subplots(figsize=(8.8, 6.6))
 W, H = 5.2, 0.9
 kotak(ax, 5, 9.0, W, H, "Prediksi APY H+1 kelima protokol\n(rata-rata ensemble LSTM)")
 kotak(ax, 5, 7.6, W, H, "Kandidat = protokol dengan\nprediksi APY tertinggi")
 kotak(ax, 5, 6.0, 6.6, 1.1, "Hari rebalancing (tiap $k$ hari) DAN\nselisih prediksi kandidat − protokol saat ini > δ ?", KUNING, fs=8.6)
-kotak(ax, 2.0, 4.1, 4.6, 1.2, "PINDAH\nwithdraw seluruh saldo →\ndeposit ke kandidat (gas 2 transaksi)", HIJAU, fs=8.5)
-kotak(ax, 8.0, 4.1, 4.6, 1.2, "BERTAHAN\nsaldo tetap di protokol saat ini\n(tanpa biaya)", BIRU, fs=8.5)
-kotak(ax, 5, 2.2, W, H, "Akrual imbal hasil harian\nsaldo × (1 + APY riil / 100)$^{1/365}$")
+kotak(ax, 2.0, 3.9, 4.6, 1.2, "PINDAH\nwithdraw seluruh saldo →\ndeposit ke kandidat (gas 2 transaksi)", HIJAU, fs=8.5)
+kotak(ax, 8.0, 3.9, 4.6, 1.2, "BERTAHAN\nsaldo tetap di protokol saat ini\n(tanpa biaya)", BIRU, fs=8.5)
+kotak(ax, 5, 1.9, W, H, "Akrual imbal hasil harian\nsaldo × (1 + APY riil / 100)$^{1/365}$")
 panah(ax, [(5, 8.55), (5, 8.05)])
-panah(ax, [(5, 7.15), (5, 6.525)])
-ax.plot([2.0, 8.0], [6.0, 6.0], color=TEPI, lw=1.0, zorder=0)   # garis horizontal di balik kotak keputusan
-panah(ax, [(2.0, 6.0), (2.0, 4.675)], "ya", (1.72, 5.3))
-panah(ax, [(8.0, 6.0), (8.0, 4.675)], "tidak", (8.4, 5.3))
-panah(ax, [(2.0, 3.525), (2.0, 3.0), (5, 3.0), (5, 2.65)])
-panah(ax, [(8.0, 3.525), (8.0, 3.0), (5, 3.0), (5, 2.65)])
-panah(ax, [(7.6, 2.2), (10.7, 2.2), (10.7, 9.0), (7.6, 9.0)], "hari berikutnya", (10.7, 5.6), ls="--")
-selesai(ax, "alur_strategi_rotasi", (-0.5, 11.5), (1.4, 9.7))
+panah(ax, [(5, 7.15), (5, 6.55)])
+# percabangan dari tepi bawah kotak keputusan
+ax.plot([5, 5], [5.45, 5.05], color=TEPI, lw=1.0)
+ax.plot([2.0, 8.0], [5.05, 5.05], color=TEPI, lw=1.0, solid_capstyle="butt")
+panah(ax, [(2.0, 5.05), (2.0, 4.5)]); ax.text(1.8, 4.78, "ya", fontsize=8.5, ha="right", va="center")
+panah(ax, [(8.0, 5.05), (8.0, 4.5)]); ax.text(8.2, 4.78, "tidak", fontsize=8.5, ha="left", va="center")
+# penggabungan ke akrual
+ax.plot([2.0, 2.0, 8.0, 8.0], [3.3, 2.75, 2.75, 3.3], color=TEPI, lw=1.0)
+panah(ax, [(5, 2.75), (5, 2.35)])
+panah(ax, [(7.6, 1.9), (10.9, 1.9), (10.9, 9.0), (7.6, 9.0)], ls="--")
+ax.text(11.05, 5.45, "hari berikutnya", fontsize=8.5, rotation=90, ha="left", va="center")
+selesai(ax, "alur_strategi_rotasi", (-0.6, 11.7), (1.3, 9.6))
 
 # ---------- 2. diagram alir penelitian ----------
 fig, ax = plt.subplots(figsize=(10, 4.9))

@@ -19,7 +19,7 @@ notebooks/
   02_lstm_model.ipynb          # feature engineering + training + simpan model
   03_backtest.ipynb            # rotasi vs stake-and-hold (ROI, Sharpe)
 models/                # model terlatih + prediksi (output notebook 02)
-skripsi/               # proposal kolokium & template
+skripsi/               # proposal kolokium, template, draf bab, LOG_PENELITIAN.md (kronologi eksperimen)
 ```
 
 ## Menjalankan
