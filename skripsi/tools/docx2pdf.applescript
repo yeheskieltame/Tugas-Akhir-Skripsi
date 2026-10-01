@@ -24,8 +24,14 @@ on run argv
           set n to n + 1
         end if
       end repeat
-      save as d file name outPath file format format PDF
-      close d saving no
+      save as document tmpName file name outPath file format format PDF
+      repeat 15 times
+        try
+          close document tmpName saving no
+          exit repeat
+        end try
+        delay 1
+      end repeat
       set display alerts to alerts all
     end tell
   end timeout

@@ -10,7 +10,7 @@ import re, zipfile, shutil, os
 src, dst = 'build/_raw.docx', f"build/sinkron_draft_{os.environ['L']}.docx"
 zin = zipfile.ZipFile(src); zout = zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED)
 TW = 9070          # lebar teks A4 - margin template Sinkron (twips)
-HMAX = 3_240_000  # 9 cm dalam EMU
+HMAX = 2_520_000  # 7 cm dalam EMU
 EMU = int(TW * 635 * 0.85)   # 1 twip = 635 EMU; gambar maks 85% lebar teks
 for item in zin.infolist():
     data = zin.read(item.filename)
@@ -21,17 +21,19 @@ for item in zin.infolist():
         def shrink(m):   # gambar lebih lebar dari teks -> skala ke lebar teks
             cx, cy = int(m.group(1)), int(m.group(2))
             if cx > EMU: cy = int(cy * EMU / cx); cx = EMU
-            if cy > HMAX: cx = int(cx * HMAX / cy); cy = HMAX   # ponytail: tinggi maks 9 cm agar muat 12 halaman
+            if cy > HMAX: cx = int(cx * HMAX / cy); cy = HMAX   # ponytail: tinggi maks 7 cm agar muat 12 halaman
             return f'cx="{cx}" cy="{cy}"'
         x = re.sub(r'cx="(\d+)" cy="(\d+)"', shrink, x)
         # judul tabel (paragraf yang diawali 'Table N.'/'Tabel N.') selalu satu halaman dengan tabelnya
         def keep(m):
             p = m.group(0)
             t = ''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', p))
-            if re.match(r'(Table|Tabel) \d+\.', t) and '<w:keepNext' not in p:
+            subjudul = len(t) < 80 and re.search(r'<w:b ?/>', p) and t.strip() and not re.search(r'[.:]$', t.strip())
+            if (re.match(r'(Table|Tabel) \d+\.', t) or subjudul) and '<w:keepNext' not in p:
                 p = p.replace('<w:pPr>', '<w:pPr><w:keepNext/>', 1) if '<w:pPr>' in p else p.replace('<w:p>', '<w:p><w:pPr><w:keepNext/></w:pPr>', 1)
             return p
-        x = re.sub(r'<w:p[ >].*?</w:p>', keep, x, flags=re.S)
+        x = ''.join(seg if seg.startswith('<w:tbl>') else re.sub(r'<w:p[ >].*?</w:p>', keep, seg, flags=re.S)
+                    for seg in re.split(r'(<w:tbl>.*?</w:tbl>)', x, flags=re.S))   # sel tabel tidak dikunci
         data = x.encode()
     elif item.filename == 'word/styles.xml':
         x = data.decode()

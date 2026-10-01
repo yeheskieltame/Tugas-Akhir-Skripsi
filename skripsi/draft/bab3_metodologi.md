@@ -221,7 +221,8 @@ ukuran *batch* 32.
 Pemilihan *hyperparameter* per protokol dilakukan melalui pencarian kisi
 (*grid search*) atas delapan konfigurasi yang memvariasikan jumlah unit,
 tingkat regularisasi, dan panjang jendela, sebagaimana dirangkum pada
-Tabel 3.3. Kriteria pemilihan adalah *Mean Absolute Percentage Error* (MAPE)
+Tabel 3.3. Setiap konfigurasi dilatih sebagai satu model (benih acak 42), dan
+kriteria pemilihannya adalah *Mean Absolute Percentage Error* (MAPE)
 terendah pada periode validasi; data uji sama sekali tidak dilibatkan dalam
 pemilihan ini. Konfigurasi terpilih setiap protokol dilaporkan pada Bab IV
 sebagai bagian dari hasil implementasi.

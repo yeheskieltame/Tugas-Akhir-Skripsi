@@ -113,3 +113,10 @@ Modal US$10.000, periode uji 2 Januari sampai 3 Juli 2026 (183 hari). "Ambang" =
 - Koreksi: kisi strategi validasi memakai 122 hari (2 September sampai 31 Desember 2025, hari dengan prediksi kelima pool), bukan 153 hari.
 - Alasan keputusan final Rotasi LSTM + ambang diperkuat: keunggulan murni 0,051 pp dan terbalik di validasi; murni kalah dari versi berambangnya sendiri pada k = 1; rentang hasil berambang 5,26 sampai 5,34% vs murni 1,47 sampai 5,46%; 45% hari uji selisih dua prediksi tertinggi < 0,5 pp (di dalam MAE); biaya bergejolak (mean harian US$0,0038 sampai US$0,26) dan berpotensi naik karena migrasi tanda tangan pasca-kuantum (ML-DSA-44 2.420 byte, NIST FIPS 204; Seck & Roux-Langlois 2025), sedangkan biaya data L1 Base dihitung per byte.
 - Draf artikel Sinkron versi Inggris dan Indonesia (skripsi/artikel/), masing-masing 12 halaman, 6 tabel, 6 gambar, 23 rujukan terverifikasi.
+
+### 13. Catatan bimbingan artikel dan audit grid search (1 Oktober 2026)
+
+- Artikel Sinkron mengikuti pola artikel rujukan Priadinata et al. (2025): abstrak satu paragraf (konteks, tujuan, data dan metode, metrik, hasil, "however", keterbatasan, kontribusi dan saran), tinjauan pustaka digabung ke Introduction, subjudul di METHOD dan RESULT.
+- Ditambah Tabel 1 sampel dataset (pool Moonwell, tiga baris awal, "...", tiga baris akhir) dan Tabel 3 rekap MAPE validasi 8 konfigurasi × 5 protokol dengan konfigurasi terpilih tebal dan bergaris bawah. Gambar 6 dihapus karena isinya sama dengan Tabel 8.
+- Temuan audit: hasil grid search awal tidak pernah disimpan. Grid search dijalankan ulang (notebooks/grid_search_lstm.py). Dengan satu model per konfigurasi (seed 42) hasilnya mereproduksi persis kelima konfigurasi yang dipakai (models/grid_search.csv), jadi model tidak perlu dilatih ulang. Dengan ensemble 3 seed per konfigurasi pemenangnya berbeda untuk Aave V3, Morpho, dan Fluid (models/grid_search_ensemble3.csv); ini dicatat sebagai keterbatasan.
+- Dokumentasi kriteria seleksi diluruskan: seleksi memakai satu model (seed 42), ensemble 3 seed hanya untuk model final (Bab III, artikel, notebook 02).
