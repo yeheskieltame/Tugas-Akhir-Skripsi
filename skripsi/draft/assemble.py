@@ -15,7 +15,7 @@ BODY = HERE / "../build/_body.docx"
 OUT = HERE / "../build/Skripsi_71220903.docx"
 
 NAMA, NIM, TAHUN = "Yeheskiel Yunus Tame", "71220903", "2026"
-SEMESTER, TA, TANGGAL = "Gasal", "2026/2027", "September 2026"
+SEMESTER, TA, TANGGAL = "Gasal", "2026/2027", "November 2026"
 REPO = "https://github.com/yeheskieltame/Tugas-Akhir-Skripsi"
 
 # ---------- util XML string ----------
@@ -103,6 +103,7 @@ def title_after(marker):
     return ' '.join(re.search(r'\*\*(.+?)\*\*', seg, re.S).group(1).split())
 JUDUL_ID, JUDUL_EN = title_after('# INTISARI'), title_after('# ABSTRACT')
 JUDUL_TC = 'Penerapan Model LSTM untuk Optimalisasi Strategi Yield Farming pada Decentralized Finance'
+JUDUL_TC_MD = 'Penerapan Model LSTM untuk Optimalisasi Strategi *Yield Farming* pada *Decentralized Finance*'
 
 def abstract_parts(marker):
     seg = intisari.split(marker, 1)[1].split('\n# ')[0]
@@ -146,14 +147,19 @@ for e in els:
     t = ptext(e); s = t.strip()
     if s in exact:
         e = set_text(e, exact[s])
+        if s in ('JUDUL TUGAS AKHIR', 'JUDUL DALAM INGGRIS'):
+            e = re.sub(r'<w:ind [^>]*/>', '<w:ind w:left="0" w:firstLine="0"/>', e, count=1)
+            e = re.sub(r'<w:jc w:val="[^"]*"/>', '<w:jc w:val="center"/>', e, count=1) if '<w:jc ' in e else e.replace('</w:pPr>', '<w:jc w:val="center"/></w:pPr>', 1)
     elif re.match(r'^(Judul Tugas Akhir|Nama Mahasiswa|NIM|Nama)\t+: ?\t?$', t):
         lbl = re.match(r'^(\w[\w ]*)', t).group(1)
         if lbl == 'Judul Tugas Akhir':   # indent gantung agar baris lanjutan rapi di bawah judul
             e = re.sub(r'<w:ind [^>]*/>', '<w:ind w:left="2880" w:hanging="2160"/>', e)
             e = set_text(e, 'Judul Tugas Akhir').replace('</w:t></w:r></w:p>', '</w:t><w:tab/><w:t xml:space="preserve">: </w:t></w:r></w:p>')
-            e = append_text(e, JUDUL_TC)  # ': ' sudah ada
+            rp = first_rpr(e)   # ': ' sudah ada; istilah asing dimiringkan
+            ital = rp.replace('<w:rPr>', '<w:rPr><w:i/>', 1) if rp else '<w:rPr><w:i/></w:rPr>'
+            e = e[:-len('</w:p>')] + ''.join(run(x[1:-1], ital) if x.startswith('*') else run(x, rp) for x in re.split(r'(\*[^*]+\*)', JUDUL_TC_MD) if x) + '</w:p>'
         else:
-            e = append_text(e, ' ' + label_append[lbl])
+            e = append_text(e, ('' if t.endswith(' ') else ' ') + label_append[lbl])
     elif s == 'Semester: Gasal / Genap' or t.replace('\t', '') == 'Semester: Gasal / Genap':
         e = e.replace('Gasal / Genap', SEMESTER)
     elif 'Tahun Akademik' in t and '20..' in t:
@@ -162,6 +168,26 @@ for e in els:
         continue
     new.append(e)
 els = new
+# nama pembimbing (persetujuan) dan perbaikan teks template
+PEMB1, PEMB2 = 'Yuan Lukito, S.Kom., M.Cs.', 'Nugroho Agus Haryono, S.Si., M.Si.'
+for i, e in enumerate(els):
+    if not e.startswith('<w:p'): continue
+    e = e.replace('>Nama Lengkap Dosen 1 dan Gelar<', f'>{PEMB1}<').replace('>Nama Lengkap Dosen 2 dan Gelar<', f'>{PEMB2}<')
+    e = e.replace('(Restyandito,S.Kom.,MSIS.,Ph.D.)', '(Restyandito, S.Kom., MSIS., Ph.D.)').replace('MATERAI Rp.10,000', 'METERAI Rp10.000')
+    e = e.replace('dipublikasikan secara online dan', 'dipublikasikan secara </w:t></w:r><w:r><w:rPr><w:i/></w:rPr><w:t>online</w:t></w:r><w:r><w:t xml:space="preserve"> dan')
+    e = e.replace('dikemudian hari', 'di kemudian hari').replace('instansi manapun', 'instansi mana pun')
+    tt = ptext(e)
+    if (tt.startswith('Dosen Pembimbing I') and 'Dosen Pembimbing II' in tt) or (PEMB1 in tt and PEMB2 in tt):
+        # dua kolom tanda tangan: label dan nama rata tengah di bawah satu sama lain (tab tengah 1/4 dan 3/4 lebar teks)
+        a_, b_ = ('Dosen Pembimbing I', 'Dosen Pembimbing II') if PEMB1 not in tt else (PEMB1, PEMB2)
+        e = (re.match(r'<w:p(?: [^>]*)?>', e).group(0) + '<w:pPr><w:tabs><w:tab w:val="center" w:pos="1985"/><w:tab w:val="center" w:pos="5953"/></w:tabs>'
+             '<w:spacing w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/></w:pPr>'
+             f'<w:r><w:tab/><w:t xml:space="preserve">{a_}</w:t><w:tab/><w:t xml:space="preserve">{b_}</w:t></w:r></w:p>')
+    if ptext(e).strip() == 'UNIVERSITAS KRISTEN DUTA WACANA YOGYAKARTA' and '<w:pStyle w:val="Heading1"/>' in e:
+        # baris kedua judul halaman publikasi: tampil seperti judul, tapi bukan entri Daftar Isi
+        e = re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:keepNext/><w:jc w:val="center"/></w:pPr>', e, count=1, flags=re.S)
+        e = re.sub(r'<w:rPr><w:rtl w:val="0"/></w:rPr>', '<w:rPr><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>', e)
+    els[i] = e
 PBB_HEAD = {'DAFTAR ISI', 'DAFTAR TABEL', 'DAFTAR GAMBAR', 'INTISARI', 'ABSTRACT'}
 # template mengisi sisa halaman setelah tiap TOC dengan paragraf kosong -> buang, ganti page break di judul berikutnya
 i = 0
@@ -192,6 +218,7 @@ kp = md_blocks(HERE / '00_kata_pengantar.md')
 i0 = idx_text(lambda s: s.startswith('Segala puji dan syukur'))
 i1 = idx_text(lambda s: s.startswith('Laporan proposal/tugas akhir'))
 li_ppr = ppr(els[idx_text(lambda s: s == 'Tuhan yang maha kasih,')])
+li_ppr = re.sub(r'<w:jc [^>]*/>', '', li_ppr); li_ppr = re.sub(r'(<w:rPr\b|</w:pPr>)', r'<w:jc w:val="both"/>\1', li_ppr, count=1)   # butir rata kiri-kanan seperti isi
 kp_x = []
 for kind, txt in kp:
     if kind == 'h' or re.match(r'^(Yogyakarta,|Penulis$)', txt): continue
@@ -203,10 +230,14 @@ def replace_abstract(start_pred, paras, kw, kw_label):
     b = a
     while not ptext(els[b]).strip().startswith(kw_label): b += 1
     p_ppr = '<w:pPr><w:spacing w:line="240" w:lineRule="auto" w:after="120"/><w:ind w:firstLine="720"/><w:jc w:val="both"/></w:pPr>'; kwp = els[b]
-    kwp = re.sub(r'(<w:t xml:space="preserve">) ?: [^<]*(</w:t>)', rf'\1 : {escape(kw)}\2', kwp)
+    kwp = re.sub(r'(<w:t xml:space="preserve">) ?: [^<]*(</w:t>)', r'\1 : \2', kwp)
+    kwp = kwp[:-len('</w:p>')] + md_inline(kw) + '</w:p>'   # istilah asing *miring* ikut terbawa
     sect = re.search(r'<w:sectPr>.*?</w:sectPr>', kwp, re.S); sect = sect.group(0) if sect else ''   # paragraf Keywords memuat section break
     kwp = re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:spacing w:line="240" w:lineRule="auto" w:before="120"/><w:ind w:firstLine="720"/><w:jc w:val="both"/>' + sect + '</w:pPr>', kwp, flags=re.S)
     els[a:b + 1] = [para(t, p_ppr) for t in paras] + [kwp]
+    k = a + len(paras) + 1   # paragraf kosong sesudah kata kunci bisa tumpah ke halaman baru -> halaman kosong
+    while k < len(els) and els[k].startswith('<w:p') and not ptext(els[k]).strip() and 'sectPr' not in els[k] and 'graphic' not in els[k]:
+        del els[k]
     h = a - 1
     while not (els[h].startswith('<w:p') and '<w:pStyle w:val="Heading1"/>' in els[h]): h -= 1
     if not ptext(els[h + 1]).strip(): del els[h + 1]   # buang 1 paragraf kosong di bawah judul bagian
@@ -241,9 +272,9 @@ def eq_table(mathp, num):
     mathp = re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:spacing w:before="120" w:after="120"/></w:pPr>', mathp, flags=re.S)
     nb = ''.join(f'<w:{s} w:val="nil"/>' for s in ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'])
     return (f'<w:tbl><w:tblPr><w:tblW w:w="7938" w:type="dxa"/><w:tblBorders>{nb}</w:tblBorders>'
-            f'<w:tblLook w:val="0000"/></w:tblPr><w:tblGrid><w:gridCol w:w="6800"/><w:gridCol w:w="1138"/></w:tblGrid>'
-            f'<w:tr><w:tc><w:tcPr><w:tcW w:w="6800" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>{mathp}</w:tc>'
-            f'<w:tc><w:tcPr><w:tcW w:w="1138" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+            f'<w:tblLook w:val="0000"/></w:tblPr><w:tblGrid><w:gridCol w:w="7138"/><w:gridCol w:w="800"/></w:tblGrid>'
+            f'<w:tr><w:tc><w:tcPr><w:tcW w:w="7138" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>{mathp}</w:tc>'
+            f'<w:tc><w:tcPr><w:tcW w:w="800" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
             f'<w:p><w:pPr><w:jc w:val="right"/></w:pPr>{run(num)}</w:p></w:tc></w:tr></w:tbl>')
 
 def fix_table(t):
@@ -254,28 +285,119 @@ def fix_table(t):
         row = m.group(0)
         row = re.sub(r'<w:r><w:t ', '<w:r><w:rPr><w:b/></w:rPr><w:t ', row)
         return row.replace('<w:rPr><w:i /><w:iCs /></w:rPr>', '<w:rPr><w:b/><w:i/></w:rPr>')
-    return re.sub(r'<w:tr><w:trPr><w:tblHeader[^>]*/></w:trPr>.*?</w:tr>', bold_header, t, flags=re.S)
+    t = re.sub(r'<w:tr><w:trPr><w:tblHeader[^>]*/></w:trPr>.*?</w:tr>', bold_header, t, flags=re.S)
+    return widths(t)
 
-body_out, i, in_pustaka, after_tbl = [], 0, False, False
+PAD = 260   # margin sel kiri+kanan template (2 x 108) + cadangan
+TW = 7938   # lebar teks halaman template (A4, margin kiri 2268, kanan 1701)
+NUMCELL = re.compile(r'^(?:[−\-+]?(US\$)?[\d.,]+%?( pp)?( \(\d+\))?|[–—])$')
+def wlen(s, bold, mono=False):   # perkiraan lebar teks TNR 10 pt (twips); kode Courier New 10 pt = 120 per huruf
+    if mono: return 120 * len(s)
+    return int(sum(145 if ch.isupper() else 60 if ch in '.,:;()-/ \u00a0' else 103 for ch in s) * (1.12 if bold else 1.0))
+
+def widths(t):
+    """Lebar kolom dari isi (bukan dari panjang '---' markdown): selebar teks terpanjang bila muat,
+    minimal selebar kata terpanjang. Kolom angka rata kanan; tabel pendek tidak dipotong antarhalaman."""
+    hdr = re.search(r'<w:tr>.*?</w:tr>', t, re.S)   # nama protokol/strategi di isi tabel tidak dipenggal (kepala boleh terlipat)
+    body_ = t[hdr.end():]
+    for nm in ('Compound V3', 'Aave V3', 'Hold Fluid'):
+        body_ = body_.replace(nm, nm.replace(' ', '\u00a0'))
+    t = t[:hdr.end()] + body_
+    rows = re.findall(r'<w:tr>.*?</w:tr>', t, re.S)
+    cells = [re.findall(r'<w:tc>.*?</w:tc>', r, re.S) for r in rows]
+    ncol = max(len(c) for c in cells)
+    txt = lambda c: (ptext(c) + ''.join(re.findall(r'<m:t>([^<]*)</m:t>', c))).strip()
+    nat, mn, hnat, tot = [0] * ncol, [0] * ncol, [0] * ncol, [0] * ncol
+    for i, cs in enumerate(cells):
+        for j, c in enumerate(cs):
+            b = i == 0 or '<w:b/>' in c; s = txt(c); mono = 'VerbatimChar' in c
+            if i == 0: hnat[j] = wlen(s, b, mono) + PAD
+            if i > 0: nat[j] = max(nat[j], wlen(s, b, mono) + PAD); tot[j] += wlen(s, b, mono)
+            mn[j] = max(mn[j], max([wlen(x, b, mono) for x in s.split(' ') if x] or [0]) + PAD)
+    nat = [max(n, m) for n, m in zip(nat, mn)]
+    num = [all(NUMCELL.match(txt(cs[j])) or not txt(cs[j]) for cs in cells[1:] if j < len(cs)) for j in range(ncol)]
+    first = [nat[j] if not num[j] else mn[j] for j in range(ncol)]   # teks utuh, angka seminimal kata terpanjang
+    if sum(nat) <= TW:   # sisa lebar dipakai kolom yang kepalanya terlipat
+        w, extra = nat[:], TW - sum(nat)
+        need = [max(0, hnat[j] - nat[j]) for j in range(ncol)]
+        if sum(need): w = [w[j] + min(need[j], int(extra * need[j] / sum(need))) for j in range(ncol)]
+    elif sum(first) <= TW:
+        extra, span = TW - sum(first), sum(nat[j] - mn[j] for j in range(ncol) if num[j]) or 1
+        w = [first[j] + (int(extra * (nat[j] - mn[j]) / span) if num[j] else 0) for j in range(ncol)]
+    elif sum(mn[j] for j in range(ncol) if num[j]) + sum(mn[j] for j in range(ncol) if not num[j]) <= TW:
+        # kolom angka seminimal mungkin, sisa dibagi ke kolom teks sebanding lebar alaminya
+        room = TW - sum(mn[j] for j in range(ncol) if num[j])
+        wt = [((nat[j] * tot[j] / max(len(rows) - 1, 1)) ** 0.5) if not num[j] else 0 for j in range(ncol)]   # rerata geometris sel terpanjang dan rata-rata
+        w = [mn[j] if num[j] else max(mn[j], int(room * wt[j] / (sum(wt) or 1))) for j in range(ncol)]
+        if sum(w) > TW: w = [int(x * TW / sum(w)) for x in w]
+    else:
+        extra, span = TW - sum(mn), sum(n - m for n, m in zip(nat, mn)) or 1
+        w = [m + int(max(extra, 0) * (n - m) / span) for n, m in zip(nat, mn)]
+        if sum(w) > TW: w = [int(x * TW / sum(w)) for x in w]
+    # tidak ada kolom di bawah lebar kata terpanjangnya: kekurangan diambil dari kolom yang masih longgar
+    lack = sum(max(0, mn[j] - w[j]) for j in range(ncol))
+    if lack:
+        w = [max(w[j], mn[j]) for j in range(ncol)]; slack = [w[j] - mn[j] for j in range(ncol)]
+        if sum(slack): w = [w[j] - int(lack * slack[j] / sum(slack)) for j in range(ncol)]
+    if sum(w) > TW: w = [int(x * TW / sum(w)) for x in w]   # jaga: tabel tidak pernah melewati margin
+    # tabel kecil disatukan; tabel panjang/berteks banyak boleh terpotong, asal tidak menyisakan satu baris
+    small = len(rows) <= 8 and len(ptext(t)) < 700
+    keep = lambda k: k < len(rows) - 1 and (small or k <= 1 or k == len(rows) - 2)
+    def fixrow(k, r):
+        seg = re.split(r'(<w:tc>.*?</w:tc>)', r, flags=re.S); j = 0
+        for i, x in enumerate(seg):
+            if not x.startswith('<w:tc>'): continue
+            x = re.sub(r'<w:tcPr ?/>|<w:tcPr>.*?</w:tcPr>', f'<w:tcPr><w:tcW w:w="{w[j]}" w:type="dxa"/></w:tcPr>', x, count=1, flags=re.S)
+            ppr_add = ('<w:keepNext/>' if keep(k) else '') + ('<w:jc w:val="right"/>' if num[j] and '<w:jc' not in x else '')
+            if ppr_add: x = re.sub(r'(<w:pStyle w:val="TabelIsi" ?/>)', r'\1' + ppr_add, x)
+            if k == 0:   # rumus di kepala tabel ikut tebal
+                x = re.sub(r'<m:r>(?!<m:rPr>)', '<m:r><m:rPr><m:sty m:val="bi"/></m:rPr>', x)
+            if '<m:oMath>' in x and not ptext(x).strip():   # sel berisi rumus saja: Word menjadikannya paragraf rumus, perataannya diatur di sini
+                x = re.sub(r'<m:oMath>(.*?)</m:oMath>', lambda mm: '<m:oMathPara><m:oMathParaPr><m:jc m:val="%s"/></m:oMathParaPr><m:oMath>%s</m:oMath></m:oMathPara>' % ('right' if num[j] else 'left', mm.group(1)), x, flags=re.S)
+            seg[i] = x; j += 1
+        r = ''.join(seg)
+        return r.replace('<w:tr>', '<w:tr><w:trPr><w:cantSplit/></w:trPr>', 1) if '<w:trPr>' not in r else r.replace('<w:trPr>', '<w:trPr><w:cantSplit/>', 1)
+    it = iter(range(len(rows)))
+    t = re.sub(r'<w:tr>.*?</w:tr>', lambda m: fixrow(next(it), m.group(0)), t, flags=re.S)
+    # tanggal ISO di sel tabel tidak boleh terpotong pada tanda hubung
+    # tanda hubung di sel tabel (tanggal ISO, Bi-LSTM, on-chain) tidak boleh menjadi titik potong baris
+    t = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + re.sub(r'(?<=\w)-(?=\w)', '</w:t><w:noBreakHyphen/><w:t xml:space="preserve">', m.group(2)) + m.group(3), t)
+    t = re.sub(r'<w:tblGrid>.*?</w:tblGrid>', '<w:tblGrid>' + ''.join(f'<w:gridCol w:w="{x}"/>' for x in w) + '</w:tblGrid>', t, count=1, flags=re.S)
+    return re.sub(r'<w:tblW [^>]*/>', f'<w:tblW w:w="{sum(w)}" w:type="dxa"/>', t, count=1)
+
+body_out, i, in_pustaka, after_tbl, after_eq = [], 0, False, False, False
 while i < len(bels):
     e = bels[i]; nxt = bels[i + 1] if i + 1 < len(bels) else ''
     if e.startswith('<w:tbl'):
         body_out.append(fix_table(e)); i += 1; after_tbl = True; continue
     if after_tbl and e.startswith('<w:p'):
-        e = re.sub(r'(<w:pStyle [^>]*/>)', r'\1<w:spacing w:before="240"/>', e, count=1); after_tbl = False
+        e = re.sub(r'(<w:pStyle [^>]*/>)', r'\1<w:spacing w:before="%d"/>' % (360 if re.search(r'w:val="Heading\d"', e) else 240), e, count=1)
+        after_tbl = False
     st = re.search(r'<w:pStyle w:val="([^"]+)"', e); st = st.group(1) if st else ''
     t = ptext(e).strip()
+    if e.startswith('<w:p') and '<m:oMathPara' in nxt and not ptext(nxt).strip() and st in ('BodyText', 'FirstParagraph'):
+        e = re.sub(r'(<w:pStyle [^>]*/>)', r'\1<w:keepNext/>', e, count=1)
+    if t.endswith(':') and st in ('BodyText', 'FirstParagraph') and 'numPr' in nxt:
+        e = re.sub(r'(<w:pStyle [^>]*/>)', r'\1<w:keepNext/>', e, count=1)
+    if after_eq:   # "dengan ..." sesudah rumus melanjutkan kalimat: tanpa indentasi baris pertama
+        after_eq = False
+        if re.match(r'^[a-z]', t) and st in ('BodyText', 'FirstParagraph'):
+            e = re.sub(r'(<w:pStyle [^>]*/>)', r'\1<w:ind w:firstLine="0"/>', e, count=1)
     if st == 'Heading1':
         m = re.match(r'^(BAB [IVX]+)\s+(.+)$', t)
         if m: body_out += [heading(1, m.group(1), True), heading(1, m.group(2))]
         else: body_out.append(heading(1, t, True))
         in_pustaka = t.startswith('DAFTAR PUSTAKA')
     elif st in ('Heading2', 'Heading3'):
-        body_out.append(heading(int(st[-1]), t))
+        hx = heading(int(st[-1]), t)
+        if body_out and body_out[-1].startswith('<w:tbl'):   # judul tepat setelah tabel diberi jarak
+            hx = hx.replace('<w:keepNext/>', '<w:keepNext/><w:spacing w:before="360"/>', 1)
+        body_out.append(hx)
     elif '<m:oMathPara' in e and not t and re.match(r'^\(\d+\.\d+\)$', ptext(nxt).strip()):
-        body_out.append(eq_table(e, ptext(nxt).strip())); i += 1
+        body_out.append(eq_table(e, ptext(nxt).strip())); i += 1; after_eq = True
     elif '<w:drawing' in e:
-        body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:keepNext/><w:jc w:val="center"/></w:pPr>', e, flags=re.S))
+        gap = '<w:spacing w:before="240"/>' if body_out and body_out[-1].startswith('<w:tbl') else ''   # gambar tepat setelah tabel
+        body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', f'<w:pPr><w:keepNext/>{gap}<w:jc w:val="center"/></w:pPr>', e, flags=re.S))
     elif re.match(r'^Gambar \d+\.\d+:', t):
         body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:pStyle w:val="CaptionGambar"/></w:pPr>', e, flags=re.S))
     elif re.match(r'^Tabel \d+\.\d+:', t):
@@ -283,9 +405,15 @@ while i < len(bels):
     elif in_pustaka and st in ('BodyText', 'FirstParagraph'):
         body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:pStyle w:val="Pustaka"/></w:pPr>', e, flags=re.S))
     else:
+        if '<m:oMathPara' in e and not t: after_eq = True   # rumus tampil tanpa nomor
         body_out.append(e)
     i += 1
 body_xml = ''.join(body_out)
+# spasi tak terputus: "et al.", "Bab IV", "Tabel 4.1", "Gambar 3.2", "Subbab 4.5", "Persamaan (3.9)", "30 bps"
+NB = re.compile(r'\b\d{1,2} (?=(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\b)|\b(et) (al\.)|\b(Bab|Tabel|Gambar|Subbab|Persamaan) (?=[IVX]+\b|\d|\()|(\d) (bps|pp)\b')
+body_xml = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + NB.sub(lambda n: n.group(0).replace(' ', '\u00a0'), m.group(2)) + m.group(3), body_xml)
+# "ke-99,5" tidak boleh terpotong setelah tanda hubung
+body_xml = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + re.sub(r'\bke-(?=\d)', 'ke</w:t><w:noBreakHyphen/><w:t xml:space="preserve">', m.group(2)) + m.group(3), body_xml)
 for old, newid in relmap.items():
     body_xml = body_xml.replace(f'r:embed="{old}"', f'r:embed="{newid}"')
 n = iter(range(9000, 99999))
@@ -301,17 +429,22 @@ els[a:b - 1] = [body_xml]
 la = idx_text(lambda s: s.startswith('Masukkan kode sumber program'))
 lb = la + 1
 while '<w:br w:type="page"' not in els[lb]: lb += 1
+LI = '<w:pPr><w:ind w:left="720" w:hanging="360"/><w:jc w:val="both"/></w:pPr>'
+def berkas(nama, ket):   # butir daftar berkas: nama berkas monospace, keterangan biasa
+    return (f'<w:p>{LI}{run(chr(8226))}<w:r><w:tab/></w:r><w:r><w:rPr><w:rStyle w:val="VerbatimChar"/></w:rPr>'
+            f'<w:t xml:space="preserve">{escape(nama)}</w:t></w:r>{md_inline(": " + ket)}</w:p>')
 els[la:lb] = [
-    para(f'Kode sumber lengkap penelitian ini tersedia secara terbuka pada repositori GitHub {REPO} '
-         f'dan disusun sebagai berikut.', P_BODY),
-    para('data/fetch_defillama.py: skrip pengumpulan data historis APY dan TVL dari DefiLlama beserta data makro, '
-         'dijalankan sekali dan disimpan sebagai berkas lokal.', P_BODY),
-    para('notebooks/01_data_analysis.ipynb: audit kualitas data, pembersihan, dan analisis eksploratif.', P_BODY),
-    para('notebooks/02_lstm_model.ipynb: rekayasa fitur, pelatihan LSTM per protokol dengan pencarian kisi, '
-         'ensemble tiga seed, dan evaluasi prediksi.', P_BODY),
-    para('notebooks/03_backtest.ipynb: simulasi backtesting seluruh strategi, pemilihan parameter pada periode '
-         'validasi, metrik kinerja, dan analisis sensitivitas.', P_BODY),
-    para('models/: 15 berkas model terlatih (5 protokol × 3 seed), konfigurasi pelatihan, metrik, dan prediksi.', P_BODY),
+    para('Kode sumber lengkap penelitian ini tersedia secara terbuka pada repositori GitHub berikut.', P_BODY),
+    f'<w:p><w:pPr><w:ind w:left="720"/></w:pPr><w:r><w:rPr><w:rStyle w:val="VerbatimChar"/></w:rPr><w:t>{escape(REPO)}</w:t></w:r></w:p>',
+    para('Isi repositori disusun sebagai berikut.', P_BODY),
+    berkas('data/fetch_defillama.py', 'skrip pengumpulan data historis APY dan TVL dari DefiLlama beserta data makro, '
+           'dijalankan sekali dan disimpan sebagai berkas lokal.'),
+    berkas('notebooks/01_data_analysis.ipynb', 'audit kualitas data, pembersihan, dan analisis eksploratif.'),
+    berkas('notebooks/02_lstm_model.ipynb', '*feature engineering*, pelatihan LSTM per protokol dengan *grid search*, '
+           '*ensemble* tiga *seed*, dan evaluasi prediksi.'),
+    berkas('notebooks/03_backtest.ipynb', 'simulasi *backtesting* seluruh strategi, pemilihan parameter pada periode '
+           'validasi, metrik kinerja, dan analisis sensitivitas.'),
+    berkas('models/', '15 berkas model terlatih (5 protokol × 3 *seed*), konfigurasi pelatihan, metrik, dan prediksi.'),
 ]
 
 body_t = ''.join(els)
@@ -327,7 +460,7 @@ for k, m in reversed(list(enumerate(secs))):
     body_t = body_t[:m.start()] + fix_sect(m.group(0), k) + body_t[m.end():]
 
 sdts = list(re.finditer(r'<w:sdt>.*?</w:sdt>', body_t, re.S))
-instr = {1: r'TOC \h \z \t "Caption Tabel,1"', 2: r'TOC \h \z \t "Caption Gambar,1"'}
+instr = {1: r'TOC \h \z \t "Caption Tabel,9"', 2: r'TOC \h \z \t "Caption Gambar,9"'}   # level 9 -> gaya TOC9 khusus daftar tabel/gambar
 for k, m in reversed(list(enumerate(sdts))):
     s = m.group(0).replace('<w:fldChar w:fldCharType="begin"/>', '<w:fldChar w:fldCharType="begin" w:dirty="true"/>')
     if k in instr:
@@ -336,6 +469,12 @@ for k, m in reversed(list(enumerate(sdts))):
             if done[0]: return mm.group(1) + mm.group(3)
             done[0] = True; return mm.group(1) + escape(instr[k]) + mm.group(3)
         s = re.sub(r'(<w:instrText[^>]*>)([^<]*)(</w:instrText>)', rep, s)
+    # paragraf penutup field (kosong) dibuat setipis mungkin agar tidak tumpah menjadi halaman kosong
+    ps = list(re.finditer(r'<w:p(?: [^>]*)?>(?:(?!<w:p[ >]).)*?</w:p>', s, re.S))
+    if ps and not ptext(ps[-1].group(0)).strip() and 'fldCharType="end"' in ps[-1].group(0):
+        q = re.sub(r'<w:pPr>.*?</w:pPr>', '', ps[-1].group(0), count=1, flags=re.S)
+        q = re.sub(r'^(<w:p(?: [^>]*)?>)', r'\1<w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr>', q)
+        s = s[:ps[-1].start()] + q + s[ps[-1].end():]
     body_t = body_t[:m.start()] + s + body_t[m.end():]
 
 doc = head_t + body_t + tail_t
@@ -350,10 +489,18 @@ extra = f'''
 <w:style w:type="paragraph" w:styleId="TabelIsi"><w:name w:val="Tabel Isi"/>{BASE}<w:pPr><w:spacing w:line="240" w:lineRule="auto" w:before="20" w:after="20"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="CaptionGambar"><w:name w:val="Caption Gambar"/>{BASE}<w:pPr><w:keepLines/><w:spacing w:line="240" w:lineRule="auto" w:before="120" w:after="240"/><w:jc w:val="center"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="CaptionTabel"><w:name w:val="Caption Tabel"/>{BASE}<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:line="240" w:lineRule="auto" w:before="240" w:after="120"/></w:pPr></w:style>
-<w:style w:type="paragraph" w:styleId="Pustaka"><w:name w:val="Pustaka"/>{BASE}<w:pPr><w:spacing w:line="240" w:lineRule="auto" w:after="240"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="both"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Pustaka"><w:name w:val="Pustaka"/>{BASE}<w:pPr><w:keepLines/><w:spacing w:line="240" w:lineRule="auto" w:after="240"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="left"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="TOC9"><w:name w:val="toc 9"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="39"/><w:unhideWhenUsed/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7928"/></w:tabs><w:ind w:left="1430" w:right="567" w:hanging="1430"/></w:pPr></w:style>
 <w:style w:type="character" w:styleId="VerbatimChar"><w:name w:val="Verbatim Char"/><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="20"/></w:rPr></w:style>
 '''
 styles = styles.replace('</w:styles>', extra + '</w:styles>')
+styles = re.sub(r'(<w:style [^>]*w:styleId="TableofFigures">.*?)(</w:style>)', r'\1<w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7928"/></w:tabs>'
+                r'<w:ind w:left="1300" w:right="567" w:hanging="1300"/></w:pPr>\2', styles, count=1, flags=re.S)
+# Daftar Isi: subbab ikut bertitik penuntun ke nomor halaman; baris lanjutan menggantung di bawah judul
+for sid, left, hang in (('TOC1', 360, 360), ('TOC2', 960, 720), ('TOC3', 1380, 900)):
+    styles = re.sub(r'(<w:style [^>]*w:styleId="%s">.*?)<w:pPr>.*?</w:pPr>' % sid,
+                    lambda m: m.group(1) + f'<w:pPr><w:tabs><w:tab w:val="left" w:pos="{left}"/><w:tab w:val="right" w:leader="dot" w:pos="7928"/></w:tabs>'
+                    f'<w:spacing w:after="0"/><w:ind w:left="{left}" w:right="567" w:hanging="{hang}"/></w:pPr>', styles, count=1, flags=re.S)
 
 settings = ztpl.read('word/settings.xml').decode()
 if 'updateFields' not in settings:

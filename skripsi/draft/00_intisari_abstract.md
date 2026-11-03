@@ -6,37 +6,38 @@ DECENTRALIZED FINANCE**
 Oleh: Yeheskiel Yunus Tame (71220903)
 
 Imbal hasil (APY) protokol *lending* pada ekosistem *Decentralized Finance*
-berfluktuasi setiap hari mengikuti dinamika pemanfaatan likuiditas, sehingga
-protokol yang memberikan imbal hasil tertinggi terus berganti. Strategi
-pasif yang menempatkan dana di satu protokol (*stake and hold*) melewatkan
-imbal hasil yang lebih baik di protokol lain, sementara strategi pemindahan
-dana di industri masih reaktif tanpa komponen prediktif. Penelitian ini
-bertujuan membangun model prediksi APY harian berbasis *Long Short-Term
-Memory* (LSTM) dan menguji apakah prediksinya dapat menjadi strategi rotasi
-yang mengungguli strategi pasif setelah biaya transaksi.
+berfluktuasi harian mengikuti *utilization rate*, sehingga protokol yang
+memberikan imbal hasil tertinggi terus berganti. Strategi pasif yang
+menempatkan dana di satu protokol (*stake and hold*) melewatkan imbal hasil
+yang lebih baik di protokol lain, sementara strategi pemindahan dana di
+industri masih reaktif tanpa komponen prediktif. Penelitian ini membangun
+model prediksi APY harian berbasis *Long Short-Term Memory* (LSTM) dan
+menguji apakah rotasi berbasis prediksinya mengungguli strategi pasif
+setelah biaya transaksi.
 
 Model LSTM dilatih untuk lima *pool lending* USDC di jaringan Base (Aave V3,
 Morpho, Compound V3, Moonwell, Fluid) dengan riwayat harian APY dan TVL dari
-DefiLlama, target perubahan APY satu hari ke depan, pencarian kisi per
-protokol, dan ensemble tiga model. Prediksi menggerakkan strategi rotasi
-dengan kendali histeresis sadar-biaya yang parameternya dipilih pada periode
-validasi, lalu diuji melalui *backtesting* 183 hari dengan biaya transaksi
-riil harian terhadap rotasi LSTM murni, *stake and hold* tiap protokol,
-rotasi LSTM berambang, basket rata, dan rotasi naif.
+DefiLlama, target perubahan APY satu hari ke depan, *grid search* per
+protokol, dan *ensemble* tiga *seed*. Prediksi menggerakkan rotasi LSTM
+berambang, yang ambang histeresis *δ* dan interval *rebalancing k*-nya dipilih
+pada periode validasi, serta rotasi LSTM murni yang setiap hari berpindah ke
+protokol dengan prediksi tertinggi. Keduanya diuji melalui *backtesting* 183
+hari dengan biaya transaksi riil harian dari *smart contract* Aave V3 Pool terhadap
+*stake and hold* tiap protokol, *basket* rata, dan rotasi naif.
 
 Akurasi prediksi mencapai 82,5% sampai 91,9%, melampaui sasaran 70% pada
-seluruh protokol. Dengan biaya riil, rotasi murni menghasilkan ROI total
-2,69% dalam 183 hari (5,44% tahunan, 34 perpindahan) dan rotasi berambang
-2,64% (5,33% tahunan, dua perpindahan), keduanya mengungguli strategi pasif
-terbaik (2,61%, 5,26% tahunan), rotasi naif (5,05%), dan basket rata
-(4,28%). Rotasi berambang ditetapkan sebagai strategi final karena
-keunggulan rotasi murni tipis, terbalik pada periode validasi, dan rentan
-terhadap kenaikan biaya, sedangkan rotasi berambang tetap di atas strategi
-pasif terbaik pada setiap skenario biaya dan modal. Penelitian ini
-membuktikan bahwa strategi aktif berbasis prediksi LSTM mampu mengungguli
-strategi pasif.
+seluruh protokol. Dengan biaya riil, rotasi LSTM murni menghasilkan ROI
+total 2,69% dalam 183 hari (5,44% tahunan, 34 perpindahan) dan rotasi LSTM
+berambang 2,64% (5,33% tahunan, 2 perpindahan), keduanya mengungguli
+strategi pasif terbaik (2,61%, 5,26% tahunan), rotasi naif (5,05% tahunan), dan
+*basket* rata (4,28% tahunan). Rotasi LSTM berambang dengan *δ* = 0,5 poin persentase
+dan *k* = 14 hari ditetapkan sebagai strategi final karena keunggulan rotasi
+murni tipis, terbalik pada validasi, dan rentan terhadap kenaikan biaya,
+sedangkan rotasi berambang tidak pernah di bawah strategi pasif terbaik pada
+semua skenario biaya dan modal. Prediksi LSTM memperbaiki rotasi reaktif dan
+mengungguli strategi pasif walaupun MAPE *naive forecast* sedikit lebih rendah.
 
-Kata-kata kunci: DeFi, yield farming, LSTM, prediksi APY, strategi rotasi,
+Kata-kata kunci: DeFi, *yield farming*, LSTM, prediksi APY, strategi rotasi,
 Base
 
 # ABSTRACT
@@ -49,32 +50,32 @@ By: Yeheskiel Yunus Tame (71220903)
 Lending protocol yields (APY) in Decentralized Finance fluctuate daily with
 liquidity utilization, so the protocol offering the highest yield keeps
 changing. A passive strategy that parks funds in one protocol (stake and
-hold) misses better yields elsewhere, while fund-moving strategies in the
-industry remain reactive without a predictive component. This research
-builds a daily APY prediction model based on Long Short-Term Memory (LSTM)
-and tests whether its predictions can drive an asset rotation strategy that
-outperforms passive strategies after transaction costs.
+hold) misses better yields elsewhere, while industry fund-moving strategies
+remain reactive. This research builds a Long Short-Term Memory (LSTM) daily
+APY prediction model and tests whether it can drive a rotation strategy
+that beats passive strategies after transaction costs.
 
 LSTM models were trained for five USDC lending pools on the Base network
-(Aave V3, Morpho, Compound V3, Moonwell, Fluid) using daily APY and TVL
-history from DefiLlama, with next-day APY change as the target,
-per-protocol grid search, and a three-model ensemble. The predictions drive
-a rotation strategy with a cost-aware hysteresis control whose parameters
-were selected on the validation period, then evaluated in a 183-day
-backtest with real daily transaction costs against pure LSTM rotation,
-stake-and-hold on each protocol, threshold-gated LSTM rotation, an
-equal-weight basket, and naive rotation.
+(Aave V3, Morpho, Compound V3, Moonwell, Fluid) on daily DefiLlama APY and
+TVL history, with next-day APY change as the target, per-protocol grid
+search, and a three-seed ensemble. The predictions drive a threshold-gated
+LSTM rotation, whose hysteresis threshold *δ* and rebalancing interval *k* were
+selected on validation data, and a pure LSTM rotation that moves daily to
+the highest forecast. Both were backtested over 183 days with real daily
+fees from the Aave V3 Pool contract against stake and hold on each
+protocol, an equal-weight basket, and naive rotation.
 
 Prediction accuracy reached 82.5% to 91.9%, exceeding the 70% target on all
-protocols. Under real costs, pure rotation returned a total ROI of 2.69%
-over 183 days (5.44% annualized, 34 switches) and threshold-gated rotation
-2.64% (5.33% annualized, two switches), both outperforming the best passive
-strategy (2.61%, 5.26% annualized), naive rotation (5.05%), and the
-equal-weight basket (4.28%). Threshold-gated rotation is adopted as the
-final strategy because the edge of pure rotation is thin, reversed on the
-validation period, and exposed to rising fees, while the gated strategy
-stayed above the best passive strategy in every cost and capital scenario.
-This research demonstrates that an active strategy based on LSTM
-predictions can outperform passive strategies.
+protocols. Under real costs, pure LSTM rotation returned 2.69% total ROI
+over 183 days (5.44% annualized, 34 switches) and threshold-gated LSTM
+rotation 2.64% (5.33% annualized, 2 switches), both outperforming the
+best passive strategy (2.61%, 5.26% annualized), naive rotation (5.05% annualized),
+and the equal-weight basket (4.28% annualized). Threshold-gated LSTM rotation with
+*δ* = 0.5 percentage points and *k* = 14 days is adopted as the final strategy
+because pure rotation’s edge is thin, reversed on validation, and exposed
+to rising fees, while the gated strategy never fell below the best passive
+strategy in any cost or capital scenario. These results show that LSTM
+predictions improve on reactive rotation and beat passive strategies,
+although the naive forecaster has slightly lower MAPE.
 
 Keywords: DeFi, yield farming, LSTM, APY prediction, rotation strategy, Base

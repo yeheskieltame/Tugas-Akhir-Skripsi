@@ -2,166 +2,219 @@
 
 ## 2.1 Tinjauan Pustaka
 
-Bagian ini meninjau lima penelitian terdahulu yang paling relevan dengan
-topik penelitian, mencakup dinamika suku bunga protokol *lending*,
-pemanfaatan LSTM pada peramalan pasar keuangan, prediksi pasar kripto,
-agregator imbal hasil, serta peramalan aktivitas DeFi. Setiap tinjauan
-diakhiri dengan penegasan perbedaan terhadap penelitian ini, dan keseluruhan
-posisinya dirangkum pada Subbab 2.1.6.
+Bagian ini meninjau enam penelitian terdahulu yang paling relevan dengan
+topik penelitian, mencakup model dan efisiensi suku bunga protokol
+*lending*, perilaku suku bunga *lending* saat tekanan pasar, pemanfaatan LSTM
+pada peramalan harga mata uang kripto, prediksi pasar kripto jangka pendek,
+*yield aggregator*, serta peramalan aktivitas *on-chain* pada protokol
+DeFi. Keenam penelitian tersebut dipilih karena masing-masing menyentuh satu
+komponen penelitian ini, yaitu objek imbal hasil, model prediksi, biaya
+transaksi, atau penerapan strategi. Setiap tinjauan diakhiri dengan penegasan
+perbedaan terhadap penelitian ini, dan keseluruhan posisinya dirangkum pada
+Subbab 2.1.7.
 
-### 2.1.1 Dinamika Suku Bunga pada Protokol Lending
+### 2.1.1 Model dan Efisiensi Suku Bunga Protokol Lending
 
-Gudgeon, Werner, et al. (2020) meneliti mekanisme penetapan
-suku bunga pada protokol pasar dana pinjaman (*protocols for loanable
-funds*) yang menjadi fondasi ekosistem *lending* DeFi, dengan studi empiris
-pada Compound, Aave, dan dYdX. Penelitian tersebut menunjukkan bahwa suku
-bunga ditetapkan secara algoritmis sebagai fungsi dari tingkat pemanfaatan
-likuiditas (*utilization rate*), sehingga imbal hasil penyedia dana berubah
-dinamis mengikuti pasang surut permintaan pinjaman. Temuan penting lainnya
-adalah pasar dana pinjaman antar protokol belum sepenuhnya efisien, terlihat
-dari selisih suku bunga antar protokol yang dapat bertahan cukup lama tanpa
-segera tertutup arbitrase.
+Gudgeon et al. (2020) meneliti *protocols for loanable funds* secara empiris pada Compound, Aave, dan dYdX untuk pasar
+DAI, ETH, dan USDC. Mereka mengelompokkan model suku bunga yang dipakai
+protokol menjadi model linear, non-linear, dan *kinked*, dengan suku bunga
+pinjaman sebagai fungsi *utilization rate*, dan
+mendapati bahwa suku bunga yang terealisasi cenderung berkumpul di sekitar
+titik *kink* model *kinked*. Pada Compound, kondisi tanpa arbitrase
+*Uncovered Interest Parity* umumnya tidak terpenuhi, sehingga pasar yang
+terkait dengan protokol tersebut relatif tidak efisien dan pelaku pasar belum
+tentu bereaksi optimal terhadap insentif suku bunga. Mereka juga menemukan
+bahwa suku bunga pinjaman antarprotokol saling memengaruhi, dengan Compound
+tampak memengaruhi suku bunga pinjaman pada protokol lain yang lebih kecil.
 
-Temuan ketidakefisienan tersebut menjadi salah satu landasan kelayakan
-penelitian ini: selisih imbal hasil antar protokol yang bertahan lama berarti
-terdapat ruang keuntungan bagi strategi yang mampu berpindah ke protokol
-yang tepat. Perbedaannya, Gudgeon, Werner, et al. (2020) berhenti pada
-analisis deskriptif dan pengujian efisiensi pasar, sedangkan penelitian ini
-melangkah ke pemodelan prediktif atas imbal hasil tersebut dan mengubah
-prediksinya menjadi keputusan realokasi yang diuji secara ekonomis.
+Pasar yang relatif tidak efisien membuka kemungkinan bahwa protokol dengan
+imbal hasil tertinggi tidak selalu sama, sehingga dana yang berpindah ke
+protokol yang tepat dapat memperoleh imbal hasil lebih tinggi. Data penelitian
+ini menunjukkan hal tersebut: selama 618 hari dengan data lengkap kelima protokol,
+tidak ada protokol yang menjadi tertinggi lebih dari 41% hari (Subbab 4.2).
+Perbedaannya, Gudgeon et al. (2020) berhenti pada taksonomi model suku bunga,
+analisis likuiditas, dan pengujian efisiensi pasar, sedangkan penelitian ini
+melangkah ke pemodelan prediktif atas imbal hasil dan mengubah prediksinya
+menjadi keputusan realokasi yang diuji secara ekonomis.
 
-### 2.1.2 LSTM untuk Peramalan Pasar Keuangan
+### 2.1.2 Suku Bunga Lending saat Tekanan Pasar
 
-Fischer dan Krauss (2018) menerapkan jaringan LSTM untuk memprediksi
-pergerakan saham anggota indeks S&P 500 dan membandingkannya dengan metode
-tanpa memori seperti *random forest* dan regresi logistik. Hasilnya
-menunjukkan LSTM mengungguli seluruh pembanding pada sebagian besar periode
-karena kemampuannya menangkap ketergantungan temporal pada data keuangan
-yang berderau. Penelitian tersebut menjadi salah satu bukti empiris awal
-berskala besar bahwa arsitektur memori jangka panjang memberi nilai tambah
-nyata pada domain keuangan.
+Heimbach et al. (2023) meneliti dampak peristiwa
+Merge Ethereum beserta intervensi *governance* yang membatasi kemampuan
+pengguna untuk meminjam pada dua protokol *lending* terbesar di Ethereum, yaitu
+Aave dan Compound. Hasilnya, suku bunga pinjaman sangat bergejolak dan
+melonjak hingga dua orde besaran, dan pada waktu tertentu dana yang dipinjam
+mencapai 100% dana yang tersedia. Meskipun demikian, tidak terjadi lonjakan
+likuidasi massal ataupun pinjaman yang tidak tertagih. Mereka juga menjadi
+yang pertama mengukur *hard-fork arbitrage*, yaitu keuntungan dari memegang
+utang dalam token asli *blockchain* ketika terjadi *hard fork*.
 
-Relevansi penelitian tersebut terletak pada validasi pilihan arsitektur LSTM
-untuk deret keuangan, namun objek dan tugasnya berbeda dari penelitian ini.
-Fischer dan Krauss (2018) memprediksi arah harga saham sebagai klasifikasi
-biner pada pasar tradisional, sedangkan penelitian ini memprediksi nilai
-imbal hasil protokol DeFi sebagai regresi dan menilai manfaatnya bukan dari
-akurasi semata, melainkan dari kinerja strategi realokasi setelah biaya
-transaksi.
+Temuan tersebut memperlihatkan bahwa suku bunga *lending* dapat berubah
+sangat besar dalam waktu singkat ketika hampir seluruh dana di *pool*
+dipinjam, sehingga pola masa lalu tidak selalu berlaku pada masa depan.
+Perbedaannya, Heimbach et al. (2023) menganalisis satu peristiwa ekstrem
+secara deskriptif pada *mainnet* Ethereum, sedangkan penelitian ini
+meramalkan APY harian lima *pool* USDC di Base dan menilai keputusan alokasi
+yang dibangun di atas ramalan tersebut. Periode uji penelitian ini tidak
+memuat peristiwa sebesar itu, sehingga perilaku strategi pada tekanan ekstrem
+menjadi keterbatasan yang dibahas pada Bab IV.
 
-### 2.1.3 Prediksi Pasar Kripto Jangka Pendek
+### 2.1.3 LSTM untuk Peramalan Harga Mata Uang Kripto
 
-Jaquart et al. (2021) menguji beragam model pembelajaran mesin,
-termasuk LSTM, untuk memprediksi pergerakan harga Bitcoin pada horizon satu
-menit hingga satu jam. Mereka menemukan bahwa pasar kripto dapat diprediksi
-sedikit di atas peluang acak, dengan model berbasis memori berkinerja
-terbaik, tetapi keuntungan strategi perdagangan yang dibangun di atasnya
-habis tergerus biaya transaksi. Temuan tersebut menegaskan bahwa
-keterprediksian statistis tidak otomatis berarti keuntungan ekonomis.
+Priadinata et al. (2025) membandingkan
+tiga arsitektur *deep learning*, yaitu LSTM, GRU, dan Bi-LSTM, untuk
+meramalkan harga Bitcoin, Ethereum, dan Binance Coin dari data historis
+univariat. Evaluasi dilakukan dengan metrik regresi RMSE dan MAPE serta
+dengan klasifikasi pergerakan harga ke dalam lima kelas, dari sangat
+*bearish* sampai sangat *bullish*, menggunakan *confusion matrix*. GRU
+berkinerja terbaik untuk Bitcoin dengan MAPE 1,18%, sedangkan Bi-LSTM
+berkinerja terbaik untuk Ethereum dan Binance Coin dengan MAPE 1,16% dan
+1,08%. Namun, akurasi terbaik klasifikasi pergerakan harga lima kelas hanya
+50% sampai 55%, dan penulisnya menilai akurasi klasifikasi secara keseluruhan
+masih rendah.
+
+Kesenjangan antara MAPE yang kecil dan akurasi pergerakan yang rendah
+menunjukkan bahwa galat prediksi yang kecil belum tentu berarti model mampu
+menangkap perubahan. Perbedaannya, objek Priadinata et al. (2025) adalah harga
+token dan evaluasinya berhenti pada metrik galat dan klasifikasi, sedangkan
+penelitian ini meramalkan APY protokol *lending* sebagai regresi. Manfaat
+model pada penelitian ini juga dinilai dari kinerja strategi realokasi
+setelah biaya transaksi, bukan dari akurasi semata.
+
+### 2.1.4 Prediksi Pasar Kripto Jangka Pendek
+
+Jaquart et al. (2021) menguji enam model *machine learning*, termasuk LSTM
+dan GRU, untuk memprediksi pergerakan pasar Bitcoin pada horizon satu sampai
+enam puluh menit dengan fitur teknikal, berbasis *blockchain*, sentimen, dan
+aset. Semua model melampaui *random classifier*, dengan *recurrent neural network* dan *gradient boosting classifier* paling sesuai untuk tugas
+tersebut, dan keterprediksian meningkat pada horizon yang lebih panjang.
+Namun, strategi perdagangan *long-short* berbasis kuantil yang menghasilkan
+hingga 39% per bulan sebelum biaya transaksi justru merugi setelah biaya
+transaksi diperhitungkan karena periode kepemilikannya sangat pendek. Temuan
+tersebut menegaskan bahwa keterprediksian statistis tidak otomatis berarti
+keuntungan ekonomis.
 
 Penelitian ini mengambil pelajaran langsung dari temuan tersebut dengan
 menjadikan biaya transaksi sebagai komponen inti perancangan strategi, bukan
 sekadar catatan kaki evaluasi. Terdapat dua perbedaan mendasar: objek
 prediksi penelitian ini adalah imbal hasil *lending* yang jauh lebih
 persisten daripada harga aset, dan lingkungan eksekusinya adalah jaringan
-*Layer-2* berbiaya sangat rendah yang justru dipilih agar kesimpulan Jaquart
-et al. (2021) mengenai biaya tidak berulang.
+*Layer-2* Base. Jaquart et al. (2021) mengasumsikan biaya bolak-balik 30
+basis poin per transaksi, sedangkan di Base satu perpindahan dana pada hari
+biasa berbiaya sekitar satu sen dolar AS (Subbab 4.5.2).
 
-### 2.1.4 Agregator Imbal Hasil di DeFi
+### 2.1.5 Yield Aggregator di DeFi
 
-Cousaert et al. (2022) menyusun sistematisasi pengetahuan atas
-agregator imbal hasil (*yield aggregator*) seperti Yearn, Harvest, Idle, dan
-Pickle, yang secara otomatis memindahkan dana pengguna antar protokol untuk
-memaksimalkan imbal hasil. Studi tersebut memformalkan kerangka kerja umum
-strategi *yield farming* dan menunjukkan bahwa strategi para agregator
-bersifat reaktif berbasis aturan: dana dipindahkan berdasarkan imbal hasil
-yang sedang teramati, bukan berdasarkan perkiraan imbal hasil yang akan
-datang. Tidak ada komponen prediktif berbasis pembelajaran mesin dalam
-strategi-strategi yang mereka telaah.
+Cousaert et al. (2022) menyusun *systematization of knowledge* (SoK) atas *yield aggregator* dan mempelajari
+kerangka kerja umum strategi *yield farming* beserta analisis empirisnya.
+Mereka membandingkan empat *yield aggregator* utama, yaitu Idle, Pickle, Harvest, dan
+Yearn, serta menyistematisasi strategi dan model pendapatannya. *Pool* Earn
+milik Yearn menyetorkan aset ke dYdX, Aave, atau Compound bergantung pada
+tempat suku bunga tertinggi aset tersebut ditemukan, lalu memindahkan dana
+secara otomatis ketika suku bunga antarprotokol berubah. Strategi
+*Best-Yield* milik Idle serupa: strategi ini mencari suku bunga terbaik di
+beberapa protokol *lending*, dan *rebalancing* aset dilakukan menurut
+suku bunga penyedia yang didukung.
 
-Celah itulah yang diisi penelitian ini: menggantikan logika reaktif "ikuti
-imbal hasil kemarin" dengan logika antisipatif berbasis prediksi LSTM,
-kemudian menguji apakah penggantian tersebut menghasilkan perbedaan kinerja
-yang berarti. Strategi rotasi naif yang dijadikan pembanding pada penelitian
-ini pada dasarnya adalah penyederhanaan strategi reaktif agregator, sehingga
-perbandingan LSTM terhadapnya sekaligus menguji nilai tambah komponen
-prediktif atas praktik industri yang berjalan.
+Dari deskripsi tersebut, strategi pemindahan dana para *yield aggregator* mengikuti
+aturan atas suku bunga yang sedang berlaku, bukan prakiraan suku bunga yang
+akan datang. Celah itulah yang diisi penelitian ini: menggantikan logika
+reaktif "ikuti imbal hasil kemarin" dengan logika antisipatif berbasis
+prediksi LSTM, kemudian menguji apakah penggantian tersebut menghasilkan
+perbedaan kinerja yang berarti. Strategi rotasi naif yang dijadikan
+pembanding pada penelitian ini pada dasarnya adalah penyederhanaan strategi reaktif *yield aggregator*, sehingga perbandingan LSTM terhadapnya sekaligus menguji
+nilai tambah komponen prediktif atas praktik industri yang berjalan.
 
-### 2.1.5 Peramalan Aktivitas On-Chain pada Protokol DeFi
+### 2.1.6 Peramalan Aktivitas On-Chain pada Protokol DeFi
 
-Jia, You, Luo, Liu, dan Sun (2026) membangun himpunan data 8,9 juta catatan
-peristiwa *on-chain* dari empat protokol DeFi, termasuk Aave dan Morpho,
-untuk meramalkan waktu dan jenis transaksi berikutnya menggunakan model
-sekuensial dengan fungsi kerugian berbobot ketidakpastian. Penelitian
-tersebut memperlihatkan bahwa aktivitas protokol DeFi mengandung pola
-temporal yang dapat dipelajari model sekuensial modern dengan perbaikan
-kesalahan prediksi yang substansial. Hal ini memperkuat premis bahwa data
-deret waktu DeFi bukan derau murni.
+Jia, You, Luo, Liu, dan Sun (2026) membangun *dataset* 8,9 juta catatan
+peristiwa *on-chain* dari empat protokol, yaitu Uniswap V3, Aave, Morpho, dan
+Pendle, lengkap dengan anotasi jenis transaksi, *timestamp*, dan *block height*.
+Mereka mengusulkan *loss function Uncertainty Weighted Mean Squared Error*
+(UWM) yang menambahkan suku regresi interval blok ke *objective function*
+*temporal point process* (TPP). Eksperimen pada delapan arsitektur TPP dengan
+*dataset* Pendle dan Uniswap V3 menunjukkan bahwa *loss function* tersebut
+menurunkan galat prediksi waktu peristiwa rata-rata 56,41% dengan tetap
+mempertahankan akurasi prediksi jenis peristiwa. Hal ini menunjukkan bahwa
+peristiwa *on-chain* pada protokol DeFi mengandung pola temporal yang dapat
+dipelajari model.
 
 Perbedaan dengan penelitian ini terletak pada tingkat dan tujuan
-peramalannya. Jia et al. (2026) meramal peristiwa mikro (transaksi
-individual) tanpa menghubungkannya dengan keputusan investasi, sedangkan
-penelitian ini meramal besaran agregat (APY harian) yang langsung menjadi
-dasar keputusan alokasi dana, lengkap dengan evaluasi keuntungan bersih
-setelah biaya.
+peramalannya. Jia et al. (2026) meramalkan peristiwa mikro, yaitu waktu dan
+jenis peristiwa individual, tanpa menghubungkannya dengan keputusan
+investasi, dan Aave serta Morpho hanya menjadi bagian *dataset* tanpa
+diramalkan. Penelitian ini meramalkan besaran agregat berupa APY harian yang
+langsung menjadi dasar keputusan alokasi dana, lengkap dengan evaluasi
+keuntungan bersih setelah biaya.
 
-### 2.1.6 Posisi Penelitian
+### 2.1.7 Posisi Penelitian
 
-Ringkasan kelima tinjauan beserta posisi penelitian ini disajikan pada
-Tabel 2.1. Benang merahnya, dinamika imbal hasil DeFi terbukti mengandung
-struktur yang dapat dipelajari dan pasarnya belum sepenuhnya efisien, LSTM
-terbukti efektif pada deret keuangan, namun strategi pemindahan dana yang
-berjalan di industri masih reaktif tanpa komponen prediktif, dan penelitian
-prediksi kripto sebelumnya memperingatkan bahwa biaya transaksi dapat
-menghapus keuntungan. Penelitian ini menempati irisan yang belum tergarap:
-prediksi APY lintas protokol *lending* dengan LSTM yang diterjemahkan menjadi
-strategi rotasi sadar-biaya di jaringan *Layer-2*, dievaluasi ujung-ke-ujung
-terhadap strategi pasif.
+Ringkasan keenam tinjauan beserta posisi penelitian ini disajikan pada
+Tabel 2.1. Benang merahnya, pasar *lending* DeFi relatif tidak efisien dan
+suku bunganya dapat bergejolak besar, model LSTM dan variannya menghasilkan
+galat harga yang kecil pada mata uang kripto tetapi lemah dalam menangkap
+arah pergerakan, strategi pemindahan dana di industri masih berbasis aturan
+atas suku bunga yang berlaku, dan penelitian prediksi kripto sebelumnya
+memperingatkan bahwa biaya transaksi dapat menghapus keuntungan. Penelitian
+ini menempati irisan yang belum tergarap: prediksi APY lintas protokol
+*lending* dengan LSTM yang diterjemahkan menjadi strategi rotasi sadar-biaya
+di jaringan *Layer-2*, dievaluasi *end-to-end* terhadap strategi pasif.
 
 Tabel 2.1: Perbandingan penelitian terdahulu dengan penelitian ini
 
 | Penelitian | Objek | Metode | Keluaran | Perbedaan utama |
 |---|---|---|---|---|
-| Gudgeon, Werner, et al. (2020) | suku bunga Compound, Aave, dYdX | analisis empiris | bukti ketidakefisienan pasar | tanpa prediksi & strategi |
-| Fischer & Krauss (2018) | saham S&P 500 | LSTM klasifikasi arah | LSTM ungguli metode tanpa memori | pasar tradisional, klasifikasi |
-| Jaquart et al. (2021) | harga Bitcoin | beragam ML jangka pendek | prediksi > acak, profit habis oleh biaya | harga (bukan APY), biaya CEX |
-| Cousaert et al. (2022) | agregator yield (Yearn dkk.) | sistematisasi pengetahuan | strategi industri reaktif berbasis aturan | tanpa komponen prediktif |
-| Jia et al. (2026) | peristiwa on-chain 4 protokol | model sekuensial | prediksi waktu/jenis transaksi | tingkat mikro, tanpa strategi investasi |
-| **Penelitian ini** | **APY 5 pool lending USDC di Base** | **LSTM regresi + rotasi sadar-biaya** | **akurasi prediksi + ROI/Sharpe vs pasif** | **prediksi → keputusan → laba bersih** |
+| Gudgeon et al. (2020) | suku bunga Compound, Aave, dYdX | analisis empiris | taksonomi model suku bunga; pasar relatif tidak efisien | tanpa prediksi & strategi |
+| Heimbach et al. (2023) | suku bunga Aave & Compound saat Merge | analisis empiris peristiwa | suku bunga pinjaman melonjak hingga dua orde besaran | satu peristiwa ekstrem, deskriptif |
+| Priadinata et al. (2025) | harga BTC, ETH, BNB | LSTM, GRU, Bi-LSTM | MAPE 1,08–1,18%; akurasi lima kelas 50–55% | harga (bukan APY), tanpa keputusan alokasi |
+| Jaquart et al. (2021) | pergerakan Bitcoin 1–60 menit | enam model ML | melampaui *random classifier*; laba negatif setelah biaya | harga (bukan APY), biaya 30 bps |
+| Cousaert et al. (2022) | *yield aggregator* Idle, Pickle, Harvest, Yearn | *systematization of knowledge* | strategi berbasis aturan atas suku bunga berlaku | tanpa prakiraan |
+| Jia et al. (2026) | peristiwa *on-chain* 4 protokol | TPP + *loss function* UWM | galat waktu turun 56,41% (Pendle, Uniswap V3) | tingkat mikro, tanpa strategi investasi |
+| **Penelitian ini** | **APY 5 *pool lending* USDC di Base** | **LSTM regresi + rotasi sadar-biaya** | **akurasi prediksi + ROI/*Sharpe ratio* terhadap pasif** | **prediksi → keputusan → laba bersih** |
 
 ## 2.2 Landasan Teori
 
-### 2.2.1 Blockchain dan Kontrak Pintar
+### 2.2.1 Blockchain dan Smart Contract
 
-*Blockchain* adalah buku besar digital terdistribusi yang mencatat transaksi
-dalam blok-blok terangkai kriptografis secara kronologis, sehingga catatan
-yang telah divalidasi jaringan tidak dapat diubah tanpa konsensus (Nakamoto,
-2008). Ketiadaan otoritas pusat digantikan oleh mekanisme konsensus antar
-simpul jaringan yang saling tidak percaya, dan properti inilah yang
-memungkinkan sistem keuangan berjalan tanpa perantara konvensional. Di atas
-lapisan pencatatan tersebut, *smart contract* atau kontrak pintar berperan
-sebagai program yang tersimpan dan tereksekusi otomatis di blockchain ketika
-kondisi yang diprogramkan terpenuhi (Zheng et al., 2020).
+DeFi dibangun di atas *distributed ledger technology* (DLT) sehingga tidak memerlukan bank atau perantara
+terpusat lainnya (Auer et al., 2024). Pada *settlement layer*,
+DLT menjalankan protokol konsensus untuk menyepakati status sistem terkini
+dan mereplikasi status tersebut ke seluruh *node* komputer yang tersebar
+(Auer et al., 2024). DLT seperti Ethereum juga menyediakan lingkungan
+eksekusi bagi *smart contract*, yaitu program yang menjadi
+komponen inti DeFi (Auer et al., 2024).
 
-Dalam konteks penelitian ini, kontrak pintar adalah mesin yang menjalankan
+Pada DeFi, sebuah protokol menyediakan satu atau lebih layanan keuangan, dan
+setiap layanan diimplementasikan sebagai fungsi program pada satu atau lebih
+*smart contract* (Auer et al., 2024). Pada protokol *lending*, bunga umumnya
+diakru per detik dan dibayarkan per blok (Gudgeon et al., 2020).
+
+Dalam konteks penelitian ini, *smart contract* adalah mesin yang menjalankan
 seluruh mekanisme protokol *lending*: menerima simpanan, menyalurkan
-pinjaman, menghitung bunga per detik, dan melayani penarikan tanpa campur
-tangan manusia. Sifat *permissionless* kontrak pintar juga yang memungkinkan
-strategi realokasi otomatis diimplementasikan, karena perpindahan dana antar
-protokol hanya memerlukan dua transaksi yang dapat dikirim oleh program.
+pinjaman, mengakru bunga, dan melayani penarikan tanpa campur tangan manusia.
+Sifat *permissionless smart contract* juga yang memungkinkan strategi
+realokasi otomatis diimplementasikan. Perpindahan dana antarprotokol hanya
+memerlukan dua transaksi, yaitu satu penarikan dan satu penyetoran, yang
+dapat dikirim oleh program.
 
 ### 2.2.2 Decentralized Finance dan Yield Farming
 
-*Decentralized Finance* (DeFi) adalah ekosistem layanan keuangan yang
-dibangun di atas blockchain publik dan kontrak pintar untuk mereplikasi
-fungsi pasar keuangan tradisional secara terbuka dan tanpa perantara (Schär,
-2021). Salah satu aktivitas investasi utamanya adalah *yield farming*, yaitu
-strategi menyediakan likuiditas ke protokol DeFi, melalui *lending*,
-penyediaan likuiditas, maupun *staking*, untuk memperoleh imbal hasil
-berupa bunga, biaya transaksi, atau token imbalan, dengan tujuan
-memaksimalkan imbal hasil tersesuaikan risiko (Harvey et al., 2021). Imbal hasil lazim dinyatakan sebagai *Annual Percentage
+*Decentralized Finance* (DeFi) adalah paradigma keuangan baru yang
+memanfaatkan *distributed ledger technology* untuk menawarkan layanan
+seperti *lending*, investasi, dan pertukaran aset kripto tanpa bergantung pada
+perantara terpusat tradisional (Auer et al., 2024). Alih-alih bertransaksi
+dengan pihak lawan, pengguna DeFi berinteraksi dengan program yang menghimpun
+sumber daya pengguna lain (Auer et al., 2024). *Yield aggregator* berupaya
+memaksimalkan nilai portofolio aset kripto dengan membandingkan imbal hasil
+berbagai layanan keuangan di banyak protokol DeFi, dan konsep memindahkan
+aset antarprotokol mengikuti strategi investasi yang dioptimalkan disebut
+*yield farming* (Auer et al., 2024).
+
+Imbal hasil protokol *lending* lazim dinyatakan sebagai *Annual Percentage
 Yield* (APY), yaitu tingkat pengembalian tahunan yang telah memperhitungkan
-bunga majemuk sebagaimana Persamaan (2.1).
+bunga majemuk. APY berbeda dari tingkat bunga nominal karena bunga yang telah
+diperoleh ikut berbunga pada periode berikutnya. Hubungan APY dengan tingkat bunga nominal tahunan dan
+frekuensi penggandaannya didefinisikan pada Persamaan (2.1).
 
 $$\text{APY} = \left(1 + \frac{r}{n}\right)^{n} - 1$$ (2.1)
 
@@ -170,115 +223,198 @@ tahun. Karena APY telah berbentuk tahunan majemuk, pertumbuhan saldo harian
 dapat dihitung dengan menarik akar ke-365 dari faktor tahunannya,
 sebagaimana digunakan pada Persamaan (3.8).
 
-### 2.2.3 Protokol Lending: APY, TVL, dan Utilization Rate
+### 2.2.3 Protokol Lending: TVL, Utilization Rate, dan Model Suku Bunga
 
-Protokol *lending* mempertemukan penyedia dana dan peminjam melalui satu
-kolam likuiditas bersama (*lending pool*) yang dikelola kontrak pintar,
-sebagaimana diilustrasikan pada Gambar 2.1. Penyedia dana menyetorkan aset
-dan menerima token berbunga yang mewakili klaim atas pokok beserta bunganya,
-sementara peminjam mengambil pinjaman dengan menyerahkan agunan berlebih
-(Bartoletti, Chiang, & Lluch-Lafuente, 2021). Ukuran skala protokol lazim
-dinyatakan dengan *Total Value Locked* (TVL), yaitu nilai agregat seluruh
-aset yang terkunci di dalam protokol.
+Protokol *lending* mempertemukan penyedia dana dan peminjam melalui satu *lending pool* bersama yang dikelola *smart contract*,
+sebagaimana diilustrasikan pada Gambar 2.1. Pada Compound, penyedia dana
+menyetorkan token ke *smart contract* cToken dan menerima cToken sebagai tanda terima
+simpanan; nilai tukar cToken naik mengikuti bunga simpanan yang terakru
+sehingga bunga diterima saat penarikan (Saengchote, 2023). Peminjam harus
+lebih dulu menyetorkan token sebagai agunan dan menjaga *overcollateralization* agar posisinya tidak dilikuidasi (Saengchote,
+2023). Ukuran skala protokol lazim dinyatakan dengan *Total Value Locked*
+(TVL), yang umumnya didefinisikan sebagai nilai total aset kripto yang
+dikunci pengguna di suatu protokol (Auer et al., 2024).
 
 ![](figures/skema_lending_pool.png)
 
-Gambar 2.1: Skema mekanisme lending pool
+Gambar 2.1: Skema mekanisme *lending pool*
 
-Variabel kunci penentu imbal hasil adalah *utilization rate* pada Persamaan
-(2.2), yaitu rasio dana yang sedang dipinjam terhadap total dana di dalam
-kolam. Suku bunga ditetapkan algoritmis sebagai fungsi menaik dari
-*utilization*: semakin besar porsi dana yang terpakai, semakin tinggi bunga
-yang dibebankan ke peminjam dan semakin tinggi pula APY yang diterima
-penyedia dana (Gudgeon, Werner, et al., 2020). Karena permintaan pinjaman
-berubah-ubah mengikuti dinamika pasar, APY protokol *lending* berfluktuasi
-setiap saat. Inilah sumber variasi yang dipelajari model prediksi pada
-penelitian ini.
+Variabel kunci penentu imbal hasil adalah *utilization rate*. Gudgeon et al.
+(2020) mendefinisikan *utilization rate* sebagai rasio total pinjaman
+terhadap simpanan bruto suatu pasar. Bila simpanan bruto diuraikan menjadi
+dana yang sedang dipinjam ditambah dana yang masih tersedia di *pool*, *utilization rate* dituliskan sebagaimana Persamaan (2.2).
 
 $$U_t = \frac{B_t}{C_t + B_t}$$ (2.2)
 
-dengan $B_t$ total dana yang dipinjam dan $C_t$ dana yang tersedia di kolam
-pada waktu $t$.
+dengan $B_t$ dana yang dipinjam dan $C_t$ dana tersedia pada waktu $t$.
+
+Gudgeon et al. (2020) mengelompokkan model suku bunga protokol *lending*
+menjadi model linear, non-linear, dan *kinked*, dengan suku bunga pinjaman
+sebagai fungsi *utilization rate*. Saengchote (2023) menuliskan model suku
+bunga Compound sebagai fungsi linear *kinked* pada Persamaan (2.3) dan suku
+bunga simpanannya pada Persamaan (2.4). Ketika $U$ melewati ambang $U^*$ yang
+mewakili *utilization rate* optimal atau sasaran, kemiringan suku bunga
+pinjaman berubah dari $b$ ke $c$ yang lebih tinggi, sehingga peminjam
+terdorong menahan pinjaman baru dan penyedia dana terdorong menambah modal
+(Saengchote, 2023).
+
+$$i_b = \begin{cases} a + bU, & U \le U^* \\ a + bU^* + c\,(U - U^*), & U > U^* \end{cases}$$ (2.3)
+
+$$i_s = i_b\,(1 - \lambda)\,U$$ (2.4)
+
+dengan $i_b$ suku bunga pinjaman, $i_s$ suku bunga simpanan, $U$ *utilization rate*, $a$ suku bunga dasar, $b$ dan $c$ kemiringan sebelum dan sesudah
+titik *kink*, serta $\lambda$ *reserve factor*, yaitu porsi pendapatan bunga
+yang disisihkan protokol sebagai cadangan.
+
+Persamaan (2.4) menunjukkan bahwa suku bunga simpanan, yaitu imbal hasil yang
+diterima penyedia dana, naik bersama suku bunga pinjaman dan *utilization rate*. Suku bunga disesuaikan setiap blok seiring berubahnya penawaran
+dan permintaan token di *pool* (Saengchote, 2023). Karena permintaan pinjaman
+berubah-ubah mengikuti dinamika pasar, APY protokol *lending* berfluktuasi
+setiap hari, dan inilah sumber variasi yang dipelajari model prediksi pada
+penelitian ini.
 
 ### 2.2.4 Jaringan Layer-2 Base
 
-Base adalah jaringan *Layer-2* Ethereum yang dibangun dengan teknologi
-*optimistic rollup*, yaitu pendekatan penskalaan yang mengeksekusi transaksi
-di luar rantai utama lalu mengunggah datanya secara terkompresi ke Ethereum,
-dengan asumsi transaksi valid kecuali terbukti sebaliknya melalui mekanisme
-*fraud proof* (Thibault et al., 2022). Pendekatan ini memangkas
-biaya transaksi hingga dua orde besaran dibandingkan jaringan utama
-Ethereum, dengan biaya per transaksi di Base berada pada kisaran beberapa
-sen dolar AS (Base, 2026). Waktu blok Base yang singkat, sekitar dua detik,
-juga membuat konfirmasi transaksi praktis seketika untuk keperluan
-realokasi dana.
+Protokol *Layer-2* dirancang untuk memperbaiki laju, waktu, dan biaya
+pemrosesan transaksi dengan meminimalkan pemakaian *main chain* yang
+lambat dan mahal (Gangwal et al., 2023). Salah satu
+pendekatannya adalah *rollup*, yang mengeksekusi transaksi di luar *main chain* dalam *batch* dan memakai teknik kompresi data untuk mengurangi jejak
+transaksi di *main chain* (Gangwal et al., 2023). Pada *optimistic rollup*, *aggregator* mengeksekusi transaksi *off-chain* lalu menerbitkan data
+transaksi terkompresi beserta *state root* baru ke *main chain*
+tanpa *validity proof*, sedangkan *verifier* memantau data tersebut dan dapat
+memulai fase *dispute* bila tidak sepakat (Thibault et al., 2022). Penurunan
+biaya transaksinya dibandingkan Ethereum diperkirakan sekitar sepuluh kali
+lipat pada Optimism dan Arbitrum (Thibault et al., 2022).
 
-Karakteristik biaya tersebut merupakan prasyarat ekonomis strategi yang
-diusulkan penelitian ini. Pada jaringan utama Ethereum, biaya satu kali
-perpindahan dana dapat mencapai puluhan dolar sehingga menghapus keuntungan
-rotasi antar protokol; di Base, biaya yang sama hanya sepersepuluh ribu dari
-selisih imbal hasil yang diperebutkan, sehingga kelayakan strategi
-ditentukan oleh kualitas prediksi dan bukan oleh beban biayanya.
+Base adalah jaringan *Layer-2* yang menerbitkan transaksinya ke Ethereum
+sebagai *Layer-1* (L1) (Base, 2026). Setiap transaksi di Base terdiri atas dua
+biaya, yaitu *L2 execution fee* untuk menjalankan transaksi di L2 dan *L1 security fee* sebagai estimasi biaya untuk menerbitkan transaksi di L1, dan
+biaya L1 umumnya lebih tinggi daripada biaya L2 (Base, 2026). Total biaya
+satu transaksi dirumuskan oleh Base (2026) sebagaimana Persamaan (2.5).
+
+$$\text{totalFee} = \text{gasUsed} \cdot (\text{baseFee} + \text{priorityFee}) + \text{l1Fee} + \text{operatorFee}$$ (2.5)
+
+dengan gasUsed jumlah *gas* yang terpakai, baseFee biaya dasar per unit *gas* di
+L2, priorityFee biaya prioritas per unit *gas*, l1Fee biaya untuk menerbitkan
+transaksi di L1, dan operatorFee komponen biaya operator.
+
+Kedua komponen biaya utama tersebut tidak bergantung pada jumlah dana yang
+dipindahkan, sehingga biaya yang sama lebih berat bagi modal kecil. Pada data
+penelitian ini, satu perpindahan dana (satu penarikan dan satu penyetoran)
+pada hari tipikal berbiaya sekitar US\$0,01 bila dihitung dari *mean* harian
+biaya transaksi, yang didefinisikan pada Subbab 3.8.2 (hasilnya pada Subbab
+4.5.2). Dengan biaya serendah itu, kelayakan strategi rotasi lebih
+ditentukan oleh kualitas prediksi daripada oleh beban biaya, meskipun biaya
+tetap diperhitungkan sebagai komponen inti *backtesting*.
 
 ### 2.2.5 Long Short-Term Memory
 
 *Long Short-Term Memory* (LSTM) adalah varian *Recurrent Neural Network*
-(RNN) yang dirancang untuk mempelajari ketergantungan jangka panjang pada
-data sekuensial tanpa mengalami masalah *vanishing gradient* yang menghambat
-RNN standar (Hochreiter & Schmidhuber, 1997). Kemampuan tersebut diperoleh
-dari sel memori dengan tiga gerbang pengatur aliran informasi, sebagaimana
-diilustrasikan pada Gambar 2.2: gerbang lupa (*forget gate*) menentukan
-bagian memori lama yang dibuang, gerbang masukan (*input gate*) menentukan
-informasi baru yang disimpan, dan gerbang keluaran (*output gate*)
-menentukan bagian memori yang diteruskan sebagai keluaran.
+(RNN) yang diperkenalkan Hochreiter dan Schmidhuber (1997) untuk mengatasi
+lamanya pembelajaran informasi dalam interval waktu panjang melalui
+*recurrent backpropagation*, yang terutama disebabkan oleh aliran balik galat
+yang meluruh. LSTM menjembatani *time lag* yang panjang dengan menegakkan
+*constant error flow* di dalam unit khusus, dan *multiplicative gate unit*
+belajar membuka serta menutup akses ke *constant error flow* tersebut
+(Hochreiter & Schmidhuber, 1997). LSTM dan variannya kemudian menjadi jenis
+RNN yang dominan (Chen et al., 2024) dan diterapkan,
+antara lain, pada peramalan deret waktu keuangan (Mienye et al.,
+2024).
 
-![](figures/sel_lstm.png)
+Formulasi LSTM yang lazim dipakai memiliki tiga *gate*, yaitu *input gate*, *forget gate*, dan *output gate*, yang mengatur *cell state* $c_t$ dan *hidden state* $h_t$
+(Mienye et al., 2024), sebagaimana diilustrasikan pada Gambar 2.2. *Input gate* mengatur seberapa banyak masukan baru $x_t$ yang dituliskan ke *cell state*, *forget gate* menentukan seberapa banyak *cell state* sebelumnya $c_{t-1}$
+yang dipertahankan, dan *output gate* menentukan seberapa banyak *cell state*
+yang dipakai untuk menghitung *hidden state* (Mienye et al., 2024).
+*Cell input* $g_t$ adalah nilai kandidat yang ditambahkan ke *cell state* setelah
+dimodulasi oleh *input gate*.
 
-Gambar 2.2: Struktur sel LSTM dengan tiga gerbang pengatur
+![](figures/sel_lstm.png){width=85%}
 
-Secara formal, dengan $x_t$ vektor masukan, $h_{t-1}$ keluaran langkah
-sebelumnya, $c_t$ status sel, $W$ matriks bobot, $b$ vektor bias, $\sigma$
-fungsi sigmoid, dan $\odot$ perkalian per elemen, operasi satu sel LSTM
-dirumuskan pada Persamaan (2.3) sampai (2.8) (Hochreiter & Schmidhuber,
-1997).
+Gambar 2.2: Struktur *cell* LSTM dengan tiga *gate* pengatur
 
-$$f_t = \sigma\left(W_f \cdot [h_{t-1}, x_t] + b_f\right)$$ (2.3)
+Secara formal, operasi satu *cell* LSTM dirumuskan pada Persamaan (2.6) sampai
+(2.11) (Mienye et al., 2024).
 
-$$i_t = \sigma\left(W_i \cdot [h_{t-1}, x_t] + b_i\right)$$ (2.4)
+$$i_t = \sigma(W_{xi} x_t + W_{hi} h_{t-1} + b_i)$$ (2.6)
 
-$$\tilde{c}_t = \tanh\left(W_c \cdot [h_{t-1}, x_t] + b_c\right)$$ (2.5)
+$$f_t = \sigma(W_{xf} x_t + W_{hf} h_{t-1} + b_f)$$ (2.7)
 
-$$c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t$$ (2.6)
+$$o_t = \sigma(W_{xo} x_t + W_{ho} h_{t-1} + b_o)$$ (2.8)
 
-$$o_t = \sigma\left(W_o \cdot [h_{t-1}, x_t] + b_o\right)$$ (2.7)
+$$g_t = \tanh(W_{xg} x_t + W_{hg} h_{t-1} + b_g)$$ (2.9)
 
-$$h_t = o_t \odot \tanh(c_t)$$ (2.8)
+$$c_t = f_t \odot c_{t-1} + i_t \odot g_t$$ (2.10)
+
+$$h_t = o_t \odot \tanh(c_t)$$ (2.11)
+
+dengan $x_t$ vektor masukan, $h_{t-1}$ *hidden state* langkah sebelumnya,
+$W$ matriks bobot, $b$ vektor bias, $\sigma$ fungsi sigmoid, $\tanh$ fungsi
+tangen hiperbolik, dan $\odot$ perkalian per elemen.
 
 Dua teknik pendamping digunakan agar model berkapasitas terbatas ini
-belajar dengan stabil pada data yang relatif sedikit. *Dropout* menonaktifkan
-sebagian neuron secara acak selama pelatihan untuk mencegah ko-adaptasi dan
-*overfitting* (Srivastava, Hinton, Krizhevsky, Sutskever, & Salakhutdinov,
-2014), sedangkan perataan prediksi beberapa model identik yang dilatih
-dengan inisialisasi berbeda (*ensemble averaging*) meredam keragaman hasil
-antar pelatihan.
+belajar dengan stabil pada data yang relatif sedikit. *Dropout* lazim dipakai
+untuk memperbaiki pelatihan dan generalisasi RNN; teknik ini membantu
+mencegah *overfitting* dengan menyetel sebagian unit menjadi nol secara acak
+selama pelatihan sehingga jaringan terdorong mempelajari fitur yang lebih
+kukuh (Mienye et al., 2024). Selain itu, penelitian ini merata-ratakan
+prediksi beberapa model identik yang dilatih dengan inisialisasi berbeda (*ensemble averaging*) untuk
+meredam keragaman hasil antarpelatihan.
 
-### 2.2.6 Peramalan Deret Waktu Keuangan dan Baseline Naif
+### 2.2.6 Peramalan Deret Waktu dan Naive Baseline
 
-Deret waktu keuangan umumnya sangat persisten: nilai hari ini adalah
-informasi terkuat mengenai nilai esok, sehingga deret berperilaku mendekati
-*random walk* yang perubahannya sulit diprediksi. Konsekuensi praktisnya,
-peramal naif yang sekadar mengulang nilai terakhir, $\hat{y}_{t+1} = y_t$,
-menjadi pembanding yang sangat sulit dikalahkan pada metrik galat, dan
-setiap klaim keunggulan model harus selalu diukur relatif terhadapnya
-(Hyndman & Koehler, 2006). Evaluasi yang tidak menyertakan baseline naif
-berisiko menyimpulkan kemampuan prediksi yang sebenarnya hanyalah
-persistensi data.
+Banyak deret waktu dalam aplikasi praktis, misalnya data pasar saham,
+berperilaku sangat terintegrasi sehingga mendekati *random walk* (Hewamalage,
+Ackermann, & Bergmeir, 2023). *Random walk* didefinisikan pada Persamaan
+(2.12), dengan $\epsilon_t$ *white noise*, dan *naive forecast* yang mengulang
+observasi terakhir didefinisikan pada Persamaan (2.13). Untuk *random walk*,
+*naive forecast* adalah peramalan terbaik secara teoretis, dan metode yang lebih
+kompleks tidak memiliki daya prediksi sejati melebihinya (Hewamalage et al.,
+2023).
+
+$$y_{t+1} = y_t + \epsilon_t$$ (2.12)
+
+$$\hat{y}_{t+1} = y_t$$ (2.13)
+
+Pada deret semacam itu, *naive forecast* adalah pembanding yang sederhana
+tetapi kompetitif, dan tanpa membandingkan dengan *naive forecast*, kualitas
+model yang lebih kompleks tidak dapat dinilai secara bermakna (Hewamalage et
+al., 2023). Model yang lebih kompleks pun biasanya mengikuti deret dengan cara
+yang sama seperti *naive forecast*, dan perbaikannya sering hanya beberapa
+persen (Hewamalage et al., 2023). Hewamalage et al. (2023) juga menguraikan
+dua skema evaluasi yang lazim, yaitu evaluasi dengan *fixed origin* dan *rolling origin*; pada skema *rolling origin*,
+*forecast origin* digeser sehingga terbentuk beberapa periode uji.
+Penelitian ini membagi data secara kronologis menjadi data latih, validasi,
+dan uji (Subbab 3.6), dan seluruh metrik galat model selalu dibandingkan
+dengan *naive forecast*.
 
 Pada aplikasi investasi, kualitas peramal tidak berhenti pada metrik galat.
-Sebuah model dapat kalah tipis pada rerata galat namun unggul dalam
-mengenali perubahan besar yang menggeser peringkat antar aset, dan justru
-pengenalan perubahan itulah yang menentukan kualitas keputusan alokasi
-(Fischer & Krauss, 2018; Jaquart et al., 2021). Oleh karena itu penelitian
-ini mengevaluasi model pada dua tingkat sekaligus, yaitu akurasi prediksi
-terhadap baseline naif dan kinerja ekonomis strategi yang dibangun di
-atasnya terhadap strategi pasif.
+Priadinata et al. (2025) memperoleh MAPE harga harian sekitar 1%, tetapi
+akurasi terbaik klasifikasi pergerakan harga lima kelas hanya 50% sampai
+55%. Kesenjangan tersebut menunjukkan bahwa galat yang kecil belum tentu
+berarti model mampu mengenali perubahan, padahal pengenalan perubahan yang
+menggeser peringkat antarprotokol itulah yang menentukan kualitas keputusan
+alokasi. Oleh karena itu, penelitian ini mengevaluasi model pada dua tingkat
+sekaligus, yaitu akurasi prediksi terhadap *naive forecast* dan kinerja
+ekonomis strategi yang dibangun di atasnya terhadap strategi pasif.
+
+### 2.2.7 Sharpe Ratio
+
+Kinerja strategi investasi perlu dinilai tidak hanya dari besarnya imbal
+hasil, tetapi juga dari risiko yang menyertainya. Sharpe (1994) mendefinisikan
+*Sharpe ratio* historis (*ex post*) sebagai rata-rata selisih imbal hasil per
+satuan variabilitas historis selisih imbal hasil tersebut. Selisih imbal hasil
+pada periode $t$ adalah imbal hasil dana dikurangi imbal hasil portofolio
+atau sekuritas pembanding, sebagaimana Persamaan (2.14), dan *Sharpe ratio*
+historis dirumuskan pada Persamaan (2.15) (Sharpe, 1994).
+
+$$D_t = R_{F,t} - R_{B,t}$$ (2.14)
+
+$$S_h = \frac{\bar{D}}{\sigma_D}$$ (2.15)
+
+dengan $R_{F,t}$ imbal hasil dana pada periode $t$, $R_{B,t}$ imbal hasil
+pembanding pada periode $t$, $\bar{D}$ rata-rata $D_t$ selama periode historis
+$t = 1$ sampai $T$, dan $\sigma_D$ simpangan baku $D_t$ selama periode yang
+sama. Bila pembandingnya adalah aset bebas risiko dengan imbal hasil nol,
+selisih imbal hasil sama dengan imbal hasil strategi itu sendiri. Bentuk
+tahunan dengan asumsi suku bunga bebas risiko nol yang dipakai penelitian ini
+disajikan pada Persamaan (3.13).
