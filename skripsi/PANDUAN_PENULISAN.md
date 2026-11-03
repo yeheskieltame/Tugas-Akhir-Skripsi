@@ -14,7 +14,7 @@ Rulebook hasil riset 2026-07-06. Sumber otoritas (urutan prioritas):
 |---|---|
 | Kertas | A4 (21 × 29,7 cm) |
 | Margin | kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm |
-| Font isi | **Calibri 12 pt** (bukan Times New Roman, theme font template) |
+| Font isi | **Times New Roman 12 pt**: bawaan template (docDefaults sz 24 tanpa rFonts; font tema Calibri tidak dirujuk). Heading 3–4 template: Calibri (dicek dari styles.xml, 3 Nov 2026) |
 | Font kode program | Courier New (hanya lampiran/potongan kode) |
 | Rumus | equation editor (Cambria Math), bernomor per bab: (2.1), (3.4) |
 | Spasi | 1,5 (default template); intisari/abstract & kutipan blok: 1 |
@@ -177,7 +177,7 @@ dijelaskan dengan alasan (praktik akademik yang benar, bukan aib):
 | LSTM 3 lapis 128/64/32, MSE | 1 lapis 32–64/protokol (grid search), Huber, target delta | data ~500 sampel/protokol; kurva konvergen; MAPE membaik |
 | Split 70/15/15 | split by-date (train → Jul'25, val 5 bln, test 6 bln) | periode uji identik antar protokol (syarat backtest adil) |
 | Threshold 2% | ambang 0,5 pp + rebalance 14 hari (dipilih di kisi validasi 10×6 dengan biaya riil rerata, pemecah seri: ambang terendah lalu k terendah) | dipilih berbasis data validasi, bukan angka arbitrer |
-| Fee $0,01–0,05/tx | gas tetap US$0,30/pindah + efisiensi reward 99% | model biaya mekanis-riil |
+| Fee $0,01–0,05/tx | biaya riil = mean harian biaya transaksi sukses ke Aave V3 Pool Base (Dune base.transactions); skenario pembanding: tanpa biaya, Q₀,₁₀, Q₀,₉₀, tetap US$0,30 (pesimis); efisiensi reward 99% | biaya diukur dari data *on-chain*, bukan asumsi |
 | Benchmark equal-weight hold | 5 hold individual + basket + rotasi naif | pembanding lebih ketat & kontrol eksperimen |
 
 ## 11. Sumber Angka (single source of truth)
