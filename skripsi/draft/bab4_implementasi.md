@@ -766,10 +766,9 @@ berkisar US\$0,0038 sampai US\$0,26, dan satu hari lonjakan pada 5 Februari
 2026 sudah melampaui batas impas US\$0,18 per perpindahan, kira-kira tujuh
 kali rata-rata biaya yang dibayar rotasi murni (US\$0,027). Tekanan kenaikan
 biaya juga dapat datang dari keamanan kriptografi. ECDSA, skema *signature* Bitcoin dan banyak mata uang kripto lain, tidak aman terhadap komputer
-kuantum, dan penggantiannya dengan ML-DSA berbasis *lattice*, yang *key* dan *signature*-nya besar, sudah dianalisis (Seck & Roux-Langlois, 2025);
-varian terkecilnya, ML-DSA-44, dengan *signature* 2.420 *byte* (National
-Institute of Standards and Technology, 2024), dan Base menghitung biaya L1
-dari *byte* setiap transaksi yang diserialisasi (Base, 2026). Strategi
+kuantum, dan penggantiannya dengan ML-DSA berbasis *lattice*, yang *key* dan *signature*-nya besar, sudah dianalisis [@seck2025];
+varian terkecilnya, ML-DSA-44, dengan *signature* 2.420 *byte* [@nist2024], dan Base menghitung biaya L1
+dari *byte* setiap transaksi yang diserialisasi [@base2026]. Strategi
 dengan 34 perpindahan menanggung eksposur tujuh belas kali strategi dengan
 2 perpindahan terhadap pergeseran itu, sedangkan strategi
 berambang hampir tidak kehilangan apa pun bila biaya tetap rendah.
@@ -795,16 +794,16 @@ antarprotokol *lending* mampu mengungguli seluruh strategi pasif
 satu protokol pada periode uji enam bulan setelah memperhitungkan biaya
 transaksi yang realistis, dan kedua varian LSTM sama-sama mencapainya. Hal
 ini sejalan dengan temuan bahwa pasar *lending* DeFi relatif tidak efisien
-(Gudgeon et al., 2020) dan menunjukkan bahwa imbal hasil itu dapat
+[@gudgeon2020] dan menunjukkan bahwa imbal hasil itu dapat
 direalisasikan secara ekonomis pada *rollup Layer-2*, yang biayanya
-diperkirakan sekitar sepuluh kali lebih rendah daripada *mainnet* Ethereum (Thibault et al., 2022). Temuan ini juga membalik kesimpulan
-Jaquart et al. (2021): biaya yang menghapus laba strategi Bitcoin di bursa,
+diperkirakan sekitar sepuluh kali lebih rendah daripada *mainnet* Ethereum [@thibault2022]. Temuan ini juga membalik kesimpulan
+Jaquart et al. [-@jaquart2021]: biaya yang menghapus laba strategi Bitcoin di bursa,
 di Base hanya sekitar satu sen per perpindahan. Gejolak APY yang menjadi
 bahan bakar strategi ini juga teramati jelas pada data, dengan lonjakan
 hingga 28,70% pada Moonwell (Tabel 4.2).
 
 Sumber keunggulan strategi dapat diurai dari pembanding-pembandingnya.
-Terhadap rotasi naif, yang mencerminkan rancangan reaktif *yield aggregator* (Cousaert et al., 2022), keunggulan 0,28 poin persentase berasal dari
+Terhadap rotasi naif, yang mencerminkan rancangan reaktif *yield aggregator* [@cousaert2022], keunggulan 0,28 poin persentase berasal dari
 kualitas prediksi: dengan aturan dan biaya yang sama, model tidak terpancing
 lonjakan sesaat yang cepat kembali ke rerata, sehingga hanya berpindah dua
 kali dibandingkan empat kali pada rotasi naif dan menghindari perpindahan
@@ -841,7 +840,7 @@ berbasis LSTM. Hal ini menunjukkan bahwa untuk aplikasi seleksi protokol,
 ketepatan pada hari-hari tenang (yang mendominasi MAPE) kurang penting
 dibandingkan ketepatan mengenali perubahan yang menggeser peringkat
 antarprotokol; model LSTM lebih baik pada aspek kedua meskipun sedikit kalah pada
-aspek pertama. Kesenjangan serupa muncul pada Priadinata et al. (2025): MAPE
+aspek pertama. Kesenjangan serupa muncul pada Priadinata et al. [-@priadinata2025]: MAPE
 harga harian sekitar 1%, tetapi akurasi klasifikasi pergerakan harga lima
 kelas paling tinggi 55%. Implikasi metodologisnya, evaluasi model prediksi
 untuk strategi investasi sebaiknya selalu disertai *backtesting*, tidak
@@ -850,7 +849,7 @@ berhenti pada metrik galat semata.
 Beberapa keterbatasan perlu dikemukakan agar hasil ini dibaca secara
 proporsional. Pertama, periode uji sepanjang 183 hari hanya mencakup satu
 rezim pasar, sehingga hasil setahun ke depan, termasuk perilaku saat tekanan
-ekstrem seperti episode yang dianalisis Heimbach et al. (2023), belum
+ekstrem seperti episode yang dianalisis Heimbach et al. [-@heimbach2023], belum
 diketahui. Kedua, keunggulan rotasi berambang terhadap strategi pasif
 terbaik relatif tipis, dan Tabel 4.16 menunjukkan bahwa tiga dari delapan
 sel *grid* validasi yang seri justru sedikit tertinggal dari Hold Fluid pada

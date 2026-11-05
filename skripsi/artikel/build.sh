@@ -20,6 +20,10 @@ for it in json.load(open('referensi/referensi.json', encoding='utf-8')):
          'month': (it['issued']['date-parts'][0][1:2] or [None])[0], 'day': (it['issued']['date-parts'][0][2:3] or [None])[0],
          'address': it.get('publisher-place'), 'doi': it.get('DOI'), 'url': it.get('URL'),
          'urldate': '-'.join('%02d' % p for p in it['accessed']['date-parts'][0]) if 'accessed' in it else None,
+         'abstract': txt(it.get('abstract', '')), 'keywords': it.get('keyword'), 'issn': it.get('ISSN'), 'isbn': it.get('ISBN'),
+         'pmid': it.get('PMID'), 'language': it.get('language'),
+         'eprint': (re.findall(r'arXiv:\s*(\S+)', it.get('note', '')) or [None])[0],
+         'archivePrefix': 'arXiv' if 'arXiv:' in it.get('note', '') else None,
          'file': f":{os.getcwd()}/referensi/{it['id']}.pdf:pdf"}
     print(f"@{T[it['type']]}{{{it['id']},\n" + ',\n'.join(f'  {k} = {{{v}}}' for k, v in f.items() if v not in (None, '', '{}')) + '\n}\n')
 PY

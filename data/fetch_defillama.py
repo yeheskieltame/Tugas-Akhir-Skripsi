@@ -1,4 +1,4 @@
-"""Koleksi data mentah DefiLlama (gratis, tanpa API key) untuk skripsi V5.
+"""Koleksi data mentah DefiLlama (gratis, tanpa API key) untuk skripsi.
 
 Sekali jalan, semua diamankan lokal, modeling TIDAK perlu fetch ulang:
   raw/pools_base.json          snapshot semua pool di Base (metadata + TVL saat fetch)

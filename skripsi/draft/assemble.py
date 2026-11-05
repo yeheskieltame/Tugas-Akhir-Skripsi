@@ -5,7 +5,7 @@ Jalankan lewat build.sh. Hanya stdlib (zipfile + regex); tidak mengubah template
 Front matter (sampul s.d. abstract) dan lampiran diambil dari template lalu placeholder
 diisi; BAB I-V + Daftar Pustaka disisipkan dari _body.docx hasil pandoc.
 """
-import re, sys, zipfile
+import json, re, sys, zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -256,6 +256,11 @@ for rel in re.findall(r'<Relationship [^>]*/image"[^>]*>|<Relationship [^>]*/ima
     newid, newtgt = f'rIdB{rid[3:]}', f'media/body_{Path(tgt).name}'
     relmap[rid] = newid; media['word/' + newtgt] = zbody.read('word/' + tgt)
     add_rels.append(f'<Relationship Id="{newid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{newtgt}"/>')
+# relasi hyperlink (DOI/URL daftar pustaka dari citeproc): tanpa ini Word menolak membuka dokumen
+linkmap = {}
+for rel in re.findall(r'<Relationship [^>]*/hyperlink"[^>]*/>', brels):
+    rid = re.search(r'Id="(rId\d+)"', rel).group(1); newid = f'rIdH{rid[3:]}'
+    linkmap[rid] = newid; add_rels.append(rel.replace(f'Id="{rid}"', f'Id="{newid}"'))
 trels = trels.replace('</Relationships>', ''.join(add_rels) + '</Relationships>')
 
 def heading(level, text, page_break=False):
@@ -402,7 +407,9 @@ while i < len(bels):
         body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:pStyle w:val="CaptionGambar"/></w:pPr>', e, flags=re.S))
     elif re.match(r'^Tabel \d+\.\d+:', t):
         body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:pStyle w:val="CaptionTabel"/></w:pPr>', e, flags=re.S))
-    elif in_pustaka and st in ('BodyText', 'FirstParagraph'):
+    elif in_pustaka and st in ('BodyText', 'FirstParagraph', 'Bibliography'):   # entri citeproc (dibungkus field Mendeley Bibliography)
+        e = re.sub(r'<w:hyperlink [^>]*>(.*?)</w:hyperlink>', r'\1', e, flags=re.S)   # DOI/URL teks biasa, seperti keluaran Mendeley
+        e = re.sub(r'<w:rStyle w:val="Hyperlink" ?/>', '', e)
         body_out.append(re.sub(r'<w:pPr>.*?</w:pPr>', '<w:pPr><w:pStyle w:val="Pustaka"/></w:pPr>', e, flags=re.S))
     else:
         if '<m:oMathPara' in e and not t: after_eq = True   # rumus tampil tanpa nomor
@@ -416,6 +423,8 @@ body_xml = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + N
 body_xml = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + re.sub(r'\bke-(?=\d)', 'ke</w:t><w:noBreakHyphen/><w:t xml:space="preserve">', m.group(2)) + m.group(3), body_xml)
 for old, newid in relmap.items():
     body_xml = body_xml.replace(f'r:embed="{old}"', f'r:embed="{newid}"')
+for old, newid in linkmap.items():
+    body_xml = body_xml.replace(f'r:id="{old}"', f'r:id="{newid}"')
 n = iter(range(9000, 99999))
 body_xml = re.sub(r'(<wp:docPr [^>]*?id=")\d+(")', lambda m: f'{m.group(1)}{next(n)}{m.group(2)}', body_xml)
 body_xml = re.sub(r'(<w:bookmark(?:Start|End) [^>]*?w:id=")(\d+)', lambda m: f'{m.group(1)}{int(m.group(2)) + 5000}', body_xml)
@@ -429,23 +438,73 @@ els[a:b - 1] = [body_xml]
 la = idx_text(lambda s: s.startswith('Masukkan kode sumber program'))
 lb = la + 1
 while '<w:br w:type="page"' not in els[lb]: lb += 1
-LI = '<w:pPr><w:ind w:left="720" w:hanging="360"/><w:jc w:val="both"/></w:pPr>'
-def berkas(nama, ket):   # butir daftar berkas: nama berkas monospace, keterangan biasa
-    return (f'<w:p>{LI}{run(chr(8226))}<w:r><w:tab/></w:r><w:r><w:rPr><w:rStyle w:val="VerbatimChar"/></w:rPr>'
-            f'<w:t xml:space="preserve">{escape(nama)}</w:t></w:r>{md_inline(": " + ket)}</w:p>')
-els[la:lb] = [
-    para('Kode sumber lengkap penelitian ini tersedia secara terbuka pada repositori GitHub berikut.', P_BODY),
-    f'<w:p><w:pPr><w:ind w:left="720"/></w:pPr><w:r><w:rPr><w:rStyle w:val="VerbatimChar"/></w:rPr><w:t>{escape(REPO)}</w:t></w:r></w:p>',
-    para('Isi repositori disusun sebagai berikut.', P_BODY),
-    berkas('data/fetch_defillama.py', 'skrip pengumpulan data historis APY dan TVL dari DefiLlama beserta data makro, '
-           'dijalankan sekali dan disimpan sebagai berkas lokal.'),
-    berkas('notebooks/01_data_analysis.ipynb', 'audit kualitas data, pembersihan, dan analisis eksploratif.'),
-    berkas('notebooks/02_lstm_model.ipynb', '*feature engineering*, pelatihan LSTM per protokol dengan *grid search*, '
-           '*ensemble* tiga *seed*, dan evaluasi prediksi.'),
-    berkas('notebooks/03_backtest.ipynb', 'simulasi *backtesting* seluruh strategi, pemilihan parameter pada periode '
-           'validasi, metrik kinerja, dan analisis sensitivitas.'),
-    berkas('models/', '15 berkas model terlatih (5 protokol × 3 *seed*), konfigurasi pelatihan, metrik, dan prediksi.'),
+LI = '<w:pPr><w:ind w:left="720" w:hanging="360"/><w:jc w:val="left"/></w:pPr>'
+ROOT = HERE / '../..'
+link_rels = []
+def link(path, text=None):   # tautan ke berkas (blob) atau folder (tree, akhiran "/") pada cabang main repositori
+    url = f"{REPO}/{'tree' if path.endswith('/') else 'blob'}/main/{path.rstrip('/')}" if path else REPO
+    rid = f'rIdL{len(link_rels)}'
+    link_rels.append(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
+                     f'Target="{escape(url)}" TargetMode="External"/>')
+    return (f'<w:hyperlink r:id="{rid}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" '
+            f'w:cs="Courier New"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">{escape(text or path or url)}</w:t></w:r></w:hyperlink>')
+def berkas(path, ket):   # butir daftar: tautan berkas/folder GitHub, lalu keterangan
+    return f'<w:p>{LI}{run(chr(8226))}<w:r><w:tab/></w:r>{link(path)}{md_inline(": " + ket)}</w:p>'
+def sub(text):           # subjudul lampiran (tebal, tidak masuk Daftar Isi)
+    rs = [run(t[1:-1], '<w:rPr><w:b/><w:i/></w:rPr>') if t.startswith('*') else run(t, '<w:rPr><w:b/></w:rPr>')
+          for t in re.split(r'(\*[^*]+\*)', text) if t]   # *jargon* tetap miring
+    return f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="60"/></w:pPr>{"".join(rs)}</w:p>'
+P_KODE = ('<w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="240" w:hanging="240"/>'
+          '<w:jc w:val="left"/></w:pPr>')
+R_KODE = '<w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:noProof/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr>'
+def kode(path):          # listing kode apa adanya; notebook: hanya sel kode, diberi penanda nomor sel
+    f = ROOT / path
+    if f.suffix == '.ipynb':
+        cells = [''.join(c['source']) for c in json.loads(f.read_text())['cells'] if c['cell_type'] == 'code']
+        lines = [l for i, c in enumerate(c for c in cells if c.strip()) for l in [f'# [Sel {i + 1}]', *c.splitlines(), '']]
+    else:
+        lines = f.read_text().splitlines()
+    return [f'<w:p>{P_KODE}{run(l, R_KODE) if l else ""}</w:p>' for l in lines]
+KODE = [('data/fetch_defillama.py', 'Pengumpulan data APY, TVL, dan data makro dari DefiLlama'),
+        ('notebooks/01_data_analysis.ipynb', 'Audit kualitas data, pembersihan, dan analisis eksploratif'),
+        ('notebooks/02_lstm_model.ipynb', '*Feature engineering*, pelatihan LSTM, *ensemble* tiga *seed*, dan evaluasi prediksi'),
+        ('notebooks/grid_search_lstm.py', '*Grid search* konfigurasi LSTM per protokol'),
+        ('notebooks/03_backtest.ipynb', '*Backtesting* strategi, pemilihan parameter, metrik kinerja, dan analisis sensitivitas')]
+lamp_a = [para('Kode sumber lengkap penelitian ini tersedia pada repositori GitHub berikut. Setiap subbagian di bawah '
+               'memuat tautan langsung ke berkasnya pada cabang main, diikuti kode sumber berkas tersebut. Untuk '
+               '*notebook*, yang dimuat adalah seluruh sel kode secara berurutan.', P_BODY),
+          f'<w:p><w:pPr><w:ind w:left="720"/></w:pPr>{link("")}</w:p>']
+for k, (path, judul) in enumerate(KODE, 1):
+    lamp_a += [sub(f'A.{k} {judul}'), f'<w:p><w:pPr><w:spacing w:after="120"/></w:pPr>{run("Berkas: ")}{link(path)}</w:p>', *kode(path)]
+els[la:lb] = lamp_a
+
+ld = idx_text(lambda s: s.startswith('Masukkan lampiran lain-lain'))
+POOL = [('Aave V3', 'aave-v3__USDC__7e0661bf'), ('Morpho', 'morpho-blue__GTUSDCP__e0672197'),
+        ('Compound V3', 'compound-v3__USDC__0c8567f8'), ('Moonwell', 'moonwell-lending__USDC__69cf831d'),
+        ('Fluid', 'fluid-lending__USDC__7372edda')]
+els[ld:ld + 1] = [
+    sub('D.1 Dataset'),
+    para('Seluruh data penelitian disimpan pada folder data di repositori. Tautan berikut mengarah langsung ke folder '
+         'atau berkas yang digunakan.', P_BODY),
+    berkas('data/', 'folder seluruh dataset.'),
+    berkas('data/raw/', 'respons asli API DefiLlama (JSON) per *pool* dan data makro, apa adanya.'),
+    berkas('data/csv/', 'data harian per *pool* dalam format CSV hasil konversi dari JSON.'),
+    *[berkas(f'data/csv/{f}.csv', f'data harian APY dan TVL *pool* USDC {n}.') for n, f in POOL],
+    berkas('data/csv/base_aave_pool_tx_fee_daily.csv', 'biaya transaksi harian di jaringan Base (Dune Analytics).'),
+    berkas('data/csv/eth_price.csv', 'harga harian ETH dalam US$.'),
+    berkas('data/processed/apy_wide.csv', 'APY harian seluruh *pool* dalam satu tabel.'),
+    berkas('data/processed/tvl_wide.csv', 'TVL harian seluruh *pool* dalam satu tabel.'),
+    berkas('data/MANIFEST.json', 'daftar *pool*, sumber, dan rentang tanggal setiap berkas.'),
+    sub('D.2 *Notebook* dan Model'),
+    para('*Notebook* dapat dibuka langsung di GitHub beserta keluaran setiap selnya.', P_BODY),
+    berkas('notebooks/01_data_analysis.ipynb', 'audit kualitas data dan analisis eksploratif.'),
+    berkas('notebooks/02_lstm_model.ipynb', 'pelatihan dan evaluasi model LSTM.'),
+    berkas('notebooks/03_backtest.ipynb', 'simulasi *backtesting* dan analisis sensitivitas.'),
+    berkas('notebooks/grid_search_lstm.py', 'skrip *grid search* konfigurasi LSTM.'),
+    berkas('models/', '15 model terlatih (5 protokol × 3 *seed*), konfigurasi pelatihan, metrik, dan prediksi.'),
+    berkas('requirements.txt', 'daftar pustaka Python beserta versinya.'),
 ]
+trels = trels.replace('</Relationships>', ''.join(link_rels) + '</Relationships>')
 
 body_t = ''.join(els)
 
@@ -514,7 +573,9 @@ for ext in {Path(k).suffix[1:] for k in media}:
     if f'Extension="{ext}"' not in ctypes:
         ctypes = ctypes.replace('<Default ', f'<Default ContentType="image/{ext}" Extension="{ext}"/><Default ', 1)
 
-replace = {'word/document.xml': doc, 'word/_rels/document.xml.rels': trels, 'word/styles.xml': styles,
+# properti Mendeley (gaya APA 6th) dari pandoc menggantikan milik template (gaya APA 7 dan pengguna lain)
+custom = {'docProps/custom.xml': zbody.read('docProps/custom.xml').decode()} if 'docProps/custom.xml' in zbody.namelist() else {}
+replace = {**custom, 'word/document.xml': doc, 'word/_rels/document.xml.rels': trels, 'word/styles.xml': styles,
            'word/settings.xml': settings, 'word/numbering.xml': numbering, '[Content_Types].xml': ctypes}
 OUT.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:

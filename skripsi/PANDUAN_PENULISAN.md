@@ -88,6 +88,24 @@ Motto → Kata Pengantar → Daftar Isi → Daftar Tabel → Daftar Gambar → *
 
 ## 5. Sitasi (mengikuti pola persis template FTI)
 
+**Sitasi tidak diketik manual.** Tulis dengan sintaks pandoc; `build.sh` menjalankan
+citeproc (APA 6 English, `artikel/referensi/apa-6th-edition.csl`, sama dengan Mendeley Cite "English (US)") lalu
+`artikel/mendeley.lua` membungkus tiap sitasi menjadi field Mendeley Cite dan
+Daftar Pustaka menjadi field bibliografi Mendeley. Metadata hanya dari
+`artikel/referensi/referensi.json` (sama dengan artikel); `90_daftar_pustaka.md`
+cukup berisi `::: {#refs}`.
+
+- Parenthetical: `[@gudgeon2020]`; beberapa sumber: `[@auer2024; @werner2022]`.
+  Citeproc otomatis menulis semua penulis (3–5) pada sitasi pertama dan et al. sesudahnya.
+- Naratif (APA 6: nama di kalimat dengan "dan", hanya tahun di kurung): ketik nama
+  penulis lalu tahun lewat `[-@kunci]` (fitur *suppress author* Mendeley):
+  `Gudgeon et al. [-@gudgeon2020] meneliti …`. Sitasi pertama 3–5 penulis diketik
+  lengkap: `Jia, You, Luo, Liu, dan Sun [-@jia2026]`; sesudahnya "et al.". Karena nama
+  diketik, sesuaikan sendiri bila urutan sitasi pertama berubah.
+- Setelah Refresh di Mendeley Cite, rapikan Daftar Pustaka:
+  `python3 skripsi/draft/rapikan_mendeley.py <masuk.docx> <keluar.docx>`.
+- Sumber baru: tambahkan ke `referensi.json` (dan PDF-nya ke `artikel/referensi/`), bukan ke daftar pustaka.
+
 Template memakai **gaya APA dengan pola sitasi pertama menyebut semua penulis**
 (pola APA ed. 6, contoh di template: "(Chrismanto, Delima, Santoso, Wibowo, &
 Kristiawan, 2019)"), ikuti pola template, konsisten di seluruh dokumen:

@@ -258,6 +258,9 @@ for it in T.infolist():
     n = it.filename
     data = {'word/document.xml': doc, 'word/_rels/document.xml.rels': rels, '[Content_Types].xml': ct, '_rels/.rels': top}.get(n)
     if n == 'docProps/core.xml': data = P.read(n).decode()
+    if n == 'word/styles.xml':   # style tabel template (Table1..6, a, a0) tanpa w:name: saat Word menyimpan, rujukan tblStyle ke situ
+        # dibuang -> margin sel 15 jadi 108 dan kolom nomor formulir checklist pecah ("1 . 1"); beri nama = styleId
+        data = re.sub(r'(<w:style [^>]*w:styleId="([^"]+)"[^>]*>)(?!<w:name )', r'\1<w:name w:val="Sinkron \2"/>', T.read(n).decode())
     z.writestr(n, data if data is not None else T.read(n))
 z.writestr('docProps/custom.xml', P.read('docProps/custom.xml'))   # properti Mendeley (gaya APA 6th)
 for n in P.namelist():

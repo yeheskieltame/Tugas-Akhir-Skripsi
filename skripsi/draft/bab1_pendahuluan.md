@@ -5,16 +5,15 @@
 *Decentralized Finance* (DeFi) menggantikan peran perantara keuangan
 konvensional dengan *smart contract* yang berjalan di atas *blockchain*, dan
 protokol *lending* merupakan *primitive* terbesarnya menurut *Total Value Locked* (TVL)
-(Auer, Haslhofer, Kitzler, Saggese, & Victor, 2024; Werner et al., 2022).
+[@auer2024; @werner2022].
 Penyedia dana yang menyetorkan *stablecoin* seperti USDC ke Aave, Compound,
 atau Morpho menerima imbal hasil yang dinyatakan sebagai *Annual Percentage
-Yield* (APY) dan ditetapkan protokol secara algoritmis dari *utilization rate* pada *liquidity pool*-nya (Gudgeon, Werner, Perez, & Knottenbelt,
-2020; Saengchote, 2023). Karena *utilization rate* bergerak mengikuti
+Yield* (APY) dan ditetapkan protokol secara algoritmis dari *utilization rate* pada *liquidity pool*-nya [@gudgeon2020; @saengchote2023]. Karena *utilization rate* bergerak mengikuti
 permintaan pinjaman, APY setiap *pool* berubah dari hari ke hari. Pada
 kondisi pasar ekstrem, perubahan tersebut dapat sangat besar: suku bunga
 pinjaman di Aave dan Compound melonjak hingga dua orde besaran di sekitar
-peristiwa Merge Ethereum (Heimbach, Schertenleib, & Wattenhofer, 2023).
-Makarov dan Schoar (2022) juga mencatat bahwa, seperti pada sistem keuangan
+peristiwa Merge Ethereum [@heimbach2023].
+Makarov dan Schoar [-@makarov2022] juga mencatat bahwa, seperti pada sistem keuangan
 tradisional, rente dapat terakumulasi di beberapa *layer* DeFi akibat
 hambatan persaingan yang bersifat endogen.
 
@@ -30,26 +29,24 @@ mencapai 8,35%, atau 1,16 poin persentase di atas protokol statis terbaik,
 sehingga strategi pasif yang menempatkan dana di satu protokol (*stake and
 hold*) melewatkan selisih tersebut. Pemindahan aset antarprotokol mengikuti
 strategi investasi yang dioptimalkan inilah yang disebut *yield farming*
-(Auer et al., 2024). Namun, *yield aggregator* seperti Yearn
+[@auer2024]. Namun, *yield aggregator* seperti Yearn
 menjalankannya secara reaktif: dana disetorkan ke protokol yang suku
 bunganya tertinggi saat itu dan dipindahkan ketika suku bunga berubah,
-mengikuti aturan dan bukan prakiraan (Cousaert, Xu, & Matsui, 2022).
+mengikuti aturan dan bukan prakiraan [@cousaert2022].
 
 Kemampuan mengantisipasi imbal hasil sebelum berubah membutuhkan model
 prediksi deret waktu yang andal. *Long Short-Term Memory* (LSTM) merupakan
 arsitektur *recurrent neural network* (RNN) yang *memory cell*-nya dilengkapi *multiplicative gate unit* sehingga mampu menjembatani *time lag* yang panjang
-pada data sekuensial (Hochreiter & Schmidhuber, 1997). LSTM dan variannya
-kemudian menjadi jenis RNN yang dominan (Chen, Hussain,
-Cauteruccio, & Zhang, 2024) dan diterapkan, antara lain, pada peramalan
-deret waktu keuangan (Mienye, Swart, & Obaido, 2024). Penelitian LSTM di
+pada data sekuensial [@hochreiter1997]. LSTM dan variannya
+kemudian menjadi jenis RNN yang dominan [@chen2024] dan diterapkan, antara lain, pada peramalan
+deret waktu keuangan [@mienye2024]. Penelitian LSTM di
 ranah kripto meramalkan harga token, misalnya Bitcoin, Ethereum, Litecoin,
-dan Binance Coin (Kim, Shin, Choi, & Lim, 2022; Priadinata, Sudipa,
-Meinarni, Radhitya, & Supartha, 2025; Seabe, Moutsinga, & Pindza, 2023),
+dan Binance Coin [@kim2022; @priadinata2025; @seabe2023],
 bukan imbal hasil protokol. Meskipun demikian,
 penelitian pasar kripto memperingatkan bahwa kemampuan memprediksi belum
 tentu menghasilkan laba: strategi perdagangan Bitcoin berbasis *machine learning* yang menghasilkan imbal hasil hingga 39% per bulan sebelum biaya
 transaksi justru merugi setelah biaya transaksi diperhitungkan karena
-periode kepemilikannya sangat pendek (Jaquart, Dann, & Weinhardt, 2021).
+periode kepemilikannya sangat pendek [@jaquart2021].
 Peringatan tersebut menuntut dua hal sekaligus, yaitu strategi yang hemat
 perpindahan dan lingkungan eksekusi berbiaya rendah.
 
@@ -61,8 +58,8 @@ Kedua, rotasi antara dua *pool* USDC tidak melibatkan *swap* aset maupun
 penyetoran. Biaya *gas* tersebut dapat ditekan di jaringan *Layer-2*:
 *rollup* mengeksekusi transaksi di luar *mainnet* Ethereum dan
 menerbitkannya dalam *batch* terkompresi sehingga biayanya lebih rendah
-(Gangwal, Gangavalli, & Thirupathi, 2023), diperkirakan sekitar sepuluh
-kali lipat pada Optimism dan Arbitrum (Thibault, Sarry, & Hafid, 2022).
+[@gangwal2023], diperkirakan sekitar sepuluh
+kali lipat pada Optimism dan Arbitrum [@thibault2022].
 Data penelitian ini menunjukkan bahwa di jaringan Base, *Layer-2*
 Ethereum, satu perpindahan dana pada hari biasa hanya berbiaya sekitar
 US\$0,01.
@@ -99,7 +96,7 @@ Agar penelitian terarah, ditetapkan batasan-batasan berikut:
    jaringan Base (Aave V3, Morpho Blue melalui *vault* Gauntlet USDC Prime,
    Compound V3, Moonwell, dan Fluid) yang dipilih berdasarkan ketersediaan
    riwayat data dan keterwakilan likuiditas ekosistem.
-2. Data historis bersumber dari API DefiLlama (DefiLlama, 2026) yang
+2. Data historis bersumber dari API DefiLlama [-@defillama2026] yang
    diarsipkan pada tanggal 4 Juli 2026, dengan panjang deret setelah
    pembersihan 627 hari (Fluid) sampai 1.013 hari (Moonwell). Data dibagi
    berdasarkan tanggal: data latih sampai 31 Juli 2025, data validasi
@@ -115,7 +112,7 @@ Agar penelitian terarah, ditetapkan batasan-batasan berikut:
    historis tanpa eksekusi nyata di *blockchain*. Biaya satu perpindahan
    (satu penarikan dan satu penyetoran) dihitung dari *mean* harian biaya
    transaksi sukses ke *smart contract* Aave V3 Pool di Base pada tabel
-   `base.transactions` di Dune Analytics (Dune Analytics, 2026), yang menjadi
+   `base.transactions` di Dune Analytics [-@dune2026], yang menjadi
    proksi biaya kelima protokol, dengan empat skenario pembanding: tanpa
    biaya, persentil ke-10 ($Q_{0,10}$) dan ke-90 ($Q_{0,90}$) biaya harian, dan biaya tetap US\$0,30 per perpindahan. Simulasi
    tidak memperhitungkan dampak dana terhadap APY *pool* (*market impact*).

@@ -25,7 +25,7 @@ Prinsip utama yang dipegang pada seluruh perancangan adalah pencegahan
 pemodelan, mulai dari pemilihan *hyperparameter* hingga parameter strategi
 rotasi, hanya diambil berdasarkan data latih dan data validasi, sedangkan data
 uji disentuh satu kali pada evaluasi akhir. Pendekatan ini sesuai dengan
-praktik evaluasi kronologis pada peramalan deret waktu (Hewamalage et al., 2023). Dengan cara tersebut, hasil pada periode uji mencerminkan
+praktik evaluasi kronologis pada peramalan deret waktu [@hewamalage2023]. Dengan cara tersebut, hasil pada periode uji mencerminkan
 kondisi ketika model dipakai untuk meramalkan hari-hari yang belum pernah
 dilihatnya.
 
@@ -72,7 +72,7 @@ dapat dipilih pada setiap hari perdagangan.
 
 Data imbal hasil dikumpulkan dari API DefiLlama melalui *endpoint* riwayat
 *yield* per *pool*, `/chart/{pool}`, yang pada saat pengunduhan masih
-tersedia tanpa biaya (DefiLlama, 2026). Penggunaan satu penyedia membuat nilai
+tersedia tanpa biaya [@defillama2026]. Penggunaan satu penyedia membuat nilai
 APY kelima *pool* diperoleh dalam format dan cara pencatatan yang sama, hal
 yang penting karena strategi rotasi membandingkan nilai APY antarprotokol
 secara langsung. Untuk setiap *pool* pada Tabel 3.1, riwayat harian yang
@@ -99,7 +99,7 @@ dipakai, yaitu 627 sampai 1.013 hari per *pool* setelah pembersihan
 (rinciannya pada Bab IV), agar periode uji 183 hari dapat dipisahkan tanpa memperpendek
 data latih secara berlebihan. Variabel *utilization rate* tidak digunakan
 karena riwayat *lending* dan *borrowing* per *pool* pada DefiLlama termasuk paket API
-berbayar (DefiLlama, 2026), sehingga perannya digantikan oleh fitur turunan dari APY dan TVL serta
+berbayar [@defillama2026], sehingga perannya digantikan oleh fitur turunan dari APY dan TVL serta
 konteks pasar ETH yang dijelaskan pada Subbab 3.5. Riwayat tersebut tersedia melalui *endpoint*
 `/yields/v1/chartLendBorrow/{pool}`. Dune Analytics tetap
 dipakai dalam penelitian ini, tetapi untuk data biaya transaksi, bukan untuk
@@ -217,15 +217,14 @@ waktu yang cacat. Panjang *window* $L$ merupakan bagian dari *hyperparameter sea
 
 Satu model LSTM dilatih untuk setiap protokol karena karakteristik statistik
 kelima deret APY berbeda nyata, baik dari level, volatilitas, maupun porsi
-insentifnya. Arsitektur dasar terdiri atas satu *layer* LSTM (Hochreiter &
-Schmidhuber, 1997) dengan 16 sampai 64 unit, diikuti *dropout layer*
-(Mienye et al., 2024) dan satu *output neuron* linear yang memprediksi delta APY terstandardisasi. Proposal
+insentifnya. Arsitektur dasar terdiri atas satu *layer* LSTM [@hochreiter1997] dengan 16 sampai 64 unit, diikuti *dropout layer*
+[@mienye2024] dan satu *output neuron* linear yang memprediksi delta APY terstandardisasi. Proposal
 semula merancang tiga *layer* LSTM bertingkat 128, 64, dan 32 unit dengan
 *loss function mean squared error* (MSE). Kapasitas diperkecil menjadi satu *layer* karena jumlah sampel latih per protokol hanya 232 sampai 531, sehingga
 model besar berisiko tinggi mengalami *overfitting*.
 
 *Loss function* yang digunakan adalah *Huber loss*, yang menggabungkan sifat
-MAE dan RMSE (Hewamalage et al., 2023). Fungsi ini bersifat
+MAE dan RMSE [@hewamalage2023]. Fungsi ini bersifat
 kuadratik untuk galat kecil namun linear untuk galat besar, sehingga pelatihan
 tidak didominasi lonjakan APY ekstrem sebagaimana terjadi pada MSE yang
 direncanakan dalam proposal. Optimasi memakai algoritma Adam dengan *learning rate* awal 5×10⁻⁴, dilengkapi *scheduler* `ReduceLROnPlateau`
@@ -233,7 +232,7 @@ yang memangkas *learning rate* separuh apabila *loss* validasi mandek
 delapan *epoch*, serta *early stopping* dengan *patience* 25 *epoch* yang
 mengembalikan bobot terbaik. Pelatihan dibatasi maksimum 300 *epoch* dengan
 ukuran *batch* 32. Kombinasi *optimizer* Adam, *dropout layer*, dan *early
-stopping* juga dipakai Jaquart et al. (2021) pada *neural network* untuk
+stopping* juga dipakai Jaquart et al. [-@jaquart2021] pada *neural network* untuk
 prediksi pasar Bitcoin jangka pendek.
 
 Pemilihan *hyperparameter* per protokol dilakukan melalui *grid search* atas delapan konfigurasi yang memvariasikan jumlah unit,
@@ -272,8 +271,7 @@ scikit-learn pada bahasa Python.
 Akurasi prediksi dievaluasi pada periode uji setelah prediksi delta
 direkonstruksi ke level APY. Tiga metrik galat dihitung, yaitu MAPE pada
 Persamaan (3.4) sebagai metrik utama karena termasuk ukuran berbasis galat
-persentase, yaitu galat diskalakan dengan nilai aktual deret (Hewamalage et
-al., 2023), sehingga dapat dibandingkan antarprotokol yang level APY-nya
+persentase, yaitu galat diskalakan dengan nilai aktual deret [@hewamalage2023], sehingga dapat dibandingkan antarprotokol yang level APY-nya
 berbeda. RMSE pada Persamaan (3.5) memberi bobot lebih besar pada galat yang
 besar karena galat dikuadratkan sebelum dirata-ratakan, sedangkan MAE pada
 Persamaan (3.6) adalah rata-rata besaran galat absolut dalam satuan poin
@@ -294,8 +292,7 @@ Sebagai pembanding kritis digunakan *naive forecast* yang mengasumsikan APY esok
 sama dengan APY hari ini, $\hat{y}_{t+1} = y_{t}$. *Naive forecast* merupakan
 pembanding yang sederhana tetapi kompetitif, yang tanpanya kualitas model yang
 lebih kompleks tidak dapat dinilai secara bermakna, dan secara teoretis
-merupakan peramalan terbaik untuk deret *random walk* (Hewamalage et al.,
-2023). Selisih kinerja model terhadapnya karena itu menunjukkan kontribusi
+merupakan peramalan terbaik untuk deret *random walk* [@hewamalage2023]. Selisih kinerja model terhadapnya karena itu menunjukkan kontribusi
 nyata *machine learning* pada deret APY yang sangat persisten. Sebagai
 analisis pelengkap disusun pula *confusion matrix* arah pergerakan APY (naik
 atau tidak) beserta akurasi arah per protokol.
@@ -372,10 +369,9 @@ perpindahan terdiri atas dua transaksi, yaitu penarikan dan penyetoran. Biaya
 utama simulasi adalah biaya yang benar-benar dibayar pengguna pada hari
 perpindahan, bukan angka asumsi. Untuk setiap hari $t$, seluruh transaksi
 sukses ke *smart contract* Aave V3 Pool di Base diambil dari tabel `base.transactions`
-di Dune Analytics (Dune Analytics, 2026), penyedia data yang juga dipakai
-untuk mendokumentasikan estimasi biaya transaksi Ethereum (Ante & Saggu,
-2024). Biaya tiap transaksi dihitung sebagai *gas* terpakai dikali harga *gas*
-ditambah biaya data *Layer-1* (Base, 2026), lalu dirangkum per hari dalam ETH.
+di Dune Analytics [-@dune2026], penyedia data yang juga dipakai
+untuk mendokumentasikan estimasi biaya transaksi Ethereum [@ante2024]. Biaya tiap transaksi dihitung sebagai *gas* terpakai dikali harga *gas*
+ditambah biaya data *Layer-1* [@base2026], lalu dirangkum per hari dalam ETH.
 Biaya utama memakai *mean* (rata-rata aritmetika) harian $\bar{f}_t$ pada
 Persamaan (3.9), yang dikonversi ke dolar dengan harga ETH hari yang sama
 menjadi biaya satu perpindahan $c_t$ pada Persamaan (3.10).
@@ -419,7 +415,7 @@ tiga protokol yang didiamkan sepanjang periode uji, agar pembandingnya lebih
 ketat dan memuat kontrol eksperimen.
 
 Kinerja strategi diukur dengan ROI periode uji pada Persamaan (3.11), ROI tahunan pada Persamaan (3.12), *Sharpe ratio* tahunan pada
-Persamaan (3.13) (Sharpe, 1994) dengan suku bunga bebas risiko diasumsikan
+Persamaan (3.13) [@sharpe1994] dengan suku bunga bebas risiko diasumsikan
 nol, *maximum drawdown* (MDD) pada Persamaan (3.14), dan jumlah perpindahan, yaitu berapa kali saldo
 dipindahkan antarprotokol selama periode uji.
 
