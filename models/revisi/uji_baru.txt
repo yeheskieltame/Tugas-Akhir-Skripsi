@@ -1,0 +1,87 @@
+catatan terakhir per pool: {'Aave V3': '2026-12-13', 'Morpho': '2026-12-13', 'Compound V3': '2026-12-13', 'Moonwell': '2026-09-09', 'Fluid': '2026-12-13'}
+batas winsorizing terkunci: {'Aave V3': np.float64(20.1), 'Morpho': np.float64(18.28), 'Compound V3': np.float64(17.51), 'Moonwell': np.float64(28.7), 'Fluid': np.float64(23.26)} | nilai baru terpotong: {'Aave V3': 0, 'Morpho': 0, 'Compound V3': 0, 'Moonwell': 0, 'Fluid': 0}
+selisih per pool: {'Aave V3': '4.5e-08', 'Compound V3': '2.4e-07', 'Fluid': '1.0e-07', 'Moonwell': '2.4e-07', 'Morpho': '1.8e-07'} | prediksi lama yang tidak tereproduksi: {'Aave V3': 0, 'Compound V3': 0, 'Fluid': 0, 'Moonwell': 0, 'Morpho': 0}
+pemeriksaan pipeline pada periode uji pertama: selisih maksimum terhadap predictions.csv = 2.38e-07
+================ utama_5_pool: 2026-07-04 s.d. 2026-09-03, 62 hari, pool ['Aave V3', 'Morpho', 'Compound V3', 'Moonwell', 'Fluid'] ================
+                  Aave V3  Morpho  Compound V3  Moonwell   Fluid
+LSTM RMSE           0.219   0.470        1.489     2.286   0.490
+LSTM MAE            0.160   0.449        1.229     1.800   0.401
+LSTM MAPE           4.778  10.248       28.635    37.699   7.760
+LSTM DA            51.613  51.613       61.290    60.000  44.262
+Persistence RMSE    0.204   0.160        1.554     2.041   0.451
+Persistence MAE     0.109   0.099        1.291     0.954   0.335
+Persistence MAPE    3.124   2.192       26.923    14.471   6.630
+AR RMSE             0.200   0.181        1.318     1.871   0.435
+AR MAE              0.120   0.128        1.056     0.869   0.336
+AR MAPE             3.458   2.877       22.662    14.353   6.608
+AR DA              51.613  46.774       64.516    56.364  62.295
+p DM mutlak         0.000   0.000        0.574     0.005   0.000
+p DM kuadrat        0.260   0.000        0.599     0.364   0.037
+frekuensi pool terbaik (%): {'Fluid': 53.2, 'Compound V3': 33.9, 'Moonwell': 12.9} | sama dengan kemarin (%): 54.1
+top-1 tepat (%): {'LSTM': 35.5, 'Persistence': 54.8, 'AR': 50.0}
+                                      ROI periode (%)  ROI tahunan (%)  pindah  selisih vs basket  regret  biaya x10  biaya x100
+Rotasi sempurna                                 1.008            6.085    28.0              1.629   0.000        NaN         NaN
+Persistence harian                              0.918            5.526    27.0              1.070   0.559      5.301       3.071
+AR harian                                       0.916            5.513    15.0              1.057   0.571      5.388       4.144
+LSTM murni                                      0.881            5.301    12.0              0.845   0.784      5.201       4.204
+Persistence penalaan sendiri (2.0/3)            0.877            5.274     3.0              0.818   0.810      5.249       5.000
+Rotasi naif (0.5/14)                            0.866            5.209     0.0              0.753   0.876      5.209       5.209
+Hold Fluid                                      0.866            5.209     0.0              0.753   0.876        NaN         NaN
+AR terkunci (0.5/14)                            0.835            5.020     2.0              0.564   1.065      5.003       4.838
+Hold Compound V3                                0.826            4.959     0.0              0.504   1.125        NaN         NaN
+AR penalaan sendiri (0.25/14)                   0.813            4.884     3.0              0.428   1.201      4.859       4.610
+Basket rata                                     0.743            4.456     0.0              0.000   1.629        NaN         NaN
+Hold Moonwell                                   0.736            4.409     0.0             -0.046   1.675        NaN         NaN
+LSTM berambang (0.5/14)                         0.730            4.377     2.0             -0.079   1.707      4.361       4.196
+Hold Morpho                                     0.730            4.373     0.0             -0.083   1.711        NaN         NaN
+Hold Aave V3                                    0.559            3.338     0.0             -1.117   2.746        NaN         NaN
+alokasi LSTM berambang: [('2026-07-04', 'Fluid'), ('2026-07-18', 'Compound V3'), ('2026-08-15', 'Moonwell')]
+hold terbaik periode ini: Fluid
+                                                                selisih (pp)  SK95 bawah  SK95 atas  P(selisih<=0)
+LSTM berambang (0.5/14) - Rotasi naif (0.5/14)                        -0.831      -1.273     -0.029          0.988
+LSTM berambang (0.5/14) - Basket rata                                 -0.079      -0.534      0.650          0.277
+LSTM berambang (0.5/14) - Hold Fluid                                  -0.831      -1.273     -0.029          0.988
+LSTM berambang (0.5/14) - Persistence penalaan sendiri (2.0/3)        -0.897      -1.307      0.050          0.960
+LSTM murni - Persistence harian                                       -0.225      -0.570      0.284          0.783
+LSTM murni - Hold Fluid                                                0.092      -0.485      1.174          0.301
+================ sekunder_pool_tersisa: 2026-07-04 s.d. 2026-12-12, 162 hari, pool ['Aave V3', 'Morpho', 'Compound V3', 'Fluid'] ================
+                  Aave V3  Morpho  Compound V3   Fluid
+LSTM RMSE           0.820   0.739        1.346   1.264
+LSTM MAE            0.414   0.515        1.047   0.675
+LSTM MAPE           8.136  10.579       24.895  12.818
+LSTM DA            51.852  49.383       67.901  51.553
+Persistence RMSE    0.821   0.616        1.560   1.315
+Persistence MAE     0.386   0.236        1.169   0.661
+Persistence MAPE    7.170   4.329       25.362  12.655
+AR RMSE             0.788   0.611        1.248   1.300
+AR MAE              0.389   0.265        0.943   0.653
+AR MAPE             7.252   5.061       21.440  12.555
+AR DA              53.704  50.000       71.605  60.248
+p DM mutlak         0.090   0.000        0.073   0.483
+p DM kuadrat        0.930   0.000        0.015   0.269
+frekuensi pool terbaik (%): {'Fluid': 61.7, 'Compound V3': 23.5, 'Aave V3': 12.3, 'Morpho': 2.5} | sama dengan kemarin (%): 62.7
+top-1 tepat (%): {'LSTM': 58.0, 'Persistence': 63.0, 'AR': 62.3}
+                                      ROI periode (%)  ROI tahunan (%)  pindah  selisih vs basket  regret  biaya x10  biaya x100
+Rotasi sempurna                                 2.676            6.132    60.0              1.353   0.000        NaN         NaN
+AR harian                                       2.513            5.751    39.0              0.972   0.381      5.627       4.392
+LSTM murni                                      2.489            5.695    32.0              0.916   0.437      5.594       4.583
+Persistence harian                              2.489            5.695    60.0              0.916   0.437      5.504       3.611
+Hold Fluid                                      2.471            5.653     0.0              0.874   0.478        NaN         NaN
+Persistence penalaan sendiri (2.0/3)            2.415            5.524     5.0              0.745   0.607      5.508       5.350
+AR terkunci (0.5/14)                            2.357            5.389     4.0              0.610   0.743      5.376       5.250
+AR penalaan sendiri (0.25/14)                   2.340            5.349     7.0              0.570   0.783      5.327       5.106
+LSTM berambang (0.5/14)                         2.294            5.242     5.0              0.463   0.890      5.226       5.069
+Rotasi naif (0.5/14)                            2.275            5.200     4.0              0.421   0.932      5.188       5.062
+Basket rata                                     2.094            4.779     0.0              0.000   1.353        NaN         NaN
+Hold Compound V3                                2.038            4.650     0.0             -0.129   1.481        NaN         NaN
+Hold Morpho                                     2.005            4.575     0.0             -0.204   1.557        NaN         NaN
+Hold Aave V3                                    1.861            4.243     0.0             -0.536   1.889        NaN         NaN
+alokasi LSTM berambang: [('2026-07-04', 'Fluid'), ('2026-07-18', 'Compound V3'), ('2026-10-10', 'Fluid'), ('2026-11-07', 'Aave V3'), ('2026-11-21', 'Morpho'), ('2026-12-05', 'Fluid')]
+hold terbaik periode ini: Fluid
+                                                                selisih (pp)  SK95 bawah  SK95 atas  P(selisih<=0)
+LSTM berambang (0.5/14) - Rotasi naif (0.5/14)                         0.042      -0.190      0.317          0.411
+LSTM berambang (0.5/14) - Basket rata                                  0.463       0.135      0.754          0.001
+LSTM berambang (0.5/14) - Hold Fluid                                  -0.411      -0.960     -0.062          0.994
+LSTM berambang (0.5/14) - Persistence penalaan sendiri (2.0/3)        -0.282      -0.853      0.012          0.967
+LSTM murni - Persistence harian                                        0.000      -0.144      0.156          0.541
+LSTM murni - Hold Fluid                                                0.042      -0.228      0.411          0.428

@@ -13,15 +13,3 @@ __pycache__/
 
 # Secrets
 .env
-skripsi/build/
-skripsi/artikel/build/png/
-~$*
-
-# kredensial dan token API Mendeley (jangan di-commit)
-skripsi/artikel/referensi/.mendeley_app.json
-skripsi/artikel/referensi/.mendeley_token.json
-
-# salinan hasil Mendeley Cite (Refresh/Save As/rapikan) dan berkas kiriman: dibuat ulang dari build, tidak di-commit
-skripsi/artikel/build/*_mendeley*.docx
-skripsi/artikel/build/*_final.docx
-skripsi/kirim_pembimbing/

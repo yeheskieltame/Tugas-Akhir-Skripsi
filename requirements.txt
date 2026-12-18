@@ -1,8 +1,11 @@
-pandas
-numpy
-matplotlib
-scikit-learn
-tensorflow
+# Python 3.12; versi yang dipakai untuk menghasilkan model dan hasil di repositori ini
+pandas==3.0.3
+numpy==2.5.5
+matplotlib==3.11.2
+scikit-learn==1.9.1
+scipy==1.18.1
+tensorflow==2.21.0
+keras==3.15.1
+nbconvert==7.18.0
+ipykernel==7.4.0
 jupyterlab
-nbconvert
-ipykernel

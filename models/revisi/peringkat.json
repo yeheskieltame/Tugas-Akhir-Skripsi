@@ -1,0 +1,17 @@
+{
+ "frekuensi pool terbaik (%)": {
+  "Aave V3": 2.2,
+  "Morpho": 13.1,
+  "Compound V3": 8.2,
+  "Moonwell": 30.1,
+  "Fluid": 46.4
+ },
+ "pool terbaik sama dengan kemarin (%)": 62.08791208791209,
+ "selalu pool tersering (%)": 46.44808743169399,
+ "LSTM: top-1 tepat (%)": 54.644808743169406,
+ "LSTM: Spearman rerata": 0.7120218579234971,
+ "Persistence: top-1 tepat (%)": 62.841530054644814,
+ "Persistence: Spearman rerata": 0.7655737704918031,
+ "AR: top-1 tepat (%)": 59.56284153005464,
+ "AR: Spearman rerata": 0.7579234972677595
+}

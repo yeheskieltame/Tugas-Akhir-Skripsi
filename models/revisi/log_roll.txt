@@ -1,0 +1,51 @@
+R1 2025-07-01 2025-10-01 2026-01-01
+  Aave V3      seed 42 epoch  27 n_tr 419 n_va 91 n_te 92
+  Aave V3      seed 43 epoch  41 n_tr 419 n_va 91 n_te 92
+WARNING:tensorflow:5 out of the last 13 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x11bf5f2e0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  Aave V3      seed 44 epoch  42 n_tr 419 n_va 91 n_te 92
+WARNING:tensorflow:5 out of the last 13 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x11c2faac0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+  Morpho       seed 42 epoch  31 n_tr 319 n_va 91 n_te 92
+  Morpho       seed 43 epoch  32 n_tr 319 n_va 91 n_te 92
+  Morpho       seed 44 epoch  28 n_tr 319 n_va 91 n_te 92
+  Compound V3  seed 42 epoch  83 n_tr 418 n_va 91 n_te 92
+  Compound V3  seed 43 epoch  83 n_tr 418 n_va 91 n_te 92
+  Compound V3  seed 44 epoch  77 n_tr 418 n_va 91 n_te 92
+  Moonwell     seed 42 epoch 167 n_tr 531 n_va 29 n_te 92
+  Moonwell     seed 43 epoch 104 n_tr 531 n_va 29 n_te 92
+  Moonwell     seed 44 epoch 126 n_tr 531 n_va 29 n_te 92
+  Fluid        seed 42 epoch  75 n_tr 200 n_va 91 n_te 92
+  Fluid        seed 43 epoch 104 n_tr 200 n_va 91 n_te 92
+  Fluid        seed 44 epoch 110 n_tr 200 n_va 91 n_te 92
+R2 2025-10-01 2026-01-01 2026-04-01
+  Aave V3      seed 42 epoch  41 n_tr 511 n_va 91 n_te 90
+  Aave V3      seed 43 epoch  31 n_tr 511 n_va 91 n_te 90
+  Aave V3      seed 44 epoch  35 n_tr 511 n_va 91 n_te 90
+  Morpho       seed 42 epoch  46 n_tr 411 n_va 91 n_te 90
+  Morpho       seed 43 epoch  42 n_tr 411 n_va 91 n_te 90
+  Morpho       seed 44 epoch  48 n_tr 411 n_va 91 n_te 90
+  Compound V3  seed 42 epoch  84 n_tr 510 n_va 91 n_te 90
+  Compound V3  seed 43 epoch  93 n_tr 510 n_va 91 n_te 90
+  Compound V3  seed 44 epoch  92 n_tr 510 n_va 91 n_te 90
+  Moonwell     seed 42 epoch  95 n_tr 560 n_va 91 n_te 90
+  Moonwell     seed 43 epoch  88 n_tr 560 n_va 91 n_te 90
+  Moonwell     seed 44 epoch 133 n_tr 560 n_va 91 n_te 90
+  Fluid        seed 42 epoch  51 n_tr 292 n_va 91 n_te 90
+  Fluid        seed 43 epoch  49 n_tr 292 n_va 91 n_te 90
+  Fluid        seed 44 epoch  47 n_tr 292 n_va 91 n_te 90
+R3 2026-01-01 2026-04-01 None
+  Aave V3      seed 42 epoch  75 n_tr 603 n_va 89 n_te 93
+  Aave V3      seed 43 epoch 136 n_tr 603 n_va 89 n_te 93
+  Aave V3      seed 44 epoch  68 n_tr 603 n_va 89 n_te 93
+  Morpho       seed 42 epoch  40 n_tr 503 n_va 89 n_te 93
+  Morpho       seed 43 epoch  47 n_tr 503 n_va 89 n_te 93
+  Morpho       seed 44 epoch  30 n_tr 503 n_va 89 n_te 93
+  Compound V3  seed 42 epoch 211 n_tr 602 n_va 89 n_te 94
+  Compound V3  seed 43 epoch  66 n_tr 602 n_va 89 n_te 94
+  Compound V3  seed 44 epoch  30 n_tr 602 n_va 89 n_te 94
+  Moonwell     seed 42 epoch  36 n_tr 652 n_va 89 n_te 93
+  Moonwell     seed 43 epoch  41 n_tr 652 n_va 89 n_te 93
+  Moonwell     seed 44 epoch  49 n_tr 652 n_va 89 n_te 93
+  Fluid        seed 42 epoch  55 n_tr 384 n_va 89 n_te 93
+  Fluid        seed 43 epoch  75 n_tr 384 n_va 89 n_te 93
+  Fluid        seed 44 epoch  52 n_tr 384 n_va 89 n_te 93
+selesai roll

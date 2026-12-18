@@ -1,0 +1,279 @@
+=== 1. data per pool ===
+                                                            Aave V3                                Morpho                           Compound V3                              Moonwell                                 Fluid
+pool_id                        7e0661bf-8cf3-45e6-9424-31916d4c7b84  e0672197-9f3e-4414-bca5-e6b4c90aa469  0c8567f8-ba5b-41ad-80de-00a71895eb19  69cf831d-624a-4f23-b5e3-c0f63ad1fa01  7372edda-f07f-4598-83e5-4edec48c4039
+catatan mentah                                                  846                                   743                                   828                                   971                                   627
+awal                                                     2024-03-10                            2024-06-18                            2024-03-27                            2023-09-15                            2024-10-15
+akhir                                                    2026-07-03                            2026-07-03                            2026-07-04                            2026-07-03                            2026-07-03
+hari kalender                                                   846                                   746                                   830                                  1023                                   627
+hari interpolasi                                                  0                                     3                                     2                                    42                                     0
+hari kosong                                                       0                                     0                                     0                                    10                                     0
+interp latih/val/uji                                          0/0/0                                 3/0/0                                 2/0/0                                34/7/1                                 0/0/0
+n latih                                                         451                                   351                                   450                                   531                                   232
+n validasi                                                      153                                   153                                   153                                   122                                   153
+n uji                                                           183                                   183                                   184                                   183                                   183
+target latih                                 2024-05-08..2025-08-01                2024-08-16..2025-08-01                2024-05-09..2025-08-01                2023-11-13..2025-06-25                2024-12-13..2025-08-01
+target validasi                              2025-08-02..2026-01-01                2025-08-02..2026-01-01                2025-08-02..2026-01-01                2025-09-02..2026-01-01                2025-08-02..2026-01-01
+target uji                                   2026-01-02..2026-07-03                2026-01-02..2026-07-03                2026-01-02..2026-07-04                2026-01-02..2026-07-03                2026-01-02..2026-07-03
+winsor cap                                                     20.1                                 18.28                                 17.51                                  28.7                                 23.26
+nilai terpotong latih/val/uji                                 5/0/0                                 4/0/0                                 5/0/0                                 4/1/1                                 3/0/1
+jam UTC snapshot (3 tersering): {'Aave V3': {23: 832, 22: 7, 21: 1}, 'Morpho': {23: 729, 22: 6, 15: 2}, 'Compound V3': {23: 782, 22: 27, 19: 5}, 'Moonwell': {23: 945, 22: 7, 13: 3}, 'Fluid': {23: 624, 22: 2, 20: 1}}
+
+=== 3. metrik prediksi (uji) ===
+                       Aave V3  Morpho  Compound V3  Moonwell   Fluid
+LSTM RMSE                1.316   0.525        0.936     2.491   1.911
+LSTM MAE                 0.360   0.442        0.648     1.023   0.683
+LSTM MAPE                8.083  10.566       15.930    17.502   9.677
+LSTM DirAcc             49.180  47.802       61.202    60.656  52.486
+Persistence RMSE         1.344   0.367        1.189     3.076   1.965
+Persistence MAE          0.299   0.204        0.654     0.982   0.670
+Persistence MAPE         6.015   4.833       15.040    14.282   9.211
+AR RMSE                  1.216   0.378        1.000     2.650   1.968
+AR MAE                   0.304   0.224        0.622     0.970   0.633
+AR MAPE                  6.346   5.329       14.689    15.911   9.060
+AR DirAcc               48.087  58.791       58.470    61.749  61.326
+relMAE LSTM/pers         1.204   2.167        0.991     1.041   1.019
+relRMSE LSTM/pers        0.979   1.433        0.787     0.810   0.973
+DM abs t                 4.512  12.302       -0.101     0.329   0.753
+DM abs p                 0.000   0.000        0.920     0.743   0.452
+DM sq t                 -1.147   8.587       -3.055    -1.569  -1.145
+DM sq p                  0.253   0.000        0.003     0.118   0.254
+DM abs p (AR vs pers)    0.707   0.019        0.592     0.901   0.355
+AR p                     1.000   1.000       14.000     5.000   1.000
+DirAcc LSTM gabungan (%): 54.1
+
+=== 4-5. strategi ===
+            terpilih validasi ROI val jumlah sel seri maks presisi penuh rentang ROI sel seri
+LSTM                (0.5, 14)   7.477               8          (0.5, 14)     (7.4772, 7.4772)
+Persistence          (2.0, 3)   7.373               1           (2.0, 3)     (7.3729, 7.3729)
+AR                 (0.25, 14)   7.477               1         (0.25, 14)     (7.4772, 7.4772)
+                               ROI periode (%)  ROI tahunan (%)  pindah  selisih vs basket (pp)  Sharpe diferensial vs basket  regret vs sempurna (pp)  hari di pool terbaik (%)
+Rotasi sempurna (tanpa biaya)            2.952            5.975    69.0                   1.693                        11.975                    0.000                   100.000
+Persistence harian                       2.756            5.573    70.0                   1.291                         8.969                    0.403                    62.842
+LSTM harian                              2.691            5.438    34.0                   1.157                        10.341                    0.537                    54.645
+AR harian                                2.652            5.360    34.0                   1.078                        12.150                    0.615                    59.563
+LSTM terkunci 0.5/14                     2.640            5.335     2.0                   1.053                         9.489                    0.641                    51.913
+LSTM ditala sendiri                      2.640            5.335     2.0                   1.053                         9.489                    0.641                    51.913
+Hold Fluid                               2.606            5.265     0.0                   0.983                         8.723                    0.711                    46.448
+Persistence ditala sendiri               2.565            5.180     4.0                   0.899                         7.816                    0.795                    43.716
+AR ditala sendiri                        2.542            5.134     5.0                   0.852                         8.934                    0.841                    43.716
+AR terkunci 0.5/14                       2.540            5.130     4.0                   0.849                         8.873                    0.845                    48.087
+Persistence terkunci 0.5/14              2.500            5.049     4.0                   0.767                        11.716                    0.927                    51.366
+Hold Moonwell                            2.417            4.880     0.0                   0.598                         5.501                    1.096                    30.055
+Basket rata                              2.124            4.282     0.0                   0.000                           NaN                    1.693                       NaN
+Hold Morpho                              2.093            4.219     0.0                  -0.063                        -1.455                    1.756                    13.115
+Hold Compound V3                         1.874            3.773     0.0                  -0.509                        -8.888                    2.203                     8.197
+Hold Aave V3                             1.634            3.285     0.0                  -0.996                       -17.167                    2.690                     2.186
+kisi validasi LSTM presisi penuh, 12 teratas:
+              roi  pindah
+1.50 14  7.477228     1.0
+     7   7.477228     1.0
+1.25 14  7.477228     1.0
+     7   7.477228     1.0
+1.00 14  7.477228     1.0
+     7   7.477228     1.0
+0.75 14  7.477228     1.0
+0.50 14  7.477228     1.0
+     7   7.448112     4.0
+0.25 1   7.421188    15.0
+1.00 1   7.416406     4.0
+     2   7.416406     4.0
+
+=== 6. bootstrap selisih ROI tahunan (pp), blok 14 hari ===
+                                                    selisih (pp)  SK95 bawah  SK95 atas  P(selisih<=0)  SK95 blok 7 SK95 blok 30
+LSTM terkunci 0.5/14 - Hold Fluid                          0.070      -0.751      0.711          0.452  -0.64..0.73  -0.90..0.76
+LSTM terkunci 0.5/14 - Persistence terkunci 0.5/14         0.286       0.000      0.697          0.022   0.01..0.74   0.00..0.73
+LSTM terkunci 0.5/14 - Persistence ditala sendiri          0.154      -0.047      0.441          0.061  -0.04..0.41  -0.03..0.45
+LSTM terkunci 0.5/14 - AR terkunci 0.5/14                  0.204       0.000      0.620          0.020   0.00..0.55   0.00..0.62
+LSTM terkunci 0.5/14 - Basket rata                         1.053       0.522      1.585          0.000   0.64..1.55   0.36..1.71
+LSTM harian - Hold Fluid                                   0.174      -0.436      0.707          0.321  -0.35..0.74  -0.56..0.72
+LSTM harian - Persistence harian                          -0.134      -0.527      0.136          0.729  -0.52..0.12  -0.56..0.18
+LSTM harian - AR harian                                    0.078      -0.065      0.288          0.459  -0.06..0.35  -0.07..0.21
+LSTM harian - LSTM terkunci 0.5/14                         0.104      -0.081      0.367          0.218  -0.08..0.35  -0.06..0.36
+
+=== 7. peringkat ===
+  frekuensi pool terbaik (%): {'Aave V3': 2.2, 'Morpho': 13.1, 'Compound V3': 8.2, 'Moonwell': 30.1, 'Fluid': 46.4}
+  pool terbaik sama dengan kemarin (%): 62.08791208791209
+  selalu pool tersering (%): 46.44808743169399
+  LSTM: top-1 tepat (%): 54.644808743169406
+  LSTM: Spearman rerata: 0.7120218579234971
+  Persistence: top-1 tepat (%): 62.841530054644814
+  Persistence: Spearman rerata: 0.7655737704918031
+  AR: top-1 tepat (%): 59.56284153005464
+  AR: Spearman rerata: 0.7579234972677595
+
+=== 8. sensitivitas biaya (pengali biaya mean harian per perpindahan) ===
+                                x1   x1.5     x3    x10    x30   x100  pindah  biaya impas vs Hold Fluid (US$/pindah)
+LSTM terkunci 0.5/14         5.335  5.334  5.333  5.329  5.315  5.269     2.0                                   1.727
+LSTM harian                  5.438  5.429  5.400  5.264  4.876  3.526    34.0                                   0.277
+Persistence terkunci 0.5/14  5.049  5.048  5.044  5.029  4.987  4.838     4.0                                  -2.615
+Persistence harian           5.573  5.558  5.515  5.313  4.736  2.730    70.0                                   0.235 
+Hold Fluid: 5.265
+biaya mean per perpindahan (uji): rerata 0.0152 median 0.0099
+
+=== 9. sensitivitas efisiensi panen insentif ===
+                             eta 1.00  eta 0.99  eta 0.95  eta 0.90  eta 0.50  eta 0.00
+LSTM terkunci 0.5/14             5.35      5.33      5.29      5.24      4.82      4.29
+LSTM harian                      5.45      5.44      5.39      5.34      4.88      4.30
+Persistence terkunci 0.5/14      5.06      5.05      5.01      4.97      4.61      4.17
+Hold Aave V3                     3.29      3.29      3.29      3.29      3.29      3.29
+Hold Morpho                      4.22      4.22      4.22      4.22      4.21      4.20
+Hold Compound V3                 3.77      3.77      3.77      3.76      3.68      3.59
+Hold Moonwell                    4.89      4.88      4.84      4.80      4.45      4.01
+Hold Fluid                       5.28      5.26      5.21      5.14      4.56      3.84
+porsi insentif dalam APY (uji, %): {'Aave V3': 0.0, 'Morpho': 0.4, 'Compound V3': 4.9, 'Moonwell': 17.9, 'Fluid': 27.0}
+
+=== 10. porsi modal terhadap TVL pool yang dipegang (strategi final) ===
+{100: 0.01, 1000: 0.09, 10000: 0.95, 100000: 9.49, 1000000: 94.94} | TVL min pool dipegang: 1053321
+perubahan TVL uji (%): {'Aave V3': -73.3, 'Morpho': 112.2, 'Compound V3': -50.0, 'Moonwell': -69.1, 'Fluid': -61.3}
+
+=== 11. kestabilan pemilihan (delta, k) pada sub-jendela ===
+  validasi penuh    hari 122 terpilih (delta=0.5, k=14) ROI 7.48 | sel seri  8 | sel 0.5/14: ROI 7.48, peringkat 1/60 | rentang kisi 6.89..7.48
+  validasi paruh 1  hari  61 terpilih (delta=0.25, k=7) ROI 8.30 | sel seri  2 | sel 0.5/14: ROI 8.29, peringkat 4/60 | rentang kisi 7.97..8.30
+  validasi paruh 2  hari  61 terpilih (delta=1.25, k=3) ROI 6.67 | sel seri  3 | sel 0.5/14: ROI 6.40, peringkat 34/60 | rentang kisi 6.39..6.67
+  uji      penuh    hari 183 terpilih (delta=1.0, k=1) ROI 5.59 | sel seri  1 | sel 0.5/14: ROI 5.33, peringkat 31/60 | rentang kisi 4.88..5.59
+  uji      paruh 1  hari  91 terpilih (delta=1.0, k=1) ROI 4.93 | sel seri  1 | sel 0.5/14: ROI 4.22, peringkat 41/60 | rentang kisi 4.02..4.93
+  uji      paruh 2  hari  92 terpilih (delta=0.5, k=1) ROI 6.48 | sel seri  1 | sel 0.5/14: ROI 6.20, peringkat 42/60 | rentang kisi 5.75..6.48
+
+--- model naskah, per seed (42-44): 183 hari uji, 122 hari validasi, seed 3 ---
+             MAPE ensemble  MAPE persistence  MAPE per-seed rerata    sd    min   maks
+protokol                                                                              
+Aave V3               8.08              6.02                  9.12  1.57   7.64  10.77
+Morpho               10.57              4.83                 14.16  9.85   7.90  25.51
+Compound V3          15.93             15.04                 16.55  3.53  13.91  20.56
+Moonwell             17.50             14.28                 17.82  0.78  17.04  18.61
+Fluid                 9.68              9.21                 10.26  0.83   9.30  10.81
+        terkunci 0.5/14 pindah    harian  sel ditala    ditala
+ens            5.334676      2  5.438332   (0.5, 14)  5.334676
+pred_42        5.163728      2  5.463289    (0.0, 1)  5.463289
+pred_43        5.263869      3  5.446077  (0.75, 14)  5.066461
+pred_44        5.260104      3  5.460803    (2.0, 3)  5.049583
+pembanding pada hari yang sama: Hold Fluid 5.265 | persistence 0.5/14 5.049 | persistence harian 5.573
+
+--- praproses kausal: 183 hari uji, 121 hari validasi, seed 3 ---
+             MAPE ensemble  MAPE persistence  MAPE per-seed rerata    sd    min   maks
+protokol                                                                              
+Aave V3               6.78              6.02                  7.49  0.72   6.67   7.94
+Morpho                6.30              4.83                  9.03  1.14   8.18  10.33
+Compound V3          15.68             15.04                 16.00  2.55  14.33  18.93
+Moonwell             16.98             14.25                 17.27  0.41  16.82  17.64
+Fluid                 9.54              9.23                 10.01  0.61   9.38  10.59
+        terkunci 0.5/14 pindah    harian  sel ditala    ditala
+ens            5.334676      2  5.461965   (0.5, 14)  5.334676
+pred_42        5.155595      4  5.465396    (0.0, 7)  5.376392
+pred_43        5.137135      2  5.492766  (0.75, 14)  5.137135
+pred_44        5.252411      4   5.48442    (1.5, 3)  5.514302
+pembanding pada hari yang sama: Hold Fluid 5.265 | persistence 0.5/14 5.049 | persistence harian 5.573
+
+--- konfigurasi seleksi ensemble: 183 hari uji, 122 hari validasi, seed 3 ---
+             MAPE ensemble  MAPE persistence  MAPE per-seed rerata    sd    min   maks
+protokol                                                                              
+Aave V3               7.13              6.02                  8.83  0.57   8.18   9.20
+Morpho                6.28              4.83                 10.68  1.55   9.03  12.09
+Compound V3          15.93             15.04                 16.55  3.53  13.91  20.56
+Moonwell             17.50             14.28                 17.82  0.78  17.04  18.61
+Fluid                 9.81              9.21                 12.23  0.64  11.56  12.83
+        terkunci 0.5/14 pindah    harian  sel ditala    ditala
+ens            5.334676      2  5.446578  (0.25, 14)  5.334676
+pred_42        5.089277      3  5.482714    (0.0, 3)  5.431883
+pred_43        5.206131      2  5.295731  (0.75, 14)  5.206131
+pred_44        5.310322      4   5.40621    (1.0, 3)  5.663202
+pembanding pada hari yang sama: Hold Fluid 5.265 | persistence 0.5/14 5.049 | persistence harian 5.573
+
+--- konfigurasi naskah, 10 seed: 183 hari uji, 122 hari validasi, seed 10 ---
+             MAPE ensemble  MAPE persistence  MAPE per-seed rerata    sd    min   maks
+protokol                                                                              
+Aave V3               8.08              6.02                  8.84  1.36   7.08  10.93
+Morpho               10.57              4.83                 10.93  6.09   6.16  25.51
+Compound V3          15.93             15.04                 16.18  2.04  13.91  20.56
+Moonwell             17.50             14.28                 17.84  1.69  15.06  21.36
+Fluid                 9.68              9.21                 11.08  1.35   9.30  13.49
+        terkunci 0.5/14 pindah    harian  sel ditala    ditala
+ens            5.334676      2  5.438332   (0.5, 14)  5.334676
+pred_42        5.163728      2  5.463289    (0.0, 1)  5.463289
+pred_43        5.263869      3  5.446077  (0.75, 14)  5.066461
+pred_44        5.260104      3  5.460803    (2.0, 3)  5.049583
+pred_45         5.13541      3  5.428571    (0.0, 2)  5.418519
+pred_46        5.055024      4  5.355811   (0.1, 14)  5.352992
+pred_47        5.599653      3   5.43399  (0.25, 14)  5.308837
+pred_48         5.40898      4  5.614593   (0.5, 14)   5.40898
+pred_49        5.137135      2  5.413453   (1.25, 2)  5.378701
+pred_50        5.334676      2  5.417703   (0.25, 1)   5.45321
+pred_51        5.524894      4  5.347206    (0.5, 5)  5.369742
+pembanding pada hari yang sama: Hold Fluid 5.265 | persistence 0.5/14 5.049 | persistence harian 5.573
+
+=== 13. rolling-origin ===
+                                                         R1                      R2                      R3
+uji                                  2025-10-02..2026-01-01  2026-01-02..2026-04-01  2026-04-02..2026-07-03
+hari uji                                                 92                      90                      93
+hari validasi                                            29                      91                      89
+LSTM MAPE rerata                                    8.69081                8.959509               13.446891
+LSTM pool MAPE < persistence                              1                       0                       1
+LSTM sel                                              0.0/1                   1.0/5                   0.5/7
+LSTM ditala                                        6.967991                4.433841                6.470644
+LSTM ditala pindah                                       30                       1                       2
+LSTM 0.5/14                                        7.017711                 4.73213                6.392567
+LSTM harian                                        6.967991                4.493439                 6.39316
+Persistence MAPE rerata                            7.818553                 6.02967               13.600114
+Persistence pool MAPE < persistence                       0                       0                       0
+Persistence sel                                     0.25/14                   0.1/7                  0.25/2
+Persistence ditala                                 6.852355                4.811514                 6.16581
+Persistence ditala pindah                                 4                       6                      14
+Persistence 0.5/14                                 6.890248                4.170051                6.392567
+Persistence harian                                 6.493275                4.876061                6.250911
+AR MAPE rerata                                     8.005122                6.800033               12.864249
+AR pool MAPE < persistence                                1                       0                       2
+AR sel                                                0.0/2                   0.1/5                   0.0/1
+AR ditala                                          7.102127                4.539081                6.379024
+AR ditala pindah                                          9                       5                      20
+AR 0.5/14                                          7.098499                4.170051                6.392567
+AR harian                                          7.144938                4.869185                6.379024
+hold terbaik                                       Moonwell                   Fluid                   Fluid
+ROI hold terbaik                                   7.007659                4.701448                5.812588
+ROI Hold Fluid                                     6.063826                4.701448                5.812588
+basket                                             5.657961                3.907573                4.645146
+sempurna                                           7.409351                 5.10087                6.828244
+                R1                        R2                       R3                   
+              LSTM Persistence     AR   LSTM Persistence    AR   LSTM Persistence     AR
+Aave V3       4.35        3.36   3.84   7.60        7.18  7.66   7.45        4.89   5.06
+Morpho        2.66        1.27   1.91   6.93        4.86  5.14   4.92        4.80   5.37
+Compound V3  15.00       15.93  14.68  11.30        3.36  4.88  21.73       26.34  22.41
+Moonwell     15.08       14.69  15.32  11.27        7.21  8.53  21.89       21.11  21.19
+Fluid         6.36        3.85   4.28   7.70        7.54  7.79  11.25       10.86  10.31
+
+=== 14. sensitivitas gabungan (ROI tahunan %) ===
+             Gated LSTM  Pure LSTM  Daily persistence  Naive rotation  Hold Fluid
+biaya x1           5.33       5.44               5.57            5.05        5.26
+biaya x1.5         5.33       5.43               5.56            5.05        5.26
+biaya x3           5.33       5.40               5.51            5.04        5.26
+biaya x10          5.33       5.26               5.31            5.03        5.26
+biaya x30          5.32       4.88               4.74            4.99        5.26
+biaya x100         5.27       3.53               2.73            4.84        5.26
+modal 100          5.27       3.53               2.73            4.84        5.26
+modal 1000         5.33       5.26               5.31            5.03        5.26
+modal 10000        5.33       5.44               5.57            5.05        5.26
+eta 1.00           5.35       5.45               5.58            5.06        5.28
+eta 0.95           5.29       5.39               5.53            5.01        5.21
+eta 0.90           5.24       5.34               5.48            4.97        5.14
+eta 0.50           4.82       4.88               5.07            4.61        4.56
+eta 0.00           4.29       4.30               4.56            4.17        3.84
+panen mingguan (klaim + jual = 2 transaksi) selama uji: US$ 0.4
+
+keputusan pada 13 hari rebalancing (k = 14): pool yang dipegang setelah keputusan
+                LSTM Persistence terbaik 14 hari berikutnya
+tanggal                                                    
+2026-01-16  Moonwell    Moonwell                   Moonwell
+2026-01-30  Moonwell    Moonwell                    Aave V3
+2026-02-13  Moonwell    Moonwell                     Morpho
+2026-02-27  Moonwell    Moonwell                   Moonwell
+2026-03-13  Moonwell    Moonwell                      Fluid
+2026-03-27     Fluid       Fluid                      Fluid
+2026-04-10     Fluid       Fluid                      Fluid
+2026-04-24     Fluid       Fluid                      Fluid
+2026-05-08     Fluid       Fluid                      Fluid
+2026-05-22  Moonwell       Fluid                   Moonwell
+2026-06-05  Moonwell    Moonwell                   Moonwell
+2026-06-19  Moonwell       Fluid                   Moonwell
+2026-07-03  Moonwell       Fluid                      Fluid
+hari rebalancing dengan pilihan berbeda: 3 dari 13
+hari dengan pool berbeda: 43 | rentang: [('2026-01-02', '2026-01-15'), ('2026-05-22', '2026-06-04'), ('2026-06-19', '2026-07-03')]
+gambar kisi validasi tersimpan
